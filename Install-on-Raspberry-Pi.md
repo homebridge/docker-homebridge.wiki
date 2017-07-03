@@ -106,7 +106,7 @@ Your Homebridge ```config.json```, plugins and all HomeKit data will be stored i
 
 ## Connect your iOS Device
 
-You should now be able to see the ```Homebridge``` as new accessory in the iOS Home App.
+You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the code displayed in the logs (see above) or the ```config/config.json``` file.
 
 ## Installing Plugins
 
@@ -126,6 +126,12 @@ Many plugins will require additional configuration after they are installed. The
 
 ```
 nano config/config.json
+```
+
+You should restart Homebridge after installing any plugins or changing the ```config.json``` file:
+
+```
+docker-compose restart homebridge
 ```
 
 ## Updating Homebridge
