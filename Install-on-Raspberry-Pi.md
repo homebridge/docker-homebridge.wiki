@@ -104,7 +104,7 @@ docker-compose logs -f
 
 Your Homebridge ```config.json```, plugins and all HomeKit data will be stored in the newly created ```config``` directory.
 
-## Connect your iOS Device
+## Connect With iOS
 
 You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the code displayed in the logs (see above) or the ```config/config.json``` file.
 
