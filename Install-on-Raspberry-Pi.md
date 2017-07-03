@@ -1,3 +1,5 @@
+## How to setup Homebridge & Docker on a Raspberry Pi
+
 This guide will show you how to run the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image on a Raspberry Pi. 
 
 ## Requirements 
