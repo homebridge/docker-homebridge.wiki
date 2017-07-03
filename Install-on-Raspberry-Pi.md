@@ -118,6 +118,12 @@ Remove a plugin:
 docker-compose exec homebridge yarn remove homebridge-hue
 ```
 
+Many plugins will require additional configuration after they are installed. The ```config.json``` file can be found in the newly created ```config``` directory which you can edit using ```nano```:
+
+```
+nano config/config.json
+```
+
 ## Updating Homebridge
 
 To update Homebridge to the latest version you just need to pull the latest version of [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/).
