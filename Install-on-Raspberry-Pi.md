@@ -42,7 +42,7 @@ _You will need to logout of the Raspberry Pi and login again in order for your u
 
 ## Install Docker Compose
 
-[Docker Compose](https://docs.docker.com/compose/overview/) allows you to easily create a manifest for your Docker containers. Since Docker Compose does not build a binary for ARM, you need to install it using Python:
+[Docker Compose](https://docs.docker.com/compose/overview/) allows you to easily create a manifest for your Docker containers. Since Docker Compose does provide an official binary for ARM, you need to install it using Python:
 
 ```
 sudo apt-get -y install python-setuptools && sudo easy_install pip  && sudo pip install docker-compose
