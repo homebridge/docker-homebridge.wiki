@@ -13,7 +13,7 @@ Get the latest copy of **Raspbian Jessie** from the official Raspberry Pi websit
 
 https://www.raspberrypi.org/downloads/raspbian/
 
-Raspbian Jessie Lite is prefered as there is no need to run a GUI desktop.
+**Raspbian Jessie Lite** is prefered as there is no need to run a GUI desktop.
 
 ## Login
 
