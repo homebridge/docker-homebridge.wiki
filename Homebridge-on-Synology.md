@@ -10,6 +10,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
   - [Method 1: Using the command line](#method-1-command-line)
   - [Method 2: Manually edit the package.json file](#method-2-manually-edit-the-packagejson-file)
 - [Step 4: Customising config.json](#4-customising-configjson)
+- [Viewing Homebridge Logs](#viewing-homebridge-logs)
 
 ## Requirements 
 
@@ -111,7 +112,7 @@ You can also install and remove plugins by editing your ```package.json```  file
 
 The ```package.json``` file can be found in the Homebridge configuration folder we created in the above steps after you launch the container at least once.
 
-![sh command](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-250-synology-fs-config.png)
+![file system](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-250-synology-fs-config.png)
 
 If you choose to install plugins using this method make sure your JSON is formatted correctly. A missing or extra comma will prevent any plugins being installed. 
 
@@ -145,3 +146,9 @@ Some editors like **TextEdit** on OSX will try and replace the `"` with non stan
 You can use [jsonlint.com](http://jsonlint.com/) to verify your ```config.json``` is syntactically correct.
 
 After editing the ```config.json``` file restart the Homebridge container to apply the changes.
+
+## Viewing Homebridge Logs
+
+You can view the Homebridge logs using the ```Log``` tab.
+
+![view logs](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-210-synology-log.png)
