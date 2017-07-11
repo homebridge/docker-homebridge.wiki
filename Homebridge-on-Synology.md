@@ -5,4 +5,4 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 ## Requirements 
 
 * A [Docker compatible Synology NAS](https://www.synology.com/en-global/dsm/app_packages/Docker)
-* Disk Station Manager Version 6+
+* Disk Station Manager 6+
