@@ -1,0 +1,1 @@
+Running Homebridge on Synology
