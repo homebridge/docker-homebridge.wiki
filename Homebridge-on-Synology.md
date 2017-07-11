@@ -11,6 +11,8 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
   - [Method 2: Manually edit the package.json file](#method-2-manually-edit-the-packagejson-file)
 - [Step 4: Customising config.json](#4-customising-configjson)
 - [Viewing Homebridge Logs](#viewing-homebridge-logs)
+- [Viewing Homebridge Logs](#viewing-homebridge-logs)
+- [Connect iOS / HomeKit](#connect-ios--homekit)
 
 ## Requirements 
 
@@ -152,3 +154,9 @@ After editing the ```config.json``` file restart the Homebridge container to app
 You can view the Homebridge logs using the ```Log``` tab.
 
 ![view logs](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-210-synology-log.png)
+
+## Connect iOS / HomeKit
+
+You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the code displayed in the logs (see above) or the ```config.json``` file.
+
+![Home app add accessory](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-1-home-app-add-accessory.png)
