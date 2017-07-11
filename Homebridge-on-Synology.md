@@ -15,7 +15,7 @@ You can install the Docker app using the Synology DSM [Package Center](https://w
 
 ### 1. Download Docker Image
 
-Open the Docker app on your Synology DSM, go to the `Registry` section then search for and download the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image.
+Open the Docker app on your Synology DSM, go to the `Registry` section and then search for and download the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image.
 
 ![Download oznu/homebridge docker image](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-100-synology-dl-image.png?small)
 
@@ -29,7 +29,7 @@ Launch a new container using the [oznu/homebridge](https://hub.docker.com/r/oznu
 
 ![Create container](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-120-synology-launch-image.png)
 
-Name your container appropriately then click ```Advanced Settings```:
+Name your container appropriately and then click ```Advanced Settings```:
 
 ![Create container](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-130-synology-general-settings.png)
 
