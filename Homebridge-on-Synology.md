@@ -11,9 +11,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 You can install the Docker app using the Synology DSM [Package Center](https://www.synology.com/en-global/dsm/app_packages/Docker).
 
-## Setup Homebridge Docker
-
-### 1. Download Docker Image
+## 1. Download Docker Image
 
 Open the Docker app on your Synology DSM, go to the `Registry` section and then search for and download the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image.
 
@@ -23,7 +21,7 @@ Make sure you select the `latest` tag:
 
 ![Select latest tag](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-110-synology-select-tag.png?test=var)
 
-### 2. Create Container
+## 2. Create Container
 
 Launch a new container using the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image.
 
@@ -31,30 +29,90 @@ Launch a new container using the [oznu/homebridge](https://hub.docker.com/r/oznu
 
 Name your container appropriately and then click ```Advanced Settings```:
 
-![Create container](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-130-synology-general-settings.png)
+![General settings](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-130-synology-general-settings.png)
 
 Check the box to ```Enable auto-restart```. This is recommended if you want your container to automatically restart after your Synology DSM reboots or if Homebridge crashes.
 
-![Create container](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-140-synology-advanced-settings.png)
+![Advanced Settings](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-140-synology-advanced-settings.png)
 
 Click the ```Volume``` tab and then ```Add Folder```.
 
-![Create container](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-150-synology-volume.png)
+![Volumes](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-150-synology-volume.png)
 
 Create a new empty folder to store your Homebridge configuration in. This will allow you to update, delete and recreate the Homebridge container without loosing any plugins or configuration. 
 
 In case you need to reset your configuration, just empty the contents of this folder and restart the container.
 
-![Create container](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-160-synology-create-folder.png)
+![Create folder](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-160-synology-create-folder.png)
 
 Set the **Mount path** to be ```/homebridge```.
 
-![Create container](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-170-synology-volume-mount.png)
+![Volume mount](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-170-synology-volume-mount.png)
 
 Click the ```Network``` tab and check the box to ```Use the same network as Docker host```. This will allow the Homebridge to be discoverable by iOS and HomeKit on your local network. 
 
-![Create container](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-180-synology-network.png)
+![Network settings](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-180-synology-network.png)
 
 Click ```OK``` to save your advanced settings and then click ```Apply``` to start the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) container.
 
-![Create container](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-190-synology-summary.png)
+![Summary](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-190-synology-summary.png)
+
+## 3. Installing Plugins
+
+Plugins are defined in the ```package.json``` file which will have been created in the Homebridge configuration folder defined in the above steps. There are a few different ways you can install plugins:
+
+1. Using the command line
+1. Manually updating the ```package.json``` file
+
+### Method 1: Command Line
+
+Installing plugins via the command line is the easiest method to get the latest version of a plugin. To start a command line session with for your [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) container click the ```Details``` tab:
+
+![Container created](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-200-synology-container.png)
+
+Click the ```Terminal``` tab and then ```Create``` > ```Launch with command```.
+
+![Create terminal](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-220-synology-launch-with-command.png)
+
+Enter the command ```sh```. To keep the container size small ```bash``` is not installed.
+
+![sh command](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-230-synology-sh.png)
+
+Click on the new ```sh``` command option to spawn a prompt. You can now run the commands to install plugins.
+
+To install a plugin, for example, ```homebridge-hue``` run this command:
+
+```
+yarn add homebridge-hue
+```
+
+To remove a plugin:
+
+```
+yarn remove homebridge-hue
+```
+
+After installing a plugin you need to restart the container to activate it. You can do this from the ```Overview``` tab. Adding and removing plugins using this method will automatically update the ```package.json``` file.
+
+![sh command](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-240-synology-install-plugin.png)
+
+If you're familiar with the [vi](https://www.howtogeek.com/102468/a-beginners-guide-to-editing-text-files-with-vi/) text editor you can customise the ```config.json``` file using the terminal as well:
+
+```
+vi config.json
+```
+
+### Method 2: Manually edit the ```package.json``` file
+
+You can also install and remove plugins by editing your ```package.json```  file. To do this open and amend the file using a text editor of your choice.
+
+If you choose to install plugins using this method make sure your JSON is formatted correctly. A missing or extra comma will cause prevent any plugins being installed. You can use [jsonlint.com](http://jsonlint.com/) to verify your ```package.json``` is syntactically correct.
+
+```json
+{
+  "dependencies": {
+    "homebridge-hue": "*",
+    "homebridge-fakebulb": "*"
+  }
+}
+```
