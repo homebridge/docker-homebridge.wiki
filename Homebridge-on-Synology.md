@@ -121,5 +121,18 @@ To make sure the latest version of any plugin is installed use a ```*```.
 }
 ```
 
+You can delete plugins by removing them from the ```package.json``` file.
+
+After editing the ```package.json``` file restart the Homebridge container to apply the changes.
+
 ## 4. Editing ```config.json```
 
+Most Homebridge plugins require you to add additional configuration in the Homebridge ```config.json``` file which will have been created in the Homebridge configuration folder defined in the above steps. 
+
+You can open and edit the ```config.json``` in a text editor of your choice.
+
+Some editors like **TextEdit** on OSX will try and replace the `"` with non standard quotes which will cause issues - to avoid this use a plain text editor like [Atom](https://atom.io/) or [Visual Studio Community](https://www.visualstudio.com/vs/community/).
+
+You can use [jsonlint.com](http://jsonlint.com/) to verify your ```config.json``` is syntactically correct.
+
+After editing the ```config.json``` file restart the Homebridge container to apply the changes.
