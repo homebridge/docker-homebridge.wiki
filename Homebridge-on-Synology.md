@@ -1,1 +1,1 @@
-Running Homebridge on Synology
+# How to setup Homebridge & Docker on a Synology NAS
