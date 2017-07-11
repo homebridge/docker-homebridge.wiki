@@ -1,13 +1,27 @@
 ## How to setup Homebridge & Docker on a Raspberry Pi
 
-This guide will show you how to run the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image on a Raspberry Pi. 
+This guide will show you how to run the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image on a Raspberry Pi.
+
+- [Requirements](#requirements)
+- [Initial Raspberry Pi Setup](#initial-raspberry-pi-setup)
+- [Step 1: Install Docker](#1-install-docker)
+- [Step 2: Install Docker Compose](#2-install-docker-compose)
+- [Step 3: Create Docker Compose Manifest](#3-create-docker-compose-manifest)
+- [Step 4: Start Homebridge](#4-start-homebridge)
+- [Step 5: Installing Plugins](#5-installing-plugins)
+- [Step 6: Customising config.json](#6-customising-configjson)
+- [Connect iOS / HomeKit](#connect-ios--homekit)
+- [Updating Homebridge](#updating-homebridge)
+- [Shell Access](#shell-access)
 
 ## Requirements 
 
 * A Raspberry Pi 1 Model B or later (including Raspberry Pi Zero W)
 * An SD Card
 
-## Download and Install Raspbian
+## Initial Raspberry Pi Setup
+
+### Download and Install Raspbian
 
 Get the latest copy of **Raspbian Jessie** from the official Raspberry Pi website and image this to your SD card.
 
@@ -15,7 +29,7 @@ https://www.raspberrypi.org/downloads/raspbian/
 
 **Raspbian Jessie Lite** is prefered as there is no need to run a GUI desktop.
 
-## Login
+### Login
 
 Power on your Raspberry Pi and connect to the console using SSH.
 
@@ -25,7 +39,7 @@ ssh pi@raspberry-pi.local
 
 The default username is ```pi``` and password ```raspberry```.
 
-## Install Docker
+## 1. Install Docker
 
 To install Docker run:
 
@@ -40,7 +54,7 @@ sudo usermod -aG docker pi
 ```
 _You will need to logout of the Raspberry Pi and login again in order for your user to pick up the docker group membership._
 
-## Install Docker Compose
+## 2. Install Docker Compose
 
 [Docker Compose](https://docs.docker.com/compose/overview/) allows you to easily create a manifest for your Docker containers. Since Docker Compose does not provide an official binary for ARM, you need to install it using Python:
 
@@ -48,7 +62,7 @@ _You will need to logout of the Raspberry Pi and login again in order for your u
 sudo apt-get -y install python-setuptools && sudo easy_install pip  && sudo pip install docker-compose
 ```
 
-## Install Homebridge Docker Image
+## 3. Create Docker Compose Manifest
 
 Create a new directory to store your homebridge docker-compose manifest and config data in. In this example we will install Homebridge in the ```pi``` user's home directory.
 
@@ -86,6 +100,8 @@ services:
 
 Save and close the file by pressing ```CTRL+X```.
 
+## 4. Start Homebridge
+
 Start the Homebridge Docker container by running:
 
 ```
@@ -104,11 +120,7 @@ docker-compose logs -f
 
 Your Homebridge ```config.json```, plugins and all HomeKit data will be stored in the newly created ```config``` directory.
 
-## Connect With iOS
-
-You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the code displayed in the logs (see above) or the ```config/config.json``` file.
-
-## Installing Plugins
+## 5. Installing Plugins
 
 You can install a plugin using ```yarn```:
 
@@ -122,6 +134,8 @@ Remove a plugin:
 docker-compose exec homebridge yarn remove homebridge-hue
 ```
 
+## 6. Customising ```config.json```
+
 Many plugins will require additional configuration after they are installed. The ```config.json``` file can be found in the newly created ```config``` directory which you can edit using ```nano```:
 
 ```
@@ -133,6 +147,10 @@ You should restart Homebridge after installing any plugins or changing the ```co
 ```
 docker-compose restart homebridge
 ```
+
+## Connect iOS / HomeKit
+
+You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the code displayed in the logs (see above) or the ```config/config.json``` file.
 
 ## Updating Homebridge
 
