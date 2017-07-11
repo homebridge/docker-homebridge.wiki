@@ -96,17 +96,21 @@ After installing a plugin you need to restart the container to activate it. You 
 
 ![sh command](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-240-synology-install-plugin.png)
 
-If you're familiar with the [vi](https://www.howtogeek.com/102468/a-beginners-guide-to-editing-text-files-with-vi/) text editor you can customise the ```config.json``` file using the terminal as well:
-
-```
-vi config.json
-```
-
 ### Method 2: Manually edit the ```package.json``` file
 
-You can also install and remove plugins by editing your ```package.json```  file. To do this open and amend the file using a text editor of your choice.
+You can also install and remove plugins by editing your ```package.json```  file. To do this open and amend the file using a text editor of your choice. 
 
-If you choose to install plugins using this method make sure your JSON is formatted correctly. A missing or extra comma will cause prevent any plugins being installed. You can use [jsonlint.com](http://jsonlint.com/) to verify your ```package.json``` is syntactically correct.
+The ```package.json``` file can be found in the Homebridge configuration folder we created in the above steps after you launch the container at least once.
+
+![sh command](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-250-synology-fs-config.png)
+
+If you choose to install plugins using this method make sure your JSON is formatted correctly. A missing or extra comma will prevent any plugins being installed. 
+
+Some editors like **TextEdit** on OSX will try and replace the `"` with non standard quotes which will cause issues - to avoid this use a plain text editor like [Atom](https://atom.io/) or [Visual Studio Community](https://www.visualstudio.com/vs/community/).
+
+You can use [jsonlint.com](http://jsonlint.com/) to verify your ```package.json``` is syntactically correct.
+
+To make sure the latest version of any plugin is installed use a ```*```.
 
 ```json
 {
@@ -116,3 +120,6 @@ If you choose to install plugins using this method make sure your JSON is format
   }
 }
 ```
+
+## 4. Editing ```config.json```
+
