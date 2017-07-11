@@ -1,6 +1,15 @@
 ## How to setup Homebridge & Docker on a Synology NAS
 
-This guide will show you how to run the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image on a Synology NAS running DSM 6. 
+This guide will show you how to run the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image on a Synology NAS running DSM 6.
+
+- [Requirements](#requirements)
+- [Installing Docker on Synology DSM](#installing-docker-on-synology-dsm)
+- [Step 1: Download Docker Image](#1-download-docker-image)
+- [Step 2: Create Container](#2-create-container)
+- [Step 3: Installing Plugins](#3-installing-plugins)
+  - [Method 1: Using the command line](#method-1-command-line)
+  - [Method 2: Manually edit the package.json file](#method-2-manually-edit-the-packagejson-file)
+- [Step 4: Customising config.json](#4-customising-configjson)
 
 ## Requirements 
 
@@ -125,7 +134,7 @@ You can delete plugins by removing them from the ```package.json``` file.
 
 After editing the ```package.json``` file restart the Homebridge container to apply the changes.
 
-## 4. Editing ```config.json```
+## 4. Customising ```config.json```
 
 Most Homebridge plugins require you to add additional configuration in the Homebridge ```config.json``` file which will have been created in the Homebridge configuration folder defined in the above steps. 
 
