@@ -34,7 +34,7 @@ https://www.raspberrypi.org/downloads/raspbian/
 Power on your Raspberry Pi and connect to the console using SSH.
 
 ```
-ssh pi@raspberry-pi.local
+ssh pi@raspberrypi.local
 ```
 
 The default username is ```pi``` and password ```raspberry```.
