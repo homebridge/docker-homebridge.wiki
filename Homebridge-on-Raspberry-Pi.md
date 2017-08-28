@@ -34,7 +34,7 @@ Get the latest copy of **Raspbian Stretch** from the official [Raspberry Pi webs
 
 By default SSH access and WiFi are disabled in Raspbian. You can enable both these services before we boot from the SD card for the first time - this will avoid the need to ever connect a screen to the Pi.
 
-*These changes to the SD card should be made on your computer before you plug the freshly imaged SD card into the Raspberry Pi for the first time.*
+*The following changes to the freshly imaged SD card should be made on your computer before you plug the card into the Raspberry Pi for the first time.*
 
 #### Enable SSH
 
