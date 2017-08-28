@@ -56,7 +56,7 @@ network={
 
 Power on your Raspberry Pi and connect to the console using SSH.
 
-```
+```shell
 ssh pi@raspberrypi.local
 ```
 
@@ -86,7 +86,7 @@ sudo apt-get update && sudo apt-get install docker-ce
 
 **Add the ```pi``` user to the docker group:**
 
-```
+```shell
 sudo usermod -aG docker pi && logout
 ```
 _You will need to logout of the Raspberry Pi and login again in order for your user to pick up the docker group membership._
