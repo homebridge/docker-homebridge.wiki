@@ -64,16 +64,30 @@ The default username is ```pi``` and password ```raspberry```. You should change
 
 ## 1. Install Docker
 
-To install Docker run:
+**Add Docker’s official GPG key:**
+
+```shell
+curl -fsSL https://download.docker.com/linux/debian/gpg | sudo apt-key add -
+```
+
+**Add the Docker armhf  repository:**
+
+```shell
+echo "deb [arch=armhf] https://download.docker.com/linux/debian \
+     $(lsb_release -cs) stable" | \
+    sudo tee /etc/apt/sources.list.d/docker.list
+```
+
+**Update apt and install Docker:**
+
+```shell
+sudo apt-get update && sudo apt-get install docker-ce
+```
+
+**Add the ```pi``` user to the docker group:**
 
 ```
-curl -sSL https://get.docker.com/ | sh
-```
-
-Add the ```pi``` user to the docker user group:
-
-```
-sudo usermod -aG docker pi
+sudo usermod -aG docker pi && logout
 ```
 _You will need to logout of the Raspberry Pi and login again in order for your user to pick up the docker group membership._
 
