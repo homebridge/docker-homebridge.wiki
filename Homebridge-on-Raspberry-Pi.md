@@ -171,7 +171,7 @@ Your Homebridge ```config.json```, plugins and all HomeKit data will be stored i
 
 ### Method 1: Using Yarn
 
-Installing plugins using `docker-compose exec` and `yarn`is the easiest method:
+Installing plugins using `docker-compose exec` and `yarn` is the easiest method:
 
 ```
 docker-compose exec homebridge yarn add homebridge-hue
