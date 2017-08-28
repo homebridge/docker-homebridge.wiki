@@ -9,6 +9,8 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Step 3: Create Docker Compose Manifest](#3-create-docker-compose-manifest)
 - [Step 4: Start Homebridge](#4-start-homebridge)
 - [Step 5: Installing Plugins](#5-installing-plugins)
+  - [Method 1: Using Yarn](#method-1-using-yarn)
+  - [Method 2: Using the package.json file](#method-2-using-the-packagejson-file)
 - [Step 6: Customising config.json](#6-customising-configjson)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Updating Homebridge](#updating-homebridge)
@@ -64,13 +66,13 @@ The default username is ```pi``` and password ```raspberry```. You should change
 
 ## 1. Install Docker
 
-**Add Docker’s official GPG key:**
+Add Docker’s official GPG key:
 
 ```shell
 curl -fsSL https://download.docker.com/linux/debian/gpg | sudo apt-key add -
 ```
 
-**Add the Docker armhf  repository:**
+Add the Docker armhf  repository:
 
 ```shell
 echo "deb [arch=armhf] https://download.docker.com/linux/debian \
@@ -78,13 +80,13 @@ echo "deb [arch=armhf] https://download.docker.com/linux/debian \
     sudo tee /etc/apt/sources.list.d/docker.list
 ```
 
-**Update apt and install Docker:**
+Update apt and install Docker:
 
 ```shell
 sudo apt-get update && sudo apt-get install docker-ce
 ```
 
-**Add the ```pi``` user to the docker group:**
+Add the ```pi``` user to the docker group:
 
 ```shell
 sudo usermod -aG docker pi && logout
@@ -162,7 +164,9 @@ Your Homebridge ```config.json```, plugins and all HomeKit data will be stored i
 
 ## 5. Installing Plugins
 
-You can install a plugin using ```yarn```:
+### Method 1: Using Yarn
+
+Installing plugins using `docker-compose exec` and `yarn`is the easiest method:
 
 ```
 docker-compose exec homebridge yarn add homebridge-hue
@@ -174,6 +178,39 @@ Remove a plugin:
 docker-compose exec homebridge yarn remove homebridge-hue
 ```
 
+Restart the container to apply the changes:
+
+```
+docker-compose restart homebridge
+```
+
+### Method 2: Using the ```package.json``` file
+
+You can also install and remove plugins by editing your ```package.json```  file. To do this open the file in nano:
+
+```
+nano config/package.json
+```
+
+Example:
+
+```
+{
+  "dependencies": {
+    "homebridge-dummy": "^0.2.0",
+    "homebridge-hue": "*"
+  }
+}
+```
+
+*If you choose to use this method make sure the `package.json` contains valid JSON, an extra or missing comma will cause Homebridge to crash. You can use [jsonlint.com](http://jsonlint.com/) to verify the ```package.json``` is syntactically correct.*
+
+Restart the container to apply the changes:
+
+```
+docker-compose restart homebridge
+```
+
 ## 6. Customising ```config.json```
 
 Many plugins will require additional configuration after they are installed. The ```config.json``` file can be found in the newly created ```config``` directory which you can edit using ```nano```:
@@ -181,6 +218,8 @@ Many plugins will require additional configuration after they are installed. The
 ```
 nano config/config.json
 ```
+
+*Make sure the `config.json` contains valid JSON, an extra or missing comma will cause Homebridge to crash. You can use [jsonlint.com](http://jsonlint.com/) to verify the ```config.json``` is syntactically correct.*
 
 You should restart Homebridge after installing any plugins or changing the ```config.json``` file:
 
