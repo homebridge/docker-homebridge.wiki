@@ -21,13 +21,36 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 ## Initial Raspberry Pi Setup
 
-### Download and Install Raspbian
+### Download and Install Raspbian Stretch
 
-Get the latest copy of **Raspbian Jessie** from the official Raspberry Pi website and image this to your SD card.
+Get the latest copy of **Raspbian Stretch** from the official Raspberry Pi website and image this to your SD card.
 
 https://www.raspberrypi.org/downloads/raspbian/
 
-**Raspbian Jessie Lite** is prefered as there is no need to run a GUI desktop.
+**Raspbian Stretch Lite** is prefered as there is no need to run a GUI desktop.
+
+### Enable SSH and WiFi
+
+By default SSH access and WiFi are disabled in Raspbian. You can enable both these services before we boot from the SD card for the first time - this will avoid the need to ever connect a screen to the Pi.
+
+To enable remote SSH access on first boot create an empty file called `ssh` in the root of the SD card.
+
+If you have a Raspberry Pi with built in WiFi (Pi 2, 3 or Zero W), you can configure WiFi on first boot. To do this create a file named `wpa_supplicant.conf` in the root of the SD card that contains the following (replace the [YOUR_COUNTRY_CODE](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2), YOUR_SSID and YOUR_PASSWORD values):
+
+```
+country=YOUR_COUNTRY_CODE
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+
+network={
+    ssid="YOUR_SSID"
+    scan_ssid=1
+    psk="YOUR_PASSWORD"
+    key_mgmt=WPA-PSK
+}
+```
+
+*This will only work the first time you boot the from the SD card. If you need to change the WiFi network SSID or password in the future you'll need to do it from within Raspbian.*
 
 ### Login
 
@@ -37,7 +60,7 @@ Power on your Raspberry Pi and connect to the console using SSH.
 ssh pi@raspberrypi.local
 ```
 
-The default username is ```pi``` and password ```raspberry```.
+The default username is ```pi``` and password ```raspberry```. You should change the default password now using the `passwd` command.
 
 ## 1. Install Docker
 
