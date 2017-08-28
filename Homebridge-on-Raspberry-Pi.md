@@ -25,11 +25,10 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 ### Download and Install Raspbian Stretch
 
-Get the latest copy of **Raspbian Stretch** from the official Raspberry Pi website and [image this to your SD card](https://www.raspberrypi.org/documentation/installation/installing-images/README.md).
+Get the latest copy of **Raspbian Stretch** from the official [Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/) and image this to your SD card.
 
-https://www.raspberrypi.org/downloads/raspbian/
-
-**Raspbian Stretch Lite** is prefered as there is no need to run a GUI desktop.
+* **Raspbian Stretch Lite** is prefered as there is no need to run a GUI desktop.
+* [How to install Raspberry Pi Operating System Images](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)
 
 ### Configure Raspbian for Headless Boot
 
