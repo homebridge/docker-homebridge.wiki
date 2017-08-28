@@ -59,7 +59,9 @@ network={
 
 ### Login
 
-Power on your Raspberry Pi and connect to the console using SSH.
+Power on your Raspberry Pi and connect to the console using SSH. 
+
+If you're running macOS or have Bonjour for Windows (part of iTunes) installed, you should be able to connect using `raspberrypi.local` as the hostname. If not then you'll need to find out what IP address the Raspberry Pi was assigned and connect using that instead.
 
 ```shell
 ssh pi@raspberrypi.local
