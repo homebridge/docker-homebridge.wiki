@@ -38,7 +38,7 @@ By default SSH access and WiFi are disabled in Raspbian. You can enable both the
 
 #### Enable SSH
 
-To enable remote SSH access on first boot create an empty file called `ssh` in the root of the SD card using.
+To enable remote SSH access on first boot create an empty file called `ssh` in the root of the SD card.
 
 #### Enable WiFi (Optional)
 
