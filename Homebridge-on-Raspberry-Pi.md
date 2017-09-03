@@ -42,7 +42,7 @@ To enable remote SSH access on first boot create an empty file called `ssh` in t
 
 #### Enable WiFi (Optional)
 
-If you have a Raspberry Pi with built in WiFi (Pi 2, 3 or Zero W), you can configure WiFi on first boot. To do this create a file named `wpa_supplicant.conf` in the root of the SD card that contains the following (replace the [YOUR_COUNTRY_CODE](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2), YOUR_SSID and YOUR_PASSWORD values):
+If you have a Raspberry Pi with built in WiFi (Pi 3 or Zero W), you can configure WiFi on first boot. To do this create a file named `wpa_supplicant.conf` in the root of the SD card that contains the following (replace the [YOUR_COUNTRY_CODE](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2), YOUR_SSID and YOUR_PASSWORD values):
 
 ```
 country=YOUR_COUNTRY_CODE
