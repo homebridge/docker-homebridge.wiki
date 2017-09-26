@@ -74,7 +74,7 @@ The default username is ```pi``` and password ```raspberry```. You should change
 Install Docker using the official [convenience script](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#install-using-the-convenience-script):
 
 ```shell
-curl -fsSL get.docker.com | sudo sh
+curl -fsSL https://get.docker.com | sudo sh
 ```
 
 Add the ```pi``` user to the docker group:
