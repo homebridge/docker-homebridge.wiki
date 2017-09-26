@@ -71,24 +71,10 @@ The default username is ```pi``` and password ```raspberry```. You should change
 
 ## 1. Install Docker
 
-Add Docker’s official GPG key:
+Install Docker using the official [convenience script](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#install-using-the-convenience-script):
 
 ```shell
-curl -fsSL https://download.docker.com/linux/debian/gpg | sudo apt-key add -
-```
-
-Add the Docker armhf  repository:
-
-```shell
-echo "deb [arch=armhf] https://download.docker.com/linux/debian \
-    $(lsb_release -cs) stable" | \
-    sudo tee /etc/apt/sources.list.d/docker.list
-```
-
-Update apt and install Docker:
-
-```shell
-sudo apt-get update && sudo apt-get install docker-ce
+curl -fsSL get.docker.com | sudo sh
 ```
 
 Add the ```pi``` user to the docker group:
