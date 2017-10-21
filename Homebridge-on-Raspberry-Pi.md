@@ -160,13 +160,13 @@ Your Homebridge ```config.json```, plugins and all HomeKit data will be stored i
 Installing plugins using `docker-compose exec` and `yarn` is the easiest method:
 
 ```
-docker-compose exec homebridge yarn add homebridge-hue
+docker-compose exec homebridge yarn add homebridge-platform-wemo
 ```
 
 Remove a plugin:
 
 ```
-docker-compose exec homebridge yarn remove homebridge-hue
+docker-compose exec homebridge yarn remove homebridge-platform-wemo
 ```
 
 Restart the container to apply the changes:
@@ -189,7 +189,7 @@ Example:
 {
   "dependencies": {
     "homebridge-dummy": "^0.2.0",
-    "homebridge-hue": "*"
+    "homebridge-platform-wemo": "*"
   }
 }
 ```
