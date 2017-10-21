@@ -92,16 +92,16 @@ Enter the command ```sh```. To keep the container size small ```bash``` is not i
 
 Click on the new ```sh``` command option to spawn a prompt. You can now run the commands to install plugins.
 
-To install a plugin, for example, ```homebridge-hue``` run this command:
+To install a plugin, for example, [`homebridge-platform-wemo`](https://github.com/rudders/homebridge-platform-wemo) run this command:
 
 ```
-yarn add homebridge-hue
+yarn add homebridge-platform-wemo
 ```
 
 To remove a plugin:
 
 ```
-yarn remove homebridge-hue
+yarn remove homebridge-platform-wemo
 ```
 
 After installing a plugin you need to restart the container to activate it. You can do this from the ```Overview``` tab. Adding and removing plugins using this method will automatically update the ```package.json``` file.
@@ -127,8 +127,8 @@ To make sure the latest version of any plugin is installed use a ```*```.
 ```json
 {
   "dependencies": {
-    "homebridge-hue": "*",
-    "homebridge-fakebulb": "*"
+    "homebridge-platform-wemo": "*",
+    "homebridge-dummy": "*"
   }
 }
 ```
