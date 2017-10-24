@@ -13,6 +13,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Viewing Homebridge Logs](#viewing-homebridge-logs)
 - [Viewing Homebridge Logs](#viewing-homebridge-logs)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
+- [Updating Homebridge](#updating-homebridge)
 
 ## Requirements 
 
