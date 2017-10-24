@@ -160,3 +160,15 @@ You can view the Homebridge logs using the ```Log``` tab.
 You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the code displayed in the logs (see above) or the ```config.json``` file.
 
 ![Home app add accessory](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-1-home-app-add-accessory.png)
+
+## Updating Homebridge
+
+To update to the latest version of Homebridge and the oznu/homebridge container:
+
+1. [Download the latest version of Homebridge](#1-download-docker-image)
+2. On the `Container` tab stop the existing Homebridge container
+3. Edit the existing container and change it's name to `homebridge-old`
+3. Select `homebridge-old` then click `Settings` then `Duplicate settings`
+4. Name the container `homebridge`
+5. Start the `homebridge` container
+6. Delete the `homebridge-old` container
