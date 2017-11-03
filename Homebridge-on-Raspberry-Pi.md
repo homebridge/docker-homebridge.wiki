@@ -220,7 +220,11 @@ docker-compose restart homebridge
 
 ## Connect iOS / HomeKit
 
-You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the code displayed in the logs (see above) or the ```config/config.json``` file.
+You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the QR code displayed in the logs (see above).
+
+### Default Pairing Pin: `031-45-154`
+
+If the QR code is not displaying correctly and you're using using iOS 11 you will need to select `Don't have a Code or Can't Scan` and then under the **Manual Code** heading select the `Enter code...` link.
 
 ![Home app add accessory](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-1-home-app-add-accessory.png?test=test)
 
