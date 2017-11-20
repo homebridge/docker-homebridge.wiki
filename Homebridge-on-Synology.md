@@ -66,6 +66,10 @@ Click the ```Network``` tab and check the box to ```Use the same network as Dock
 
 ![Network settings](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-180-synology-network.png)
 
+Click the ```Environment``` tab and add a new environment variable named `DSM_HOSTNAME`. The value of the `DSM_HOSTNAME` environment variable should exactly match the server name as shown under `Synology DSM Control Panel` -> `Info Center` -> `Server name`, it should contain no spaces or special characters.
+
+![Environment variables](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-185-synology-network.png)
+
 Click ```OK``` to save your advanced settings and then click ```Apply``` to start the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) container.
 
 ![Summary](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-190-synology-summary.png)
