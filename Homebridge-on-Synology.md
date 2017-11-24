@@ -16,12 +16,12 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 ## Requirements 
 
-* A [Docker compatible Synology NAS](https://www.synology.com/en-global/dsm/app_packages/Docker)
+* A [Docker compatible Synology NAS](https://www.synology.com/en-global/dsm/packages/Docker)
 * Disk Station Manager 6+
 
 ## Installing Docker on Synology DSM
 
-You can install the Docker app using the Synology DSM [Package Center](https://www.synology.com/en-global/dsm/app_packages/Docker).
+You can install the Docker app using the Synology DSM [Package Center](https://www.synology.com/en-global/dsm/packages/Docker).
 
 ## 1. Download Docker Image
 
