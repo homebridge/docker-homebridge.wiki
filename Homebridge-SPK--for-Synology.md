@@ -1,1 +1,0 @@
-https://github.com/oznu/homebridge-syno-spk
