@@ -71,16 +71,19 @@ The default username is ```pi``` and password ```raspberry```. You should change
 
 ## 1. Install Docker
 
-Install Docker using the official [convenience script](https://docs.docker.com/engine/installation/linux/docker-ce/debian/#install-using-the-convenience-script):
+Install Docker from the official repository by running these commands:
 
 ```shell
-curl -fsSL https://get.docker.com | sudo sh
-```
+# Add Docker’s official GPG key:
+curl -fsSL https://download.docker.com/linux/$(. /etc/os-release; echo "$ID")/gpg | sudo apt-key add -
 
-> There is currently [an issue with the latest release of Docker](https://github.com/moby/moby/issues/35587) that will prevent any Docker containers running on Raspbian. Until this is fixed you will need to downgrade Docker to 17.10.0 by running this command: 
-> ```
-> sudo apt-get install -y docker-ce=17.10.0~ce-0~raspbian --allow-downgrades
-> ```
+# Use the following command to set up the stable repository:
+echo "deb [arch=armhf] https://download.docker.com/linux/raspbian stretch stable" | sudo tee /etc/apt/sources.list.d/docker.list
+
+# Update sources and install docker
+sudo apt-get update
+sudo apt-get install docker-ce
+```
 
 Add the ```pi``` user to the docker group:
 
