@@ -77,6 +77,11 @@ Install Docker using the official [convenience script](https://docs.docker.com/e
 curl -fsSL https://get.docker.com | sudo sh
 ```
 
+> There is currently [an issue with the latest release of Docker](https://github.com/moby/moby/issues/35587) that will prevent any Docker containers running on Raspbian. Until this is fixed you will need to downgrade Docker to 17.10.0 by running this command: 
+> ```
+> sudo apt-get install -y docker-ce=17.10.0~ce-0~raspbian --allow-downgrades
+> ```
+
 Add the ```pi``` user to the docker group:
 
 ```shell
