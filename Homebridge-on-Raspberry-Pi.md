@@ -75,7 +75,7 @@ Install Docker from the official repository by running these commands:
 
 ```shell
 # Add Docker’s official GPG key:
-curl -fsSL https://download.docker.com/linux/$(. /etc/os-release; echo "$ID")/gpg | sudo apt-key add -
+curl -fsSL https://download.docker.com/linux/raspbian/gpg | sudo apt-key add -
 
 # Use the following command to set up the stable repository:
 echo "deb [arch=armhf] https://download.docker.com/linux/raspbian stretch stable" | sudo tee /etc/apt/sources.list.d/docker.list
