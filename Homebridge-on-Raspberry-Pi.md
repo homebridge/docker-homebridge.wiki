@@ -165,7 +165,7 @@ Your Homebridge ```config.json```, plugins and all HomeKit data will be stored i
 
 ### Method 1: Using Yarn
 
-Installing plugins using `docker-compose exec` and `yarn` is the easiest method:
+Installing plugins using `docker-compose exec` and `yarn` is the easiest method. Replace `homebridge-platform-wemo` with the name of the plugin you are wanting to install.
 
 ```
 docker-compose exec homebridge yarn add homebridge-platform-wemo
