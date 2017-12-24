@@ -2,6 +2,8 @@
 
 This guide will show you how to run the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image on a Synology NAS running DSM 6.
 
+**A third-party Synology Package is available that simplifies the process of getting Homebridge up and running in a Docker container on DSM. See [oznu/homebridge-syno-spk](https://github.com/oznu/homebridge-syno-spk#how-to-install) for more details and installation instructions.**
+
 - [Requirements](#requirements)
 - [Installing Docker on Synology DSM](#installing-docker-on-synology-dsm)
 - [Step 1: Download Docker Image](#1-download-docker-image)
