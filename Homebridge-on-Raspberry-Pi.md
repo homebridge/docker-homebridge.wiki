@@ -131,11 +131,14 @@ services:
     environment:
       - PGID=1000
       - PUID=1000
+      - HOMEBRIDGE_CONFIG_UI=1
+      - HOMEBRIDGE_CONFIG_UI_PORT=8080
 ```
 * The ```restart: always``` line instructs docker to setup the container so that it that will automatically start again if the Raspberry Pi is rebooted, or if the container unexpectedly quits or crashes.
 * The ```network_mode: host``` line instructs docker to share the Raspberry Pi's network with the container, allowing your iOS device to find the Homebridge accessory.
 * The ```./config:/homebridge``` instructs docker to share the local folder ```config``` with the container. This will allow you to recreate or update the docker container without losing any Homekit settings or Homebridge plugins.
 * For an explanation of the `PGID` and `PUID` environment variables please see [User & Group Identifiers](https://github.com/oznu/docker-homebridge#user--group-identifiers).
+* The `HOMEBRIDGE_CONFIG_UI` and `HOMEBRIDGE_CONFIG_UI_PORT` enable the [homebridge-config-ui-x](https://github.com/oznu/homebridge-config-ui-x) plugin.
 
 Save and close the file by pressing ```CTRL+X```.
 
@@ -161,74 +164,17 @@ docker-compose logs -f
 
 Your Homebridge ```config.json```, plugins and all HomeKit data will be stored in the newly created ```config``` directory.
 
-## 5. Installing Plugins
+## 5. Managing Homebridge
 
-### Method 1: Using Yarn
+To manage Homebridge go to `http://<ip of raspberry pi>:8080` in your browser. For example, `http://192.168.1.20:8080`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
 
-Installing plugins using `docker-compose exec` and `yarn` is the easiest method. Replace `homebridge-platform-wemo` with the name of the plugin you are wanting to install.
+The default username is **admin** with password **admin**. Remember you will need to restart Homebridge to apply any changes you make to the `config.json`.
 
-```
-docker-compose exec homebridge yarn add homebridge-platform-wemo
-```
-
-Remove a plugin:
-
-```
-docker-compose exec homebridge yarn remove homebridge-platform-wemo
-```
-
-Restart the container to apply the changes:
-
-```
-docker-compose restart homebridge
-```
-
-### Method 2: Using the ```package.json``` file
-
-You can also install and remove plugins by editing your ```package.json```  file. To do this open the file in nano:
-
-```
-nano config/package.json
-```
-
-Example:
-
-```
-{
-  "dependencies": {
-    "homebridge-dummy": "^0.2.0",
-    "homebridge-platform-wemo": "*"
-  }
-}
-```
-
-*If you choose to use this method make sure the `package.json` contains valid JSON, an extra or missing comma will cause Homebridge to crash. You can use [jsonlint.com](http://jsonlint.com/) to verify the ```package.json``` is syntactically correct.*
-
-Restart the container to apply the changes:
-
-```
-docker-compose restart homebridge
-```
-
-## 6. Customising ```config.json```
-
-Many plugins will require additional configuration after they are installed. The ```config.json``` file can be found in the newly created ```config``` directory which you can edit using ```nano```:
-
-```
-nano config/config.json
-```
-
-*Make sure the `config.json` contains valid JSON, an extra or missing comma will cause Homebridge to crash. You can use [jsonlint.com](http://jsonlint.com/) to verify the ```config.json``` is syntactically correct.*
-
-You should restart Homebridge after installing any plugins or changing the ```config.json``` file:
-
-```
-docker-compose restart homebridge
-```
+![Homebridge UI](https://github.com/oznu/homebridge-config-ui-x/blob/master/screenshots/homebridge-config-ui-x-plugins.png)
 
 ## Connect iOS / HomeKit
 
-You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the QR code displayed in the logs (see above).
+You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the QR code displayed in the logs (see above) or in browser using the Homebridge UI.
 
 ### Default Pairing Pin: `031-45-154`
 
