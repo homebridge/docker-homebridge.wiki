@@ -8,7 +8,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Step 2: Install Docker Compose](#2-install-docker-compose)
 - [Step 3: Create Docker Compose Manifest](#3-create-docker-compose-manifest)
 - [Step 4: Start Homebridge](#4-start-homebridge)
-- [Step 5: Managing Homebridge Plugins](#5-managing-homebridge)
+- [Step 5: Managing Homebridge](#5-managing-homebridge)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Updating Homebridge](#updating-homebridge)
 - [Shell Access](#shell-access)
