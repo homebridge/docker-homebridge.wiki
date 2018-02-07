@@ -169,6 +169,12 @@ The default username is **admin** with password **admin**. Remember you will nee
 
 ![Homebridge UI](https://github.com/oznu/homebridge-config-ui-x/blob/master/screenshots/homebridge-config-ui-x-plugins.png)
 
+You can restart the container by running:
+
+```
+docker-compose restart homebridge
+```
+
 ## Connect iOS / HomeKit
 
 You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the QR code displayed in the logs (see above) or in browser using the Homebridge UI.
