@@ -2,6 +2,7 @@
 
 * [How to setup Homebridge & Docker on a Raspberry Pi](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Raspberry-Pi)
 * [How to setup Homebridge & Docker on a Synology NAS](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Synology)
+* [How to setup Homebridge on a Synology NAS using Package Center](https://github.com/oznu/homebridge-syno-spk#how-to-install)
 
 
 ## Image Variants
