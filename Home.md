@@ -1,4 +1,10 @@
-Welcome to the docker-homebridge wiki!
+## Guides
+
+* [How to setup Homebridge & Docker on a Raspberry Pi](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Raspberry-Pi)
+* [How to setup Homebridge & Docker on a Synology NAS](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Synology)
+
+
+## Image Variants
 
 | Image Tag             | Architecture  | OS            | Size   |
 | :-------------------- | :-------------| :------------ | :----  |
