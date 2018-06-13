@@ -16,6 +16,8 @@ We should now be able to log in to LibreELEC via an SSH session on another machi
 ssh root@<IP address of the LibreELEC device> 
 ```
 
+Provide the default password of `libreelec` or `openelec`.
+
 ## 4. Disable LibreELEC's Avahi Service
 
 LibreELEC's `avahi-daemon` service conflicts with the Homebridge process, so you need to disable it first:
