@@ -6,7 +6,7 @@ From the Kodi Confluence main menu, navigate to `SYSTEM` -> `LibreELEC` -> `Serv
 
 ## 2. Install Docker Add-on
 
-From the Kodi Confluence main menu navigate to `Add-ons` -> `Download` -> `Docker`
+From the Kodi Confluence main menu navigate to `Add-ons` -> `Download` -> `Services` -> `Docker`
 
 ## 3. Connect over SSH
 
