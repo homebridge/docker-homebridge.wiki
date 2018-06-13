@@ -8,7 +8,7 @@ From the Kodi Confluence main menu, navigate to `SYSTEM` -> `LibreELEC` -> `Serv
 
 From the Kodi Confluence main menu navigate to `Add-ons` -> `Download` -> `Services` -> `Docker`
 
-## 3. Connect over SSH
+## 3. Connect Over SSH
 
 We should now be able to log in to LibreELEC via an SSH session on another machine on the local network. From this remote machine, enter the following:
 
@@ -35,9 +35,9 @@ This is where your Homebridge `config.json` and other important files will be st
 mkdir /storage/homebridge
 ```
 
-## 6. Determine which image variant to use
+## 6. Determine Which Image Tag To Use
 
-You will need to pick the image variant that matches the device you're running LibreELEC on. Type the following command to check your system architecture:
+You will need to pick the image variant/tag that matches the device you're running LibreELEC on. Type the following command to check your system architecture:
 
 ```
 uname -m
