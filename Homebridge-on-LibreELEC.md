@@ -61,7 +61,23 @@ docker run -d --restart=always --net=host \
   oznu/homebridge:raspberry-pi
 ```
 
-## 8. Managing Homebridge
+## 8. Ensure Homebridge Starts On Boot
+
+Some users have reported Homebridge is not starting on boot despite the container being start with `--restart=always`. Use this workaround if you're experiencing this problem:
+
+Open `/storage/.config/autostart.sh` for editing in nano:
+
+```shell
+nano /storage/.config/autostart.sh
+```
+
+Add this line to the bottom of the file:
+
+```
+docker restart homebridge
+```
+
+## 9. Managing Homebridge
 
 To manage Homebridge go to `http://<IP address of the LibreELEC device>:8581` in your browser. For example, `http://192.168.1.20:8581`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
 
