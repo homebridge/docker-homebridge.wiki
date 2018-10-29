@@ -101,13 +101,13 @@ Click on the new ```sh``` command option to spawn a prompt. You can now run the 
 To install a plugin, for example, [`homebridge-platform-wemo`](https://github.com/rudders/homebridge-platform-wemo) run this command:
 
 ```
-yarn add homebridge-platform-wemo
+npm install homebridge-platform-wemo
 ```
 
 To remove a plugin:
 
 ```
-yarn remove homebridge-platform-wemo
+npm uninstall homebridge-platform-wemo
 ```
 
 After installing a plugin you need to restart the container to activate it. You can do this from the ```Overview``` tab. Adding and removing plugins using this method will automatically update the ```package.json``` file.
