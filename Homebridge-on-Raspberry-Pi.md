@@ -79,7 +79,7 @@ echo "deb [arch=armhf] https://download.docker.com/linux/raspbian stretch stable
 
 # Update sources and install docker
 sudo apt-get update
-sudo apt-get install docker-ce
+sudo apt-get install docker-ce=18.06.1~ce~3-0~raspbian
 ```
 
 Add the ```pi``` user to the docker group:
