@@ -4,11 +4,13 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 - [Requirements](#requirements)
 - [Initial Raspberry Pi Setup](#initial-raspberry-pi-setup)
-- [Step 1: Install Docker](#1-install-docker)
-- [Step 2: Install Docker Compose](#2-install-docker-compose)
-- [Step 3: Create Docker Compose Manifest](#3-create-docker-compose-manifest)
-- [Step 4: Start Homebridge](#4-start-homebridge)
-- [Step 5: Managing Homebridge](#5-managing-homebridge)
+- [Quick Install](#quick-install)
+- [Manual Install](#manual-install)
+  - [Step 1: Install Docker](#1-install-docker)
+  - [Step 2: Install Docker Compose](#2-install-docker-compose)
+  - [Step 3: Create Docker Compose Manifest](#3-create-docker-compose-manifest)
+  - [Step 4: Start Homebridge](#4-start-homebridge)
+- [Managing Homebridge](#managing-homebridge)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Updating Homebridge](#updating-homebridge)
 - [Shell Access](#shell-access)
@@ -65,6 +67,22 @@ ssh pi@raspberrypi.local
 ```
 
 The default username is ```pi``` and password ```raspberry```. You should change the default password now using the `passwd` command.
+
+# Quick Install
+
+The quick install script will install Docker, Docker Compose, setup the `docker-compose.yml` file and start the docker container for you.
+
+To run the quick install script:
+
+```shell
+curl https://raw.githubusercontent.com/oznu/docker-homebridge/master/raspbian-installer.sh -o get-homebridge.sh
+chmod u+x get-homebridge.sh
+./get-homebridge.sh
+```
+
+If you don't want to use the quick install script, you can manually run the steps below.
+
+# Manual Install
 
 ## 1. Install Docker
 
@@ -155,7 +173,7 @@ docker-compose logs -f
 
 Your Homebridge ```config.json```, plugins and all HomeKit data will be stored in the newly created ```config``` directory.
 
-## 5. Managing Homebridge
+# Managing Homebridge
 
 To manage Homebridge go to `http://<ip of raspberry pi>:8080` in your browser. For example, `http://192.168.1.20:8080`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
 
