@@ -22,7 +22,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 ### Download and Install Raspbian Stretch
 
-Get the latest copy of **Raspbian Stretch** from the official [Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/) and image this to your SD card.
+Get the latest copy of **Raspbian Stretch Lite** from the official [Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/) and image this to your SD card.
 
 * **Raspbian Stretch Lite** is prefered as there is no need to run a GUI desktop.
 * [How to install Raspberry Pi Operating System Images](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)
@@ -31,7 +31,7 @@ Get the latest copy of **Raspbian Stretch** from the official [Raspberry Pi webs
 
 By default SSH access and WiFi are disabled in Raspbian. You can enable both these services before we boot from the SD card for the first time - this will avoid the need to ever connect a screen to the Pi.
 
-*The following changes to the freshly imaged SD card should be made on your computer before you plug the card into the Raspberry Pi for the first time.*
+**The following changes to the freshly imaged SD card should be made on your computer before you plug the card into the Raspberry Pi for the first time.**
 
 #### Enable SSH
 
@@ -71,15 +71,9 @@ The default username is ```pi``` and password ```raspberry```. You should change
 Install Docker from the official repository by running these commands:
 
 ```shell
-# Add Docker’s official GPG key:
-curl -fsSL https://download.docker.com/linux/raspbian/gpg | sudo apt-key add -
-
-# Use the following command to set up the stable repository:
-echo "deb [arch=armhf] https://download.docker.com/linux/raspbian stretch stable" | sudo tee /etc/apt/sources.list.d/docker.list
-
-# Update sources and install docker
-sudo apt-get update
-sudo apt-get install docker-ce
+curl -fsSL https://get.docker.com -o get-docker.sh
+chmod u+x get-docker.sh
+sudo VERSION=18.06 ./get-docker.sh
 ```
 
 Add the ```pi``` user to the docker group:
