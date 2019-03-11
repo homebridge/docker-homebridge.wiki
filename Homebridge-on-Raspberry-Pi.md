@@ -72,6 +72,8 @@ The default username is ```pi``` and password ```raspberry```. You should change
 
 The quick install script will install Docker, Docker Compose, setup the `docker-compose.yml` file and start the docker container for you.
 
+[Script Source](https://github.com/oznu/docker-homebridge/blob/master/raspbian-installer.sh)
+
 To run the quick install script:
 
 ```shell
