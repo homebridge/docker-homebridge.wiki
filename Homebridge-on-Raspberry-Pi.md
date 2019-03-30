@@ -77,7 +77,7 @@ The quick install script will install Docker, Docker Compose, setup the `docker-
 To run the quick install script:
 
 ```shell
-curl https://raw.githubusercontent.com/oznu/docker-homebridge/master/raspbian-installer.sh -o get-homebridge.sh
+curl https://raw.githubusercontent.com/oznu/docker-homebridge/master/raspbian-installer.sh?v=2019-03-30 -o get-homebridge.sh
 chmod u+x get-homebridge.sh
 ./get-homebridge.sh
 ```
