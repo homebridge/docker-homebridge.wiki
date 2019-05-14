@@ -84,6 +84,8 @@ chmod u+x get-homebridge.sh
 ./get-homebridge.sh
 ```
 
+Once installed see [Managing Homebridge](#managing-homebridge).
+
 If you don't want to use the quick install script, you can manually run the steps below.
 
 # Manual Install
