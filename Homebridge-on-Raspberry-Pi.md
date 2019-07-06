@@ -26,7 +26,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 ### Download and Install Raspbian Stretch
 
-Get the latest copy of **Raspbian Stretch Lite** [[2019-04-08-raspbian-stretch-lite.zip](http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip)] from the official [Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/) and image this to your SD card.
+Get the latest copy of **Raspbian Stretch Lite** [[2019-04-08-raspbian-stretch-lite.zip](http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip)] from the official [Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/) and burn this to your SD card using [Etcher](https://www.balena.io/etcher/).
 
 **Raspbian Buster** is not currently not supported by Docker, you must use [Raspbian Stretch Lite](http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/)!!
 
