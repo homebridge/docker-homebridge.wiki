@@ -24,14 +24,33 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 ## Initial Raspberry Pi Setup
 
-### Download and Install Raspbian Stretch
+### Download and Install Raspbian
 
-Get the latest copy of **Raspbian Stretch Lite** [[2019-04-08-raspbian-stretch-lite.zip](http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip)] from the official [Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/) and burn this to your SD card using [Etcher](https://www.balena.io/etcher/).
+Select your model:
 
-**Raspbian Buster** is not currently not supported by Docker, you must use [Raspbian Stretch Lite](http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/)!!
+<details><br>
+<summary>Raspberry Pi 1 and Zero W</summary>
+
+> **Raspbian Buster** is not currently not supported by Docker on Raspberry Pi 1 or Zero W devices, you must use [Raspbian Stretch Lite](http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/)!!
+
+Get a copy of **Raspbian Stretch Lite** [[2019-04-08-raspbian-stretch-lite.zip](http://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip)] from the official [Raspberry Pi website](https://downloads.raspberrypi.org/raspbian/images/raspbian-2019-04-09/) and burn this to your SD card using [Etcher](https://www.balena.io/etcher/).
 
 * **Raspbian Stretch Lite** is prefered as there is no need to run a GUI desktop.
 * [How to install Raspberry Pi Operating System Images](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)
+
+***
+</details>
+
+<details><br>
+<summary>Raspberry Pi 3 and 4</summary>
+
+Get the latest copy of **Raspbian Buster Lite** [[raspbian-lite-latest.zip](https://downloads.raspberrypi.org/raspbian_lite_latest)] from the official [Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/) and burn this to your SD card using [Etcher](https://www.balena.io/etcher/).
+
+* **Raspbian Buster Lite** is prefered as there is no need to run a GUI desktop.
+* [How to install Raspberry Pi Operating System Images](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)
+
+***
+</details>
 
 ### Configure Raspbian for Headless Boot
 
@@ -96,11 +115,27 @@ If you don't want to use the quick install script, you can manually run the step
 
 Install Docker from the official repository by running these commands:
 
+<details><br>
+<summary>Raspberry Pi 1 and Zero W</summary>
+
 ```shell
 curl -fsSL https://get.docker.com -o get-docker.sh
 chmod u+x get-docker.sh
 sudo VERSION=18.06 ./get-docker.sh
 ```
+***
+</details>
+
+<details><br>
+<summary>Raspberry Pi 3 and 4</summary>
+
+```shell
+curl -fsSL https://get.docker.com -o get-docker.sh
+chmod u+x get-docker.sh
+sudo ./get-docker.sh
+```
+***
+</details>
 
 Add the ```pi``` user to the docker group:
 
@@ -111,11 +146,29 @@ _You will need to logout of the Raspberry Pi and login again in order for your u
 
 ## 2. Install Docker Compose
 
-[Docker Compose](https://docs.docker.com/compose/overview/) allows you to easily create a manifest for your Docker containers. Since Docker Compose does not provide an official binary for ARM, you need to install it using Python:
+[Docker Compose](https://docs.docker.com/compose/overview/) allows you to easily create a manifest for your Docker containers.
+
+<details><br>
+<summary>Raspberry Pi 1 and Zero W</summary>
+
+Since Docker Compose does not provide an official binary for Raspbian Stretch, you need to install it using Python:
 
 ```
 sudo apt-get -y install python-setuptools && sudo easy_install pip  && sudo pip install docker-compose~=1.23.0
 ```
+
+***
+</details>
+
+<details><br>
+<summary>Raspberry Pi 3 and 4</summary>
+
+```
+sudo apt-get -y install docker-compose
+```
+
+***
+</details>
 
 ## 3. Create Docker Compose Manifest
 
