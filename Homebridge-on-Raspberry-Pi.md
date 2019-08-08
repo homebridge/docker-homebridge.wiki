@@ -19,8 +19,8 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 > If you are going to use plugins that require access to the Raspberry Pi's GPIO or Bluetooth radio, or require hardware video decoding, you should be aware using Docker to run Homebridge may add an additional layer of complexity to your setup. If this is the case may wish to consider [Setting up Homebridge with Systemd](https://github.com/oznu/homebridge-config-ui-x/wiki/Homebridge-&-Systemd-(Raspbian,-Ubuntu,-Debian)) instead. 
 
-* A Raspberry Pi 1 Model B or later (including Raspberry Pi Zero W)
-* An SD Card
+* Raspberry Pi 1 or Raspberry Pi Zero W (with Raspbian Stretch only)
+* Raspberry Pi 3 or Raspberry Pi 4 (with Raspbian Buster)
 
 ## Initial Raspberry Pi Setup
 
