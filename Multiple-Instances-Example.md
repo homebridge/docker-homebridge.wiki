@@ -28,7 +28,7 @@ services:
     restart: always
     network_mode: host
     environment:
-      - TZ=TZ=Australia/Canberra
+      - TZ=Australia/Canberra
       - PGID=1000
       - PUID=1000
     volumes:
