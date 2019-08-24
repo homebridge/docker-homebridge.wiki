@@ -22,7 +22,7 @@ Name container, click advanced settings.
 
 Set environment.
 
-<img width="1423" alt="Screen Shot 2019-08-24 at 11 18 52 pm" src="https://user-images.githubusercontent.com/3979615/63638137-c5c00c80-c6c7-11e9-9831-1c2bff4ef5c7.png">
+![image](https://user-images.githubusercontent.com/3979615/63638137-c5c00c80-c6c7-11e9-9831-1c2bff4ef5c7.png)
 
 Set network mode to "Host".
 
