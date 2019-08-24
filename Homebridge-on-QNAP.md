@@ -2,7 +2,9 @@
 
 Create folder.
 
-<img width="1426" alt="Screen Shot 2019-08-24 at 11 21 29 pm" src="https://user-images.githubusercontent.com/3979615/63638112-6d890a80-c6c7-11e9-9c3e-1ff223360b83.png">
+![image](https://user-images.githubusercontent.com/3979615/63638294-be016780-c6c9-11e9-8b0d-4117135f33fd.png)
+
+![image](https://user-images.githubusercontent.com/3979615/63638295-c063c180-c6c9-11e9-9974-04203e377515.png)
 
 Go to create tab and search for homebridge and pick oznu/homebridge.
 
@@ -10,27 +12,28 @@ Go to create tab and search for homebridge and pick oznu/homebridge.
 
 Choose the latest tag.
 
-<img width="1423" alt="Screen Shot 2019-08-24 at 11 17 43 pm" src="https://user-images.githubusercontent.com/3979615/63638133-a5904d80-c6c7-11e9-8922-49af556f20fb.png">
+![image](https://user-images.githubusercontent.com/3979615/63638300-d3769180-c6c9-11e9-902f-55f4e62e1f1d.png)
 
 Name container, click advanced settings.
 
-<img width="1423" alt="Screen Shot 2019-08-24 at 11 18 00 pm" src="https://user-images.githubusercontent.com/3979615/63638135-b4770000-c6c7-11e9-8ce8-033dd56b238d.png">
+![image](https://user-images.githubusercontent.com/3979615/63638323-22242b80-c6ca-11e9-9c00-1415c5b302ff.png)
+
 
 Set environment.
 
-![image](https://user-images.githubusercontent.com/3979615/63638137-c5c00c80-c6c7-11e9-9831-1c2bff4ef5c7.png)
+![image](https://user-images.githubusercontent.com/3979615/63638325-23edef00-c6ca-11e9-9f86-5e7bb0f2372f.png)
 
 Set network mode to "Host".
 
-![image](https://user-images.githubusercontent.com/3979615/63638149-da9ca000-c6c7-11e9-9a13-447b148fbf2b.png)
+![image](https://user-images.githubusercontent.com/3979615/63638326-25b7b280-c6ca-11e9-843e-69fc01ff28a8.png)
 
 Set volume.
 
-![image](https://user-images.githubusercontent.com/3979615/63638165-eee09d00-c6c7-11e9-9040-108b2691f53c.png)
+![image](https://user-images.githubusercontent.com/3979615/63638327-27817600-c6ca-11e9-8fab-3c94f64d361d.png)
 
 Confirm settings are correct.
 
-![image](https://user-images.githubusercontent.com/3979615/63638174-0c156b80-c6c8-11e9-9798-4169fb7837de.png)
+![image](https://user-images.githubusercontent.com/3979615/63638328-29e3d000-c6ca-11e9-8e95-2acb7acc109c.png)
 
 Wait for image to download and the container to be created.
 
