@@ -4,13 +4,9 @@ Create folder.
 
 <img width="1426" alt="Screen Shot 2019-08-24 at 11 21 29 pm" src="https://user-images.githubusercontent.com/3979615/63638112-6d890a80-c6c7-11e9-9c3e-1ff223360b83.png">
 
-Go to create tab.
+Go to create tab and search for homebridge and pick oznu/homebridge.
 
-<img width="1423" alt="Screen Shot 2019-08-24 at 11 17 29 pm" src="https://user-images.githubusercontent.com/3979615/63638122-85608e80-c6c7-11e9-954c-f7706d57412c.png">
-
-Search for homebridge and pick oznu/homebridge.
-
-<img width="1423" alt="Screen Shot 2019-08-24 at 11 17 38 pm" src="https://user-images.githubusercontent.com/3979615/63638129-96a99b00-c6c7-11e9-8b12-6a838c5a3d56.png">
+![image](https://user-images.githubusercontent.com/3979615/63638285-a32ef300-c6c9-11e9-8c4a-54f290e04acf.png)
 
 Choose the latest tag.
 
