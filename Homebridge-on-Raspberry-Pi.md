@@ -210,13 +210,19 @@ If the QR code is not displaying correctly and you're using using iOS 11 you wil
 
 To update Homebridge or Node.js to the latest version you just need to pull the latest version of [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/).
 
+Go to the directory containing your` docker-compose.yml` file:
+
+```
+cd /home/pi/homebridge
+```
+
 Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
 
 ```
 docker-compose pull homebridge
 ```
 
-If a newer version of the image was downloaded, recreate the container using the new image by running the ```up``` command again:
+If a newer version of the image was downloaded, upgrade the container using the new image by running the ```up``` command again:
 
 ```
 docker-compose up -d
