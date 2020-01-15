@@ -12,7 +12,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
   - [Step 4: Start Homebridge](#4-start-homebridge)
 - [Managing Homebridge](#managing-homebridge)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
-- [Updating Homebridge](#updating-homebridge)
+- [Updating Homebridge / Node.js](#updating-homebridge--nodejs)
 - [Shell Access](#shell-access)
 
 ## Requirements
@@ -206,9 +206,9 @@ If the QR code is not displaying correctly and you're using using iOS 11 you wil
 
 ![Home app add accessory](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-1-home-app-add-accessory.png?test=test)
 
-## Updating Homebridge
+## Updating Homebridge / Node.js
 
-To update Homebridge to the latest version you just need to pull the latest version of [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/).
+To update Homebridge or Node.js to the latest version you just need to pull the latest version of [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/).
 
 Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
 
