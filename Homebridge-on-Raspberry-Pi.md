@@ -17,7 +17,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 ## Requirements
 
-> :bulb: Homebridge also provides a prebuilt [Raspberry Pi Image](https://github.com/homebridge/homebridge-raspbian-image#readme) built on Raspbian Lite. If you're just starting out, this is the best option.
+> :bulb: Homebridge also provides a [Raspberry Pi Image](https://github.com/homebridge/homebridge-raspbian-image#readme) built on Raspbian Lite. If you're just starting out, this is the best option.
 
 > If you are going to use plugins that require access to the Raspberry Pi's GPIO or Bluetooth radio, or require hardware video decoding, you should be aware using Docker to run Homebridge may add an additional layer of complexity to your setup. If this is the case may wish to consider [Setting up Homebridge with Systemd](https://github.com/oznu/homebridge-config-ui-x/wiki/Homebridge-&-Systemd-(Raspbian,-Ubuntu,-Debian)) instead. 
 
