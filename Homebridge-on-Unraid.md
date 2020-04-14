@@ -7,6 +7,9 @@ WIP
 
 <img width="750" alt="Screen Shot 2020-04-13 at 11 02 18 PM" src="https://user-images.githubusercontent.com/9875439/79184837-e6fe7600-7dda-11ea-8f9d-26d67b3bc2c6.png">
 ```
+<img width="1440" alt="Screen Shot 2020-04-14 at 8 15 12 AM" src="https://user-images.githubusercontent.com/9875439/79231606-f35eef00-7e2b-11ea-8502-590490c23dd2.png">
+<img width="1440" alt="Screen Shot 2020-04-14 at 8 15 31 AM" src="https://user-images.githubusercontent.com/9875439/79231620-f659df80-7e2b-11ea-86db-70e0b83bff85.png">
+
 <img width="533" alt="Screen Shot 2020-04-13 at 10 56 01 PM" src="https://user-images.githubusercontent.com/9875439/79184841-e8c83980-7dda-11ea-8c03-3dbb411d3719.png">
 <img width="533" alt="Screen Shot 2020-04-13 at 10 55 53 PM" src="https://user-images.githubusercontent.com/9875439/79184842-e8c83980-7dda-11ea-8e1a-6249d77390ed.png">
 <img width="533" alt="Screen Shot 2020-04-13 at 10 55 41 PM" src="https://user-images.githubusercontent.com/9875439/79184843-e8c83980-7dda-11ea-8761-8c9f73f64f5d.png">
