@@ -1,18 +1,37 @@
-WIP
+# WIP
+## How to setup Homebridge & Docker on an Unraid Server
 
-- First go to App Tab of Unraid Server to search: `oznu/docker-homebridge`.
-<img width="750" alt="Screen Shot 2020-04-13 at 11 09 51 PM" src="https://user-images.githubusercontent.com/9875439/79185265-0a75f080-7ddc-11ea-8b60-34ebc865cc2c.png">
+This guide will show you how to run the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image on an Unraid Server.
 
-- After getting container installed we will setup the container.
+- [Requirements](#requirements)
+- [Installing Docker on an Unraid Server](#installing-docker-on-an-unraid-server)
+- [Step 1: Download Docker Image](#1-download-docker-image)
+- [Step 2: Create Container](#2-create-container)
+- [Step 3: Installing Plugins](#3-installing-plugins)
+  - [Method 1: Using the command line](#method-1-command-line)
+  - [Method 2: Manually edit the package.json file](#method-2-manually-edit-the-packagejson-file)
+- [Step 4: Customising config.json](#4-customising-configjson)
+- [Viewing Homebridge Logs](#viewing-homebridge-logs)
+- [Connect iOS / HomeKit](#connect-ios--homekit)
+- [Updating Homebridge](#updating-homebridge)
 
-<img width="750" alt="Screen Shot 2020-04-13 at 11 02 18 PM" src="https://user-images.githubusercontent.com/9875439/79184837-e6fe7600-7dda-11ea-8f9d-26d67b3bc2c6.png">
-```
-<img width="1440" alt="Screen Shot 2020-04-14 at 8 15 12 AM" src="https://user-images.githubusercontent.com/9875439/79231606-f35eef00-7e2b-11ea-8502-590490c23dd2.png">
-<img width="1440" alt="Screen Shot 2020-04-14 at 8 15 31 AM" src="https://user-images.githubusercontent.com/9875439/79231620-f659df80-7e2b-11ea-86db-70e0b83bff85.png">
+## Requirements 
 
-<img width="533" alt="Screen Shot 2020-04-13 at 10 56 01 PM" src="https://user-images.githubusercontent.com/9875439/79184841-e8c83980-7dda-11ea-8c03-3dbb411d3719.png">
-<img width="533" alt="Screen Shot 2020-04-13 at 10 55 53 PM" src="https://user-images.githubusercontent.com/9875439/79184842-e8c83980-7dda-11ea-8e1a-6249d77390ed.png">
-<img width="533" alt="Screen Shot 2020-04-13 at 10 55 41 PM" src="https://user-images.githubusercontent.com/9875439/79184843-e8c83980-7dda-11ea-8761-8c9f73f64f5d.png">
-<img width="531" alt="Screen Shot 2020-04-13 at 10 55 30 PM" src="https://user-images.githubusercontent.com/9875439/79184844-e960d000-7dda-11ea-99d3-2aec7b6c0379.png">
-<img width="536" alt="Screen Shot 2020-04-13 at 10 55 21 PM" src="https://user-images.githubusercontent.com/9875439/79184847-e960d000-7dda-11ea-923a-c629674fe929.png">
-```
+* A [Docker compatible Synology NAS](https://www.synology.com/en-global/dsm/packages/Docker)
+* Disk Station Manager 6+
+
+## Installing Docker on an Unraid Server
+
+You can install the Docker app using the Synology DSM [Package Center](https://www.synology.com/en-global/dsm/packages/Docker).
+
+## 1. Download Docker Image
+
+- From the Unraid Dashboard, go to the `Apps` section and then search for and download the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image.
+- Click "Click Here To Get More Results From DockerHub", so that it pulls in [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/). 
+
+<span align="center">
+
+<a href=""><img width="355" alt="oznu/homebridge" src="https://user-images.githubusercontent.com/9875439/79282627-4c09a880-7e7b-11ea-971c-6805c3e7fb23.png?small" width="500px"></a>
+
+
+</span>
