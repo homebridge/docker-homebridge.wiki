@@ -49,11 +49,11 @@ A new container using the [oznu/homebridge](https://hub.docker.com/r/oznu/homebr
 
 - For `Extra Parameters` type in `--restart=always`. This is recommended if you want your container to automatically restart after your Unraid Server reboots or if Homebridge crashes.
 
-![Create container](https://user-images.githubusercontent.com/9875439/79282644-5035c600-7e7b-11ea-91d6-63b86a2fb54b.png)
+![Create container](https://user-images.githubusercontent.com/9875439/79395221-cb13e500-7f3e-11ea-896d-669ecd1dba03.png)
 
 - Select `Add another Path, Port, Variable, Label or Device` to add the following: `Web UI Port`, `PUID`, `PGID`, `Homebridg Config UI`, and `Config UI Port`.
 
-![General settings](https://user-images.githubusercontent.com/9875439/79282645-5035c600-7e7b-11ea-890d-7295e9e928aa.png)
+![General settings](https://user-images.githubusercontent.com/9875439/79395224-cbac7b80-7f3e-11ea-8b79-f4d9f41448a9.png)
 
 - Setup Each Below:
 	- `Config Folder`: 
@@ -64,7 +64,7 @@ A new container using the [oznu/homebridge](https://hub.docker.com/r/oznu/homebr
 		- `Access Mode`: `Read/Write`
 		- `Required`: `Yes` 
 
-	![Config Folder](https://user-images.githubusercontent.com/9875439/79282636-4f049900-7e7b-11ea-9300-48506a0dcfe5.png)
+	![Config Folder](https://user-images.githubusercontent.com/9875439/79282636-4f049900-7e7b-11ea-9300-48506a0dcfe5.png?small)
 
 	- `Web UI Port`:
 		- `Config Type`: `Port`
@@ -74,7 +74,7 @@ A new container using the [oznu/homebridge](https://hub.docker.com/r/oznu/homebr
 		- `Connection Type`: `TCP`
 		- `Required`: `Yes`
 
-	![Web UI Port](https://user-images.githubusercontent.com/9875439/79282631-4dd36c00-7e7b-11ea-8823-d4d60b6f93d9.png?small)
+	![Web UI Port](https://user-images.githubusercontent.com/9875439/79395218-ca7b4e80-7f3e-11ea-89d5-613101e09473.png?small)
 
 	- `PUID`:
 		- `Config Type`: `Variable`
@@ -83,7 +83,7 @@ A new container using the [oznu/homebridge](https://hub.docker.com/r/oznu/homebr
 		- `Value`: `1000`
 		- `Required`: `Yes`
 
-	![PUID](https://user-images.githubusercontent.com/9875439/79282643-4f9d2f80-7e7b-11ea-9dd4-bb5efe253fa0.png?small)
+	![PUID](https://user-images.githubusercontent.com/9875439/79395216-c94a2180-7f3e-11ea-93c9-c854c83ef9f1.png?small)
 
 	- `PGID`:
 		- `Config Type`: `Variable`
@@ -92,7 +92,7 @@ A new container using the [oznu/homebridge](https://hub.docker.com/r/oznu/homebr
 		- `Value`: `1000`
 		- `Required`: `Yes`
 
-	![PGID](https://user-images.githubusercontent.com/9875439/79282638-4f9d2f80-7e7b-11ea-9c77-6a2d81c4198c.png?small)
+	![PGID](https://user-images.githubusercontent.com/9875439/79395214-c8b18b00-7f3e-11ea-8c74-3a377b7e3d8c.png?small)
 
 	- `Homebridge Config UI`:
 		- `Config Type`: `Variable`
@@ -101,7 +101,7 @@ A new container using the [oznu/homebridge](https://hub.docker.com/r/oznu/homebr
 		- `Value`: `1`
 		- `Required`: `Yes`
 
-	![Homebridg Config UI](https://user-images.githubusercontent.com/9875439/79282637-4f049900-7e7b-11ea-8a8b-cecdd9cc74ab.png?small)
+	![Homebridg Config UI](https://user-images.githubusercontent.com/9875439/79395213-c7805e00-7f3e-11ea-8252-831474ad0487.png?small)
 
 	- `Config UI Port`:
 		- `Config Type`: `Variable`
@@ -110,7 +110,7 @@ A new container using the [oznu/homebridge](https://hub.docker.com/r/oznu/homebr
 		- `Value`: `8581`, Same as `Web UI Port`
 		- `Required`: `Yes`
 
-	![onfig UI Port](https://user-images.githubusercontent.com/9875439/79282636-4f049900-7e7b-11ea-9300-48506a0dcfe5.png)
+	![onfig UI Port](https://user-images.githubusercontent.com/9875439/79395208-c5b69a80-7f3e-11ea-89ec-bbb519ccc49a.png?small)
 
 ## 3. Installing Plugins
 
