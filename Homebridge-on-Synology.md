@@ -185,10 +185,13 @@ When using iOS 11 you will need to select `Don't have a Code or Can't Scan` and 
 
 To update to the latest version of Homebridge and the oznu/homebridge container:
 
-1. [Download the latest version of Homebridge](#1-download-docker-image)
-2. On the `Container` tab stop the existing Homebridge container
-3. Edit the existing container and change it's name to `homebridge-old`
-3. Select `homebridge-old` then click `Settings` then `Duplicate settings`
-4. Name the container `homebridge`
-5. Start the `homebridge` container
-6. Delete the `homebridge-old` container
+1. On the `Container` tab stop the existing Homebridge container (Select the container, then Action > Stop).
+1. Edit the existing container and change it's name to `homebridge-old`. 
+1. Go to the Image tab in Docker. Note the tag of the docker image you have been using. Probably `homebridge:noavahi`. You will need to know this for the following steps. 
+1. Delete that image.
+1. Go to the `Registry` tab and find `oznu/Homebridge` by searching for `oznu homebridge`. Choose the same tag that you saw in the step above.
+1. [Download the that Image](#1-download-docker-image)
+1. Go to the `Container` tab and select `homebridge-old` then click `Settings` then `Duplicate settings`. 
+1. Rename the container `homebridge`. 
+1. Start the `homebridge` container. 
+1. Delete the `homebridge-old` container once you have confirmed everything is working.
