@@ -191,7 +191,7 @@ To update to the latest version of Homebridge and the oznu/homebridge container 
 1. Delete that image.
 1. Go to the `Registry` tab and find `oznu/Homebridge` by searching for `oznu homebridge`. Choose the same tag that you saw in the step above.
 1. [Download the that Image](#1-download-docker-image)
-1. Go to the `Container` tab and select `homebridge-old` then click `Settings` then `Duplicate settings`. 
-1. Rename the container `homebridge`. 
-1. Start the `homebridge` container. 
-1. Delete the `homebridge-old` container once you have confirmed everything is working.
+1. When the image download is complete, go to the `Container` tab and select `homebridge-old` then click `Settings` then `Duplicate settings`. 
+1. Rename the container `homebridge`.
+1. Start the `homebridge` container.
+1. Delete the `homebridge-old` container once you have confirmed everything is working. 
