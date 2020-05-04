@@ -12,6 +12,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
   - [Method 2: Manually edit the package.json file](#method-2-manually-edit-the-packagejson-file)
 - [Step 4: Customising config.json](#4-customising-configjson)
 - [Viewing Homebridge Logs](#viewing-homebridge-logs)
+- [Opening Ports / HomeKit](#Open-Ports-homekit)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Updating Homebridge](#updating-homebridge)
 
@@ -170,6 +171,15 @@ After editing the ```config.json``` file restart the Homebridge container to app
 You can view the Homebridge logs using the ```Log``` tab.
 
 ![view logs](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-210-synology-log.png)
+
+## Opening Ports / HomeKit
+If you have a firewall set up on your Synology you must open the following ports using TCP or your 
+1. 8581 homebridge
+1. 5353 mDNS
+1. 51827 Homekit Protocol
+1. 8123 Home Assistant interface
+
+See `Control Panel > Security > Firewall > Edit Rules`
 
 ## Connect iOS / HomeKit
 
