@@ -32,8 +32,11 @@ The easiest way to get Homebridge running on your Synology NAS is to use the [Sy
 1. Download the latest `.spk` from here: https://github.com/oznu/homebridge-syno-spk/releases/latest
 1. Open Package Center in DSM and select the `Manual Install` option.
 1. Click `Yes` when warned about using a package from an unknown publisher.
-1. Enter the path where you want Homebridge to store it's config.
-1. Complete the wizard. The first time you install may take some time as the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image is downloaded from Docker Hub.
+1. Create Homebridge File Share: Enter the path where you want Homebridge to store it's config, defaults to "/volume1/docker/homebridge".
+1. Select Image Type: Select ? (todo add info on what implications on selecting Alpine vs Debian and with or without avahi are)
+1. Homebridge Config UI X: Select `Yes`.
+1. Confirm Settings: Select `Run after installation`. Click `Apply`. 
+1. `Installing...` will be shown - the first time you install may take some time as the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image is downloaded from Docker Hub.
 1. Use the Homebridge app icon in the main menu to access the [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) where you can manage your setup.
 
 ## 1. Download Docker Image
