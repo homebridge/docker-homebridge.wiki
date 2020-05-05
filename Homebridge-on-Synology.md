@@ -177,11 +177,9 @@ You can view the Homebridge logs using the ```Log``` tab.
 
 ## Opening Ports / Synology
 If you have a firewall set up on your Synology you must open the following ports using TCP or homebridge won’t be able to work properly with HomeKit:
-1. 8581 homebridge
+1. 8581 homebridge interface
 1. 5353 mDNS
 1. 51827 Homekit Protocol
-1. 8123 Home Assistant interface
-
 See `Control Panel > Security > Firewall > Edit Rules`
 
 ## Connect iOS / HomeKit
