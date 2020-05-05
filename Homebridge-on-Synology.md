@@ -37,7 +37,7 @@ The easiest way to get Homebridge running on your Synology NAS is to use the [Sy
 1. Homebridge Config UI X: Select `Yes`.
 1. Confirm Settings: Select `Run after installation`. Click `Apply`. 
 1. `Installing...` will be shown - the first time you install may take some time as the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image is downloaded from Docker Hub.
-1. Use the Homebridge app icon in the main menu to access the [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) where you can manage your setup.
+1. Use the Homebridge app icon in the main menu or if there is no icon then go to Homebridge in Package Manager and click the URL to access the [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) where you can manage your setup.
 
 ## 1. Download Docker Image
 
