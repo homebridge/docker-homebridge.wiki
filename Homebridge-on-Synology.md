@@ -3,6 +3,7 @@
 This guide will show you how to run the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image on a Synology NAS running DSM 6.
 
 - [Requirements](#requirements)
+- [Limitations](#limitations)
 - [Installing Docker on Synology DSM](#installing-docker-on-synology-dsm)
 - [Homebridge Package For Synology DSM](#homebridge-package-for-synology-dsm)
 - [Step 1: Download Docker Image](#1-download-docker-image)
@@ -20,6 +21,10 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 * A [Docker compatible Synology NAS](https://www.synology.com/en-global/dsm/packages/Docker)
 * Disk Station Manager 6+
+
+## Limitations 
+
+* Not suitable for HomeKit cameras. The Docker container does not have access to the hardware video encoder.
 
 ## Installing Docker on Synology DSM
 
