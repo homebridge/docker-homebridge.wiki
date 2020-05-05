@@ -12,7 +12,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
   - [Method 2: Manually edit the package.json file](#method-2-manually-edit-the-packagejson-file)
 - [Step 4: Customising config.json](#4-customising-configjson)
 - [Viewing Homebridge Logs](#viewing-homebridge-logs)
-- [Opening Ports / HomeKit](#Open-Ports-homekit)
+- [Opening Ports / HomeKit](#Opening-Ports-homekit)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Updating Homebridge](#updating-homebridge)
 
