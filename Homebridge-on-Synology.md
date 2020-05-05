@@ -176,7 +176,7 @@ You can view the Homebridge logs using the ```Log``` tab.
 ![view logs](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-210-synology-log.png)
 
 ## Opening Ports / Synology
-If you have a firewall set up on your Synology you must open the following ports using TCP or homebridge wont be able to work people rly with HomeKit 
+If you have a firewall set up on your Synology you must open the following ports using TCP or homebridge won’t be able to work people rly with HomeKit 
 1. 8581 homebridge
 1. 5353 mDNS
 1. 51827 Homekit Protocol
