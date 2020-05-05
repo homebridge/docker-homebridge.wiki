@@ -184,7 +184,7 @@ If you have a firewall set up on your Synology you must open the following ports
 |51827|Homekit Protocol (allows pairing homebridge to HomeKit)|
 |5353|mDNS (without it, you get “No Response” from devices when lookups fail.)|
 
-See `Control Panel > Security > Firewall > Edit Rules`
+See `Control Panel > Security > Firewall > Edit Rules`. 
 
 ## Connect iOS / HomeKit
 
