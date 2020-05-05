@@ -180,6 +180,7 @@ If you have a firewall set up on your Synology you must open the following ports
 1. 8581 homebridge interface
 1. 5353 mDNS
 1. 51827 Homekit Protocol
+
 See `Control Panel > Security > Firewall > Edit Rules`
 
 ## Connect iOS / HomeKit
