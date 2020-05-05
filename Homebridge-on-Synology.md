@@ -179,7 +179,7 @@ You can view the Homebridge logs using the ```Log``` tab.
 If you have a firewall set up on your Synology you must open the following ports using TCP or homebridge won’t be able to work properly with HomeKit:
 1. 8581 homebridge interface
 1. 51827 Homekit Protocol (allows pairing to HomeKit)
-1. 5353 mDNS (Without it, you get “No Response” from devices when lookups fail.)
+1. 5353 mDNS (without it, you get “No Response” from devices when lookups fail.)
 
 See `Control Panel > Security > Firewall > Edit Rules`
 
