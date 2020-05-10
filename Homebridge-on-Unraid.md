@@ -6,7 +6,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Installing Docker on an Unraid Server](#installing-docker-on-an-unraid-server)
 - [Step 1: Download Docker Image](#1-download-docker-image)
 - [Step 2: Create Container](#2-create-container)
-- [Step 3: Managing Homebridge](#3-managing-homebridges)
+- [Step 3: Managing Homebridge](#3-managing-homebridge)
 - [Viewing Homebridge Logs](#viewing-homebridge-logs)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Updating Homebridge](#updating-homebridge)
