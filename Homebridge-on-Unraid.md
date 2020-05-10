@@ -6,8 +6,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Installing Docker on an Unraid Server](#installing-docker-on-an-unraid-server)
 - [Step 1: Download Docker Image](#1-download-docker-image)
 - [Step 2: Create Container](#2-create-container)
-- [Step 3: Installing Plugins](#3-installing-plugins)
-- [Step 4: Customising config.json](#4-customising-configjson)
+- [Step 3: Managing Homebridge](#3-managing-homebridges)
 - [Viewing Homebridge Logs](#viewing-homebridge-logs)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Updating Homebridge](#updating-homebridge)
@@ -112,25 +111,13 @@ A new container using the [oznu/homebridge](https://hub.docker.com/r/oznu/homebr
 
 	![onfig UI Port](https://user-images.githubusercontent.com/9875439/79395208-c5b69a80-7f3e-11ea-89ec-bbb519ccc49a.png?small)
 
-## 3. Installing Plugins
+## 3. Managing Homebridge
 
-Plugins can be install on Config UI X as you would normally.
+To manage Homebridge go to `http://<ip of nas>:8581` in your browser. For example, `http://192.168.1.20:8581`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
 
-## 4. Customising ```config.json```
+The default username is **admin** with password **admin**. Remember you will need to restart Homebridge to apply any changes you make to the `config.json`.
 
-Most Homebridge plugins require you to add additional configuration in the Homebridge ```config.json``` file which will have been created in the Homebridge configuration folder defined in the above steps. 
-
-You can open and edit the ```config.json``` in a text editor of your choice.
-
-Some editors like **TextEdit** on OSX will try and replace the `"` with non standard quotes which will cause issues - to avoid this use a plain text editor like [Atom](https://atom.io/) or [Visual Studio Community](https://www.visualstudio.com/vs/community/).
-
-You can use [jsonlint.com](http://jsonlint.com/) to verify your ```config.json``` is syntactically correct.
-
-After editing the ```config.json``` file restart the Homebridge container to apply the changes.
-
-## Viewing Homebridge Logs
-
-You can view the Homebridge logs using the ```Log``` tab on Config UI X.
+![Homebridge UI](https://github.com/oznu/homebridge-config-ui-x/blob/master/screenshots/homebridge-config-ui-x-plugins.png)
 
 ## Connect iOS / HomeKit
 
