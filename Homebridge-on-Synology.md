@@ -15,7 +15,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Viewing Homebridge Logs](#viewing-homebridge-logs)
 - [Opening Ports / Synology](#opening-ports--synology)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
-- [Reboot / Synology](#nightly-reboot)
+- [Reboot / Synology](#scheduled-reboot)
 - [Updating Homebridge](#updating-homebridge)
 
 ## Requirements 
@@ -163,7 +163,7 @@ You can delete plugins by removing them from the ```package.json``` file.
 
 After editing the ```package.json``` file restart the Homebridge container to apply the changes.
 
-## 4. Customising ```config.json```
+## 4. Customizing ```config.json```
 
 Most Homebridge plugins require you to add additional configuration in the Homebridge ```config.json``` file which will have been created in the Homebridge configuration folder defined in the above steps. 
 
@@ -202,11 +202,22 @@ When using iOS 11 you will need to select `Don't have a Code or Can't Scan` and 
 
 ![Home app add accessory](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-1-home-app-add-accessory.png)
 
-## Nightly Reboot
-Optionally you can schedule Synology to reboot homebridge in the middle of the night. 
+## Scheduled Reboot
+Optionally, you can schedule Synology to reboot homebridge in the middle of the night. 
 1. Login to your Synology and open the Control Panel. 
 1. Choose `Task Scheduler`. 
-1. Choose `Create` and then `New`.
+1. Choose `Create` and then `Scheduled Task` and `User-defined Script`.
+1. Under `Task` give it a name like, `Reboot homebridge` or whatever you like. 
+1. Leave `User` set to `root`. 
+1. Open the `Schedule` Tab and set whatever time you would like to run the reboot. Daily, weekly, etc. Note, Reboot takes about 40 seconds max. 
+1. Open the `Task Settings` tab and enter the following. Note the part before `&&` will log all reboots to a file in your homebridge directory before the reboot occurs. You can skip that if you prefer.
+
+```
+	/bin/echo "$(date) rebooting homebridge..." >> 
+	/volume1/docker/homebridge/update.log && \
+	sudo /usr/local/bin/docker container restart homebridge
+```
+![Task Scheduler](https://i.ibb.co/MMvSgMd/IMG-3204.png)
 
 ## Updating Homebridge
 
