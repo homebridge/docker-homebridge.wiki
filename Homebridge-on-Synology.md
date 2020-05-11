@@ -217,7 +217,7 @@ Optionally, you can schedule Synology to reboot homebridge at a convenient time 
 	/volume1/docker/homebridge/update.log && \
 	sudo /usr/local/bin/docker container restart homebridge
 ```
-![Task Scheduler](https://i.ibb.co/MMvSgMd/IMG-3204.png)
+![Task Scheduler](https://i.ibb.co/cDM8Xx7/IMG-3204.png)
 
 ## Updating Homebridge
 
