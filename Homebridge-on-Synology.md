@@ -15,6 +15,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Viewing Homebridge Logs](#viewing-homebridge-logs)
 - [Opening Ports / Synology](#opening-ports--synology)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
+- [Reboot / Synology](#nightly-reboto--synology)
 - [Updating Homebridge](#updating-homebridge)
 
 ## Requirements 
@@ -200,6 +201,10 @@ You should now be able to see the ```Homebridge``` as a new HomeKit accessory in
 When using iOS 11 you will need to select `Don't have a Code or Can't Scan` and then under the **Manual Code** heading select the `Enter code...` link.
 
 ![Home app add accessory](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-1-home-app-add-accessory.png)
+
+## Nightly Reboot
+Optionally you can schedule Synology to reboot homebridge in the middle of the night. 
+
 
 ## Updating Homebridge
 
