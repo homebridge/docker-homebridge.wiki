@@ -213,9 +213,9 @@ Optionally, you can schedule Synology to reboot homebridge at a convenient time 
 1. Open the `Task Settings` tab and enter the following. Note the part before `&&` (all of line 2) will log all reboots to a file in your homebridge directory before the reboot occurs. You can skip that if you prefer. If you include it, make sure that permissions are set correctly for that file.
 
 ```
-	/bin/echo "$(date) rebooting homebridge..." >> 
-	/volume1/docker/homebridge/update.log && \
-	sudo /usr/local/bin/docker container restart homebridge
+/bin/echo "$(date) rebooting homebridge..." >> 
+/volume1/docker/homebridge/update.log && \
+sudo /usr/local/bin/docker container restart homebridge
 ```
 ![Task Scheduler](https://i.ibb.co/Jc6DfQL/IMG-3204.png)
 
