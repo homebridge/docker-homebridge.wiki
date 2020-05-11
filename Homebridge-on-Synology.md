@@ -203,7 +203,7 @@ When using iOS 11 you will need to select `Don't have a Code or Can't Scan` and 
 ![Home app add accessory](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-1-home-app-add-accessory.png)
 
 ## Scheduled Reboot
-Optionally, you can schedule Synology to reboot homebridge in the middle of the night. 
+Optionally, you can schedule Synology to reboot homebridge at a convenient time such as the middle of the night.
 1. Login to your Synology and open the Control Panel. 
 1. Choose `Task Scheduler`. 
 1. Choose `Create` and then `Scheduled Task` and `User-defined Script`.
