@@ -210,7 +210,7 @@ Optionally, you can schedule Synology to reboot homebridge at a convenient time 
 1. Under `Task` give it a name like, `Reboot homebridge` or whatever you like. 
 1. Leave `User` set to `root`. 
 1. Open the `Schedule` Tab and set whatever time you would like to run the reboot. Daily, weekly, etc. Note, Reboot takes about 40 seconds max. 
-1. Open the `Task Settings` tab and enter the following. Note the part before `&&` will log all reboots to a file in your homebridge directory before the reboot occurs. You can skip that if you prefer.
+1. Open the `Task Settings` tab and enter the following. Note the part before `&&` (all of line 2) will log all reboots to a file in your homebridge directory before the reboot occurs. You can skip that if you prefer.
 
 ```
 	/bin/echo "$(date) rebooting homebridge..." >> 
