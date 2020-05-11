@@ -204,7 +204,9 @@ When using iOS 11 you will need to select `Don't have a Code or Can't Scan` and 
 
 ## Nightly Reboot
 Optionally you can schedule Synology to reboot homebridge in the middle of the night. 
-
+1. Login to your Synology and open the Control Panel. 
+1. Choose `Task Scheduler`. 
+1. Choose `Create` and then `New`.
 
 ## Updating Homebridge
 
