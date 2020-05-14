@@ -16,7 +16,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Opening Ports / Synology](#opening-ports--synology)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Scheduled Reboot / Synology](#scheduled-reboot)
-- [Updating Homebridge](#updating-homebridge-on-synology)
+- [Updating Homebridge on Synology](#updating-homebridge-on-synology)
 
 ## Requirements 
 
