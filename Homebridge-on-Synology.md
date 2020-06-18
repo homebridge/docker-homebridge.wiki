@@ -11,7 +11,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Step 3: Installing Plugins](#3-installing-plugins)
   - [Method 1: Using the command line](#method-1-command-line)
   - [Method 2: Manually edit the package.json file](#method-2-manually-edit-the-packagejson-file)
-- [Step 4: Customizing config.json](#4-customizing-configjson)
+- [Step 4: Customising config.json](#4-customising-configjson)
 - [Viewing Homebridge Logs](#viewing-homebridge-logs)
 - [Opening Ports / Synology](#opening-ports--synology)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
