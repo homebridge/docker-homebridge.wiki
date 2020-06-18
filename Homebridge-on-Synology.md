@@ -163,7 +163,7 @@ You can delete plugins by removing them from the ```package.json``` file.
 
 After editing the ```package.json``` file restart the Homebridge container to apply the changes.
 
-## 4. Customizing config.json
+## 4. Customising config.json
 Most Homebridge plugins require you to add additional configuration in the Homebridge ```config.json``` file which will have been created in the Homebridge configuration folder defined in the above steps. 
 
 You can open and edit the ```config.json``` in a text editor of your choice.
