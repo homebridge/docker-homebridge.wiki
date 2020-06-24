@@ -25,7 +25,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 ## Limitations 
 
-* Not suitable for HomeKit cameras. The Docker container does not have access to the hardware video encoder.
+* The Docker container does not have access to the hardware video encoder.
 
 ## Installing Docker on Synology DSM
 
