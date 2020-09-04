@@ -71,7 +71,8 @@ http://yourfirewallaLANIP:8080
 
 8. Add `"mdns": { "interface": "LAN-IP-of-Gold" }` to your homebridge `config.json` file. Check [here](https://github.com/homebridge/homebridge/issues/1957) for more details. For example, 
 
-```{
+```
+{
 "mdns": {
 "interface": "192.168.0.1"
 },
