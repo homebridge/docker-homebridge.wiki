@@ -1,0 +1,93 @@
+[Firewalla Gold](https://firewalla.com/products/firewalla-gold) can run Homebridge in a docker. Here are the steps necessary to get that working. 
+
+1. Login to Firewalla. username is 'pi' (and is unchangable). 
+1. Create a homebridge directory. 
+
+```
+pi@firewalla:~ (Firewalla) $ mkdir homebridge
+```
+
+3. Create a `docker-compose.yml` file
+
+```
+pi@firewalla:~ (Firewalla) $ cd homebridge/
+pi@firewalla:~/homebridge (Firewalla) $ ls
+pi@firewalla:~/homebridge (Firewalla) $ vi docker-compose.yml
+
+```
+enter the following: 
+```
+version: '2'
+services:
+  homebridge:
+    image: oznu/homebridge:latest
+    container_name: homebridge
+    restart: always
+    network_mode: host
+    environment:
+      - PGID=1000
+      - PUID=1000
+      - HOMEBRIDGE_CONFIG_UI=1
+      - HOMEBRIDGE_CONFIG_UI_PORT=8080
+      - TZ=Set your timezone appropriately
+    volumes:
+      - ./homebridge:/homebridge
+```
+
+4. Start docker and pull the image.
+
+```pi@firewalla:~/homebridge (Firewalla) $ sudo service docker start
+pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose up -d
+Pulling homebridge (oznu/homebridge:latest)...
+latest: Pulling from oznu/homebridge
+cbdbe7a5bc2a: Pull complete
+611b74f36822: Pull complete
+ea7e7f0d86d0: Pull complete
+1b679d7d92e2: Pull complete
+Digest: sha256:3bc5476f7003f6b95071c2bcace31479c7a6498051e431970f674c6bdcf5336f
+Status: Downloaded newer image for oznu/homebridge:latest
+Creating homebridge ... done
+```
+
+5. Verify the Homebrdige container is running.
+
+```
+pi@firewalla:~/homebridge (Firewalla) $ sudo docker ps
+CONTAINER ID        IMAGE                    COMMAND             CREATED              STATUS              PORTS               NAMES
+cfb1c63c8b36        oznu/homebridge:latest   "/init"             About a minute ago   Up About a minute                       homebridge
+pi@firewalla:~/homebridge (Firewalla) $ 
+```
+
+6. Set docker to run after reboot.
+```
+sudo systemctl enable docker
+```
+
+7. Confirm the homebridge container is running using the terminal (step 5) or, open the UI
+
+```
+http://yourfirewallaLANIP:8080
+```
+
+8. Add `"mdns": { "interface": "LAN-IP-of-Gold" }` to your homebridge `config.json` file. Check this for more details [https://github.com/homebridge/homebridge/issues/1957](https://github.com/homebridge/homebridge/issues/1957) For example, 
+
+```{
+"mdns": {
+"interface": "192.168.0.1"
+},
+     "bridge": {
+     "name": "Homebridge Firewalla",
+     "username": "1B:20:2J:1A:1C:4B",
+     "port": 52175,
+     "pin": "093-48-135"
+},
+```
+Note, the username does not have to be the MAC address of your firewalla.
+
+9. Change the user name, PIN, and hostname in the homebridge `config.json`.
+10. Delete “persist” and “accessories“ dirs in the `/homebridge/homebridge` directory.
+11. Restart the docker container.
+12. Open the homebridge UI in a browser again.
+13. Add the homebridge accessory to Home by scanning the QR Code.
+
+Note firewalla will show an IPV6 address in the UI even if you have disabled ipv6. Also, it will report your WAN IP as the ipv4 address which isn’t standard for homebridge. Neither of these seems to impact things working though.
