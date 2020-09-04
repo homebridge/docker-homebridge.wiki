@@ -1,4 +1,4 @@
-[Firewalla Gold](https://firewalla.com/products/firewalla-gold) can run Homebridge in a docker. Here are the steps necessary to get that working. 
+[Firewalla Gold](https://firewalla.com/products/firewalla-gold) is a multi-gigabit router with a firewall and built in VPN server and client that runs on Ubuntu and so it can run lots of things, including docker. Here are the steps necessary to get homebridge running on Firewalla. 
 
 1. Login to Firewalla. username is 'pi' (and is unchangable). 
 1. Create a homebridge directory. 
