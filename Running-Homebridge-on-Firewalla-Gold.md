@@ -34,7 +34,7 @@ services:
       - ./homebridge:/homebridge
 ```
 
-4. Start docker and pull the image.
+4. Start docker and pull the latest image.
 
 ```pi@firewalla:~/homebridge (Firewalla) $ sudo service docker start
 pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose up -d
@@ -59,6 +59,7 @@ pi@firewalla:~/homebridge (Firewalla) $
 ```
 
 6. Set docker to run after reboot.
+
 ```
 sudo systemctl enable docker
 ```
@@ -69,7 +70,7 @@ sudo systemctl enable docker
 http://yourfirewallaLANIP:8080
 ```
 
-8. Add `"mdns": { "interface": "LAN-IP-of-Gold" }` to your homebridge `config.json` file. Check this for more details [https://github.com/homebridge/homebridge/issues/1957](https://github.com/homebridge/homebridge/issues/1957) For example, 
+8. Add `"mdns": { "interface": "LAN-IP-of-Gold" }` to your homebridge `config.json` file. Check [here](https://github.com/homebridge/homebridge/issues/1957) for more details. For example, 
 
 ```{
 "mdns": {
