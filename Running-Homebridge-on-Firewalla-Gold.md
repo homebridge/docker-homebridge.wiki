@@ -11,7 +11,7 @@ pi@firewalla:~ (Firewalla) $ mkdir homebridge
 
 ```
 pi@firewalla:~ (Firewalla) $ cd homebridge/
-pi@firewalla:~/homebridge (Firewalla) $ ls
+pi@firewalla:~/homebridge (Firewalla) $ pwd
 pi@firewalla:~/homebridge (Firewalla) $ vi docker-compose.yml
 ```
 enter the following: 
