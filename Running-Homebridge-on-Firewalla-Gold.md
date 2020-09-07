@@ -90,7 +90,7 @@ Note, the username does not have to be the MAC address of your firewalla.
 11. Restart the docker container.
 12. Open the homebridge UI in a browser again.
 13. Add the homebridge accessory to Home by scanning the QR Code.
-14. Go to the home ridge UI and the Plugins tab. Search for, “Homebridge Dummy” And install it.
+14. Go to the home ridge UI and the Plugins tab. Search for, “Homebridge Dummy” and install it.
 15. Add the required configuration  by opening the Config tab in thee UI. Within the accessories section, add this (an example). If there’s no accessory homekit may not shoe anything when you try to add the homebridge accessory. 
 
 ````
