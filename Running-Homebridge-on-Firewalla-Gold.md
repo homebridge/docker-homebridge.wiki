@@ -144,3 +144,4 @@ add the following to the Accessory part of Homebridge config.json
 
 2. Install [home bridge-Linux-temperature](https://github.com/cmsj/homebridge-linux-temperature#readme)
 3. Restart homebridge
+![](https://i.ibb.co/x8sWZgX/17-D20170-3373-42-DC-9843-DA7277871-C6-D.png[)
