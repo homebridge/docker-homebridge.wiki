@@ -107,3 +107,40 @@ Note, the username does not have to be the MAC address of your firewalla.
 ````
 
 Note firewalla will show an IPV6 address in the UI even if you have disabled ipv6. Also, it will report your WAN IP as the ipv4 address which isn’t standard for homebridge. Neither of these seems to impact things working though.
+
+# Track firewalla CPU temperature 
+
+Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this:
+
+1. install
+add the following to the Accessory part of Homebridge config.json
+
+````
+{
+"accessory": "LinuxTemperature",
+"name": "Core 0 Temperature",
+"sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp2_input",
+"divisor": 1000
+},
+{
+"accessory": "LinuxTemperature",
+"name": "Core 1 Temperature",
+"sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp3_input",
+"divisor": 1000
+},
+{
+"accessory": "LinuxTemperature",
+"name": "core 2 Temperature",
+"sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp4_input",
+"divisor": 1000
+},
+{
+"accessory": "LinuxTemperature",
+"name": "Core 3 Temperature",
+"sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp5_input",
+"divisor": 1000
+}
+````
+
+2. Install [home bridge-Linux-temperature](https://github.com/cmsj/homebridge-linux-temperature#readme)
+3. Restart homebridge
