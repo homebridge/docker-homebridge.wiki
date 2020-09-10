@@ -71,7 +71,7 @@ sudo systemctl enable docker
 http://yourfirewallaLANIP:8080
 ```
 
-If firewalla is your DNS server you can try ``http://fire.walla:8080/``
+If firewalla is your DNS server, you can also try ``http://fire.walla:8080/``
 
 The default homebridge user/password is admin/admin.
 
