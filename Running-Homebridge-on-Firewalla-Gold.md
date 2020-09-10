@@ -1,4 +1,6 @@
-[Firewalla Gold](https://firewalla.com/products/firewalla-gold) ([GitHub](https://github.com/firewalla/firewalla)) is a multi-gigabit router with a firewall and built in VPN server and client that runs on Ubuntu and so it can run lots of things, including docker. Here are the steps necessary to get homebridge running on Firewalla. 
+[Firewalla Gold](https://firewalla.com/products/firewalla-gold) ([GitHub](https://github.com/firewalla/firewalla)) is a multi-gigabit router with a firewall and built in VPN server and client that runs on Ubuntu and so it can run lots of things, including docker. Here are the steps necessary to get homebridge running on Firewalla.
+
+## Installation
 
 1. Login to Firewalla. username is `pi` (and is unchangable). Your password is generated in the Firewalla app. `Settings > Advanced > Configurations SSH Console`
 1. Create a homebridge directory. 
@@ -108,7 +110,7 @@ Note, the username does not have to be the MAC address of your firewalla.
 
 Note firewalla will show an IPV6 address in the UI even if you have disabled ipv6. Also, it will report your WAN IP as the ipv4 address which isn’t standard for homebridge. Neither of these seems to impact things working though.
 
-# Track firewalla CPU temperature 
+## Track firewalla CPU temperature 
 
 Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this:
 
