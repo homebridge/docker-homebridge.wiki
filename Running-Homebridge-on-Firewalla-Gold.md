@@ -114,8 +114,7 @@ Note firewalla will show an IPV6 address in the UI even if you have disabled ipv
 
 Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this:
 
-1. install
-add the following to the Accessory part of Homebridge config.json
+1. Add the following to the Accessory part of Homebridge `config.json`
 
 ````
 {
