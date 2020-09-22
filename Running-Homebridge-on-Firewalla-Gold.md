@@ -1,6 +1,7 @@
 [Firewalla Gold](https://firewalla.com/products/firewalla-gold) ([GitHub](https://github.com/firewalla/firewalla)) is a multi-gigabit router with a firewall and built in VPN server and client that runs on Ubuntu and so it can run lots of things, including docker. Here are the steps necessary to get homebridge running on Firewalla.
 
 - [Installation](#installation)
+- [Starting Docker at Firewalla Reboot](#Starting-Docker-at-Firewalla-Reboot)
 - [Updating Homebridge / Node.js](#updating-homebridge---nodejs)
 - [Shell Access](#shell-access)
 - [Track firewalla CPU temperature](#track-firewalla-cpu-temperature)
@@ -122,7 +123,7 @@ Note, the username does not have to be the MAC address of your firewalla.
 
 Note firewalla will show an IPV6 address in the UI even if you have disabled ipv6. Also, it will report your WAN IP as the ipv4 address which isn’t standard for homebridge. Neither of these seems to impact things working though.
 
-## Starting Docker at restart
+## Starting Docker at Firewalla Reboot
 
 1. Find out your docker ID number by 
 
