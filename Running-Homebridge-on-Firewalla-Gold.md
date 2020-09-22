@@ -122,6 +122,33 @@ Note, the username does not have to be the MAC address of your firewalla.
 
 Note firewalla will show an IPV6 address in the UI even if you have disabled ipv6. Also, it will report your WAN IP as the ipv4 address which isn’t standard for homebridge. Neither of these seems to impact things working though.
 
+## Starting Docker at restart
+
+1. Find out your docker ID number by 
+
+```
+pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker ps
+CONTAINER ID        IMAGE                    COMMAND             CREATED             STATUS              PORTS               NAMES
+f4d71703ff4a        oznu/homebridge:latest   "/init"             12 hours ago        Up 6 minutes                            homebridge
+```
+You will need the container id to put inside the quotes where it says `dockerid` below. 
+
+2. Create a file called `start.sh` in `/home/pi/.firewalla/config/post_main.d` containing the following:
+
+```
+#!/bin/bash
+dockerid=""
+  
+# disable ping
+sudo iptables -A FW_INPUT_DROP -i $(frcc | jq -r '.routing.global.default.viaIntf') -p icmp -j FW_DROP
+
+# start docker
+cd /homebridge
+sudo systemctl enable docker
+sudo docker start $dockerid
+```
+
+Now docker should restart if you reboot Firewalla. (Note, currently only enabled on 1.971 early access.
 
 ## Updating Homebridge / Node.js
 
