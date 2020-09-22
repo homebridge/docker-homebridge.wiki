@@ -96,8 +96,7 @@ Note, the username does not have to be the MAC address of your firewalla.
 
 ```
 % cd /homebridge/homebridge
-% rm persist
-% rm accessories
+% rm persist accessories
 ```
 
 11. Restart the docker container. (In the homebridbe UI top right menu, “Restart Container”.)
