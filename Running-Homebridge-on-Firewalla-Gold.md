@@ -37,7 +37,8 @@ services:
 
 4. Start docker and pull the latest image.
 
-```pi@firewalla:~/homebridge (Firewalla) $ sudo service docker start
+```
+pi@firewalla:~/homebridge (Firewalla) $ sudo service docker start
 pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose up -d
 Pulling homebridge (oznu/homebridge:latest)...
 latest: Pulling from oznu/homebridge
@@ -115,6 +116,37 @@ Note, the username does not have to be the MAC address of your firewalla.
 ````
 
 Note firewalla will show an IPV6 address in the UI even if you have disabled ipv6. Also, it will report your WAN IP as the ipv4 address which isn’t standard for homebridge. Neither of these seems to impact things working though.
+
+
+## Updating Homebridge / Node.js
+
+To update Homebridge or Node.js to the latest version you just need to pull the latest version of [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/).
+
+Go to the directory containing your` docker-compose.yml` file:
+
+```
+cd /homebridge
+```
+
+Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
+
+```
+docker-compose pull homebridge
+```
+
+If a newer version of the image was downloaded, upgrade the container using the new image by running the ```up``` command again:
+
+```
+docker-compose up -d
+```
+
+## Shell Access
+
+If you require shell access to the container you can run:
+
+```
+docker-compose exec homebridge sh
+```
 
 ## Track firewalla CPU temperature 
 
