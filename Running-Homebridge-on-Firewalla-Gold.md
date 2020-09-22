@@ -7,7 +7,7 @@
 
 ## Installation
 
-1. [Login](https://help.firewalla.com/hc/en-us/articles/115004397274-How-to-access-Firewalla-using-SSH-) to Firewalla. username is `pi` (and is unchangable). Your password is generated in the Firewalla app. `Settings > Advanced > Configurations SSH Console`
+1. [Login](https://help.firewalla.com/hc/en-us/articles/115004397274-How-to-access-Firewalla-using-SSH-) to Firewalla. The username is `pi` (and is unchangable). Your password is generated in the Firewalla app. `Settings > Advanced > Configurations SSH Console`
 1. Create a homebridge directory. 
 
 ```
