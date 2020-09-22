@@ -125,7 +125,13 @@ Note firewalla will show an IPV6 address in the UI even if you have disabled ipv
 
 ## Starting Docker at Firewalla Reboot
 
-1. Find out your docker ID number by 
+1. Make and cd to the directory where you can create startup scripts `/home/pi/.firewalla/config/post_main.d`
+```
+pi@firewalla:~/ (Firewalla) $ mkdir /home/pi/.firewalla/config/post_main.d
+pi@firewalla:~/ (Firewalla) $ cd /home/pi/.firewalla/config/post_main.dridge
+```
+
+2. Find out your docker ID number by 
 
 ```
 pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker ps
@@ -134,7 +140,7 @@ f4d71703ff4a        oznu/homebridge:latest   "/init"             12 hours ago   
 ```
 You will need the container id to put inside the quotes where it says `dockerid` below. 
 
-2. Create a file called `start.sh` in `/home/pi/.firewalla/config/post_main.d` containing the following:
+3. Create a file called `start.sh` in `/home/pi/.firewalla/config/post_main.d` containing the following:
 
 ```
 #!/bin/bash
