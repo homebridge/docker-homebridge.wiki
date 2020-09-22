@@ -1,0 +1,4 @@
+- [Installation](#installation)
+- [Updating Homebridge / Node.js](#updating-homebridge---nodejs)
+- [Shell Access](#shell-access)
+- [Track firewalla CPU temperature](#track-firewalla-cpu-temperature)
