@@ -125,19 +125,19 @@ To update Homebridge or Node.js to the latest version you just need to pull the 
 Go to the directory containing your` docker-compose.yml` file:
 
 ```
-cd /homebridge
+pi@firewalla:~/homebridge (Firewalla) $ cd /homebridge
 ```
 
 Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
 
 ```
-docker-compose pull homebridge
+pi@firewalla:~/homebridge (Firewalla) $ docker-compose pull homebridge
 ```
 
 If a newer version of the image was downloaded, upgrade the container using the new image by running the ```up``` command again:
 
 ```
-docker-compose up -d
+pi@firewalla:~/homebridge (Firewalla) $ docker-compose up -d
 ```
 
 ## Shell Access
@@ -145,7 +145,7 @@ docker-compose up -d
 If you require shell access to the container you can run:
 
 ```
-docker-compose exec homebridge sh
+pi@firewalla:~/homebridge (Firewalla) $ docker-compose exec homebridge sh
 ```
 
 ## Track firewalla CPU temperature 
