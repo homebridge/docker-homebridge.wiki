@@ -1,5 +1,10 @@
 [Firewalla Gold](https://firewalla.com/products/firewalla-gold) ([GitHub](https://github.com/firewalla/firewalla)) is a multi-gigabit router with a firewall and built in VPN server and client that runs on Ubuntu and so it can run lots of things, including docker. Here are the steps necessary to get homebridge running on Firewalla.
 
+- [Installation](#installation)
+- [Updating Homebridge / Node.js](#updating-homebridge---nodejs)
+- [Shell Access](#shell-access)
+- [Track firewalla CPU temperature](#track-firewalla-cpu-temperature)
+
 ## Installation
 
 1. [Login](https://help.firewalla.com/hc/en-us/articles/115004397274-How-to-access-Firewalla-using-SSH-) to Firewalla. username is `pi` (and is unchangable). Your password is generated in the Firewalla app. `Settings > Advanced > Configurations SSH Console`
