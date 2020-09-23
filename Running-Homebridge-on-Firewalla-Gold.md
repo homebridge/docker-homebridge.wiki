@@ -188,7 +188,7 @@ pi@firewalla:~/homebridge (Firewalla) $ docker-compose up -d
 If you require shell access to the container you can run:
 
 ```
-pi@firewalla:~/homebridge (Firewalla) $ docker-compose exec homebridge sh
+pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose exec homebridge sh
 ```
 
 ## Track firewalla CPU temperature 
