@@ -163,7 +163,7 @@ Now docker should restart if you reboot Firewalla.
 
 To update Homebridge or Node.js to the latest version you just need to pull the latest version of [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/).
 
-Go to the directory containing your` docker-compose.yml` file:
+Go to the directory containing your `docker-compose.yml` file:
 
 ```
 pi@firewalla:~/homebridge (Firewalla) $ cd /homebridge
