@@ -125,6 +125,8 @@ Note firewalla will show an IPV6 address in the UI even if you have disabled ipv
 
 ## Starting Docker at Firewalla Reboot
 
+Note, currently this is only enabled on 1.971 early access.
+
 1. Make and cd to the directory where you can create startup scripts `/home/pi/.firewalla/config/post_main.d`
 ```
 pi@firewalla:~/ (Firewalla) $ mkdir /home/pi/.firewalla/config/post_main.d
@@ -155,7 +157,7 @@ sudo systemctl enable docker
 sudo docker start $dockerid
 ```
 
-Now docker should restart if you reboot Firewalla. (Note, currently only enabled on 1.971 early access.
+Now docker should restart if you reboot Firewalla.
 
 ## Updating Homebridge / Node.js
 
