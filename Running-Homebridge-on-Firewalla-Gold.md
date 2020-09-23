@@ -5,7 +5,7 @@
 ](#Starting-Homebridge-Docker-Automatically-at-Firewalla-Reboot 
 )
 - [Updating Homebridge / Node.js](#updating-homebridge---nodejs)
-- [Shell Access to Homebridge](#shell-access-to-Homebridge)
+- [Shell Access to Your docker Container](#shell-access-to-your-docker-Container)
 - [Track firewalla CPU temperature](#track-firewalla-cpu-temperature)
 
 ## Installation
