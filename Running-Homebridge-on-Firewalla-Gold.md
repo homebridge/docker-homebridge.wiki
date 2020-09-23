@@ -1,9 +1,11 @@
 [Firewalla Gold](https://firewalla.com/products/firewalla-gold) ([GitHub](https://github.com/firewalla/firewalla)) is a multi-gigabit router with a firewall and built in VPN server and client that runs on Ubuntu and so it can run lots of things, including docker. Here are the steps necessary to get homebridge running on Firewalla.
 
 - [Installation](#installation)
-- [Starting Docker at Firewalla Reboot](#Starting-Docker-at-Firewalla-Reboot)
+- [Starting Homebridge Docker Automatically at Firewalla Reboot 
+](#Starting-Homebridge-Docker-Automatically-at-Firewalla-Reboot 
+)
 - [Updating Homebridge / Node.js](#updating-homebridge---nodejs)
-- [Shell Access](#shell-access)
+- [Shell Access to Homebridge](#shell-access-to-Homebridge)
 - [Track firewalla CPU temperature](#track-firewalla-cpu-temperature)
 
 ## Installation
@@ -13,13 +15,12 @@
 
 ```
 pi@firewalla:~ (Firewalla) $ mkdir homebridge
+pi@firewalla:~ (Firewalla) $ cd homebridge/
 ```
 
 3. Create a `docker-compose.yml` file
 
 ```
-pi@firewalla:~ (Firewalla) $ cd homebridge/
-pi@firewalla:~/homebridge (Firewalla) $ pwd
 pi@firewalla:~/homebridge (Firewalla) $ vi docker-compose.yml
 ```
 enter the following: 
@@ -72,7 +73,7 @@ pi@firewalla:~/homebridge (Firewalla) $
 sudo systemctl enable docker
 ```
 
-7. Confirm the homebridge container is running using the terminal (step 5) or, open the UI
+7. Confirm the homebridge container is running using the terminal (step 5) or, open the webUI
 
 ```
 http://yourfirewallaLANIP:8080
@@ -80,7 +81,7 @@ http://yourfirewallaLANIP:8080
 
 If firewalla is your DNS server, you can also try ``http://fire.walla:8080/``
 
-The default homebridge user/password is admin/admin.
+The default homebridge `user/password` is `admin/admin`.
 
 8. Add `"mdns": { "interface": "LAN-IP-of-Gold" }` to your homebridge `config.json` file. Check [here](https://github.com/homebridge/homebridge/issues/1957) for more details. For example, 
 
@@ -106,11 +107,10 @@ Note, the username does not have to be the MAC address of your firewalla.
 % rm persist accessories
 ```
 
-11. Restart the docker container. (In the homebridbe UI top right menu, “Restart Container”.)
-12. Open the homebridge UI in a browser again.
-13. Add the homebridge accessory to Home by scanning the QR Code.
-14. Go to the Homebridge UI and the Plugins tab. Search for, “Homebridge Dummy” and install it.
-15. Add the required configuration by opening the Config tab in thee UI. Within the accessories section, add this (an example). If there’s no accessory homekit may not shoe anything when you try to add the homebridge accessory. 
+11. Open the homebridge UI in a browser again.
+12. Restart the docker container. (In the homebridge UI top right menu, “Restart Container”.)
+13. Go to the Homebridge UI and the Plugins tab. Search for, “Homebridge Dummy” and install it. 
+14. Add the required configuration by opening the Config tab in thee UI. Within the accessories section, add this (an example). If there’s no accessory homekit may not shoe anything when you try to add the homebridge accessory. 
 
 ````
    "accessories": [
@@ -123,7 +123,9 @@ Note, the username does not have to be the MAC address of your firewalla.
 
 Note firewalla will show an IPV6 address in the UI even if you have disabled ipv6. Also, it will report your WAN IP as the ipv4 address which isn’t standard for homebridge. Neither of these seems to impact things working though.
 
-## Starting Docker at Firewalla Reboot
+15. Add the homebridge accessory to the iOS Home app by scanning the QR Code.
+
+## Starting Homebridge Docker Automatically at Firewalla Reboot 
 
 Note, currently this is only enabled on 1.971 early access.
 
@@ -181,7 +183,7 @@ If a newer version of the image was downloaded, upgrade the container using the 
 pi@firewalla:~/homebridge (Firewalla) $ docker-compose up -d
 ```
 
-## Shell Access
+## Shell Access to your docker Container
 
 If you require shell access to the container you can run:
 
