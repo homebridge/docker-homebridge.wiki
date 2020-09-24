@@ -168,7 +168,7 @@ To update Homebridge or Node.js to the latest version you just need to pull the 
 Go to the directory containing your `docker-compose.yml` file:
 
 ```
-pi@firewalla:~/homebridge (Firewalla) $ cd /homebridge
+pi@firewalla:~/homebridge (Firewalla) $ cd homebridge/
 ```
 
 Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
