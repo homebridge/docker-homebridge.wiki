@@ -150,9 +150,6 @@ You will need the container id to put inside the quotes where it says `dockerid`
 #!/bin/bash
 dockerid=""
   
-# disable ping
-sudo iptables -A FW_INPUT_DROP -i $(frcc | jq -r '.routing.global.default.viaIntf') -p icmp -j FW_DROP
-
 # start docker
 cd /homebridge
 sudo systemctl enable docker
