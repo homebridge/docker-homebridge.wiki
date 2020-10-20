@@ -1,6 +1,4 @@
-## How to setup Homebridge & Docker on an Unraid Server
-
-This guide will show you how to run the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image on an Unraid Server.
+This guide provides step-by-step instructions to show you how to install Homebridge on Unraid as a using Docker.
 
 - [Requirements](#requirements)
 - [Installing Docker on an Unraid Server](#installing-docker-on-an-unraid-server)
@@ -10,128 +8,65 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Updating Homebridge](#updating-homebridge)
 
-## Requirements 
+# Prerequisites
 
-* An [Unraid Server](https://unraid.net) setup with `Unraid Server OS 6.x` or above.
+* An [Unraid Server](https://unraid.net) setup with `Unraid Server OS 6.x` or above with Docker.
+* Docker is built in to Unraid server 6, with a built in [Docker Manager](https://wiki.unraid.net/UnRAID_6/Docker_Management).
 
-## Installing Docker on an Unraid Server
+# Installing Homebridge
 
-Docker is built in to unraid server 6, with a built in [Docker Manager](https://wiki.unraid.net/UnRAID_6/Docker_Management).
+## Step 1: Add Template Repository:
 
-## 1. Download Docker Image
+Add the following Template Repository and click **Save**:
 
-- From the Unraid Dashboard, go to the `Apps` section and then search for and download the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image.
-- Click `Click Here To Get More Results From DockerHub`, so that it pulls in [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/). 
+```
+https://github.com/oznu/docker-homebridge
+```
 
-<span align="center">
+![Homebridge Unraid Add Template Repository](https://user-images.githubusercontent.com/3979615/96552010-ec46fb00-12fe-11eb-9720-bf8f7dc7f50e.png)
 
-<a href=""><img width="355" alt="oznu/homebridge" src="https://user-images.githubusercontent.com/9875439/79282627-4c09a880-7e7b-11ea-971c-6805c3e7fb23.png?small" width="500px"></a>
+## Step 2: Add Container
 
-</span>
+1. Click **Add Container**, then choose `homebridge` from the template dropdown.
+2. Review the defaults, then click **Apply**.
 
-- From here you will see the docker image `homebridge` by `oznu`. 
-- Click Install, this will initial the Create of the Container.
+![Homebridge Unraid Add Container](https://user-images.githubusercontent.com/3979615/96552024-efda8200-12fe-11eb-8fe8-3b8da4ad07d3.png)
 
-![Download oznu/homebridge docker image](https://user-images.githubusercontent.com/9875439/79185265-0a75f080-7ddc-11ea-8b60-34ebc865cc2c.png?small)
+## Step 3: Wait For Image To Download
 
-## 2. Create Container
+The image will now download the container will be created.
 
-A new container using the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image will be created once configured.
+Click **Done** once complete.
 
-- Name your container appropriately and then click ```Advanced View```.
+![Homebridge Unraid Download](https://user-images.githubusercontent.com/3979615/96552030-f1a44580-12fe-11eb-8e4c-1174e4733a6d.png)
 
-- For `WebUI` This field allows you to launch homebridge from Unraid to the Homebridge WebUI. You will want to imput your Unraid Server IP with the Port You select for the Config UI. 
-	- Example: `http://192.168.7.206:8584`
+## Complete: Login to the Homebridge UI
 
-- `Network Type` must be `Host`.
+The container is now setup and ready for use.
 
-- For `Extra Parameters` type in `--restart=always`. This is recommended if you want your container to automatically restart after your Unraid Server reboots or if Homebridge crashes.
+You can access the Homebridge UI using `http://IP_ADDRESS:8581`, or by selecting the **WebUI** option from the container in Unraid.
 
-![Create container](https://user-images.githubusercontent.com/9875439/79395221-cb13e500-7f3e-11ea-896d-669ecd1dba03.png)
+The default user is `admin` with password `admin`.
 
-- Select `Add another Path, Port, Variable, Label or Device` to add the following: `Web UI Port`, `PUID`, `PGID`, `Homebridg Config UI`, and `Config UI Port`.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3979615/96552037-f49f3600-12fe-11eb-9aac-841bc31b558a.png" width="600px" alt="Homebridge Unraid WebUI">
+</p>
 
-![General settings](https://user-images.githubusercontent.com/9875439/79395224-cbac7b80-7f3e-11ea-8b79-f4d9f41448a9.png)
+The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
-- Setup Each Below:
-	- `Config Folder`: 
-		- `Config Type`: `Path`
-		- `Name`:`Config Folder` 
-		- `Container Path`: `/homebridge` 
-		- `Host Path`: `/mnt/user/appdata/homebridge` 
-		- `Access Mode`: `Read/Write`
-		- `Required`: `Yes` 
+<p align="center">
+  <img width="600px" src="https://user-images.githubusercontent.com/3979615/71886653-b16d3f80-3190-11ea-9ff8-49dc4ae4fff0.png">
+</p>
 
-	![Config Folder](https://user-images.githubusercontent.com/9875439/79282636-4f049900-7e7b-11ea-9300-48506a0dcfe5.png?small)
+# Configuration Reference
 
-	- `Web UI Port`:
-		- `Config Type`: `Port`
-		- `Name`:`Web UI` 
-		- `Host Port`: `8581`, The Port you want the Web UI on.
-		- `Default Value`: `8581`, Same as `Host Port`
-		- `Connection Type`: `TCP`
-		- `Required`: `Yes`
+This table contains important information about your setup. You can use the information provided here as a reference when configuring or troubleshooting your environment after setting up Homebridge using the instructions below.
 
-	![Web UI Port](https://user-images.githubusercontent.com/9875439/79395218-ca7b4e80-7f3e-11ea-89d5-613101e09473.png?small)
-
-	- `PUID`:
-		- `Config Type`: `Variable`
-		- `Name`:`PUID` 
-		- `Key`: `PUID`
-		- `Value`: `1000`
-		- `Required`: `Yes`
-
-	![PUID](https://user-images.githubusercontent.com/9875439/79395216-c94a2180-7f3e-11ea-93c9-c854c83ef9f1.png?small)
-
-	- `PGID`:
-		- `Config Type`: `Variable`
-		- `Name`:`PGID` 
-		- `Key`: `PGID`
-		- `Value`: `1000`
-		- `Required`: `Yes`
-
-	![PGID](https://user-images.githubusercontent.com/9875439/79395214-c8b18b00-7f3e-11ea-8c74-3a377b7e3d8c.png?small)
-
-	- `Homebridge Config UI`:
-		- `Config Type`: `Variable`
-		- `Name`:`Homebridge Config UI` 
-		- `Key`: `HOMEBRIDGE_CONFIG_UI`
-		- `Value`: `1`
-		- `Required`: `Yes`
-
-	![Homebridg Config UI](https://user-images.githubusercontent.com/9875439/79395213-c7805e00-7f3e-11ea-8252-831474ad0487.png?small)
-
-	- `Config UI Port`:
-		- `Config Type`: `Variable`
-		- `Name`:`Homebridge Config UI Port` 
-		- `Key`: `HOMEBRIDGE_CONFIG_UI_PORT`
-		- `Value`: `8581`, Same as `Web UI Port`
-		- `Required`: `Yes`
-
-	![onfig UI Port](https://user-images.githubusercontent.com/9875439/79395208-c5b69a80-7f3e-11ea-89ec-bbb519ccc49a.png?small)
-
-## 3. Managing Homebridge
-
-To manage Homebridge go to `http://<ip of nas>:8581` in your browser. For example, `http://192.168.1.20:8581`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
-
-The default username is **admin** with password **admin**. Remember you will need to restart Homebridge to apply any changes you make to the `config.json`.
-
-![Homebridge UI](https://github.com/oznu/homebridge-config-ui-x/blob/master/screenshots/homebridge-config-ui-x-plugins.png)
-
-## Connect iOS / HomeKit
-
-1. Open the Home <img src="https://user-images.githubusercontent.com/3979615/78010622-4ea1d380-738e-11ea-8a17-e6a465eeec35.png" height="16.42px"> app on your device.
-2. Tap the Home tab, then tap <img src="https://user-images.githubusercontent.com/3979615/78010869-9aed1380-738e-11ea-9644-9f46b3633026.png" height="16.42px">.
-3. Tap Add Accessory, then scan the QR code shown in the Homebridge UI.
-
-Your bridge does not have any accessories yet, so you may receive a message saying *Additional Set-up Required*, this is ok, as you add plugins they will show up in the Home app without the need to pair again (except for Cameras and TVs).
-
-## Updating Homebridge
-
-To update to the latest version of Homebridge and the oznu/homebridge container:
-
-1. [Download the latest version of Homebridge](#1-download-docker-image)
-2. On the `Apps` tab, Click `Check for Updates`
-3. If Updates existing for homebridge container, Unraid Dashboard will display.
-3. Select `Update` then wait, Unraid Docker managment will do the rest.
-5. If all setup correctly the `homebridge` container will start up as normal.
+|                       | File Location / Command                      |
+|-----------------------|----------------------------------------------|
+| **Config File Path**  | `/homebridge/config.json` (inside container) |
+| **Storage Path**      | `/homebridge` (inside container)             |
+| **Restart Command**   | `docker restart homebridge`                  |
+| **Stop Command**      | `docker stop homebridge`                     |
+| **Start Command**     | `docker start homebridge`                    |
+| **View Logs Command** | `docker logs -f homebridge`                  |
