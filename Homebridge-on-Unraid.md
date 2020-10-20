@@ -1,12 +1,12 @@
 This guide provides step-by-step instructions to show you how to install Homebridge on Unraid as a using Docker.
 
-- [Requirements](#requirements)
-- [Installing Docker on an Unraid Server](#installing-docker-on-an-unraid-server)
-- [Step 1: Download Docker Image](#1-download-docker-image)
-- [Step 2: Create Container](#2-create-container)
-- [Step 3: Managing Homebridge](#3-managing-homebridge)
-- [Connect iOS / HomeKit](#connect-ios--homekit)
-- [Updating Homebridge](#updating-homebridge)
+- [Prerequisites](#prerequisites)
+- [Installing Homebridge](#installing-homebridge)
+  * [Step 1: Add Template Repository](#step-1-add-template-repository)
+  * [Step 2: Add Container](#step-2-add-container)
+  * [Step 3: Wait For Image To Download](#step-3-wait-for-image-to-download)
+  * [Complete: Login to the Homebridge UI](#complete-login-to-the-homebridge-ui)
+- [Configuration Reference](#configuration-reference)
 
 # Prerequisites
 
