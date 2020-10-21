@@ -184,12 +184,11 @@ f4d71703ff4a        oznu/homebridge:latest   "/init"             12 hours ago   
 
 You will need the container id to put inside the quotes where it says `dockerid` below. 
 
-3. Stop the container. 
+3. Stop the container using the `dockerid` from above.
 
 ```
 pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker stop f4d71703ff4a
 ```
-replace f4d71703ff4a with your container ID. 
 
 4. Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
 
