@@ -41,7 +41,9 @@ services:
     volumes:
       - ./homebridge:/homebridge
 ```
-For TZ [lookup](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) your timezone.
+Note: 
+* For TZ [lookup](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) your timezone.
+* You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you are already running something on port `8080`.
 
 4. Start docker and pull the latest image.
 
