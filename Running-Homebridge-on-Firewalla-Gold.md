@@ -172,6 +172,7 @@ To update Homebridge or Node.js to the latest version you just need to pull the 
 
 ```
 pi@firewalla:~/homebridge (Firewalla) $ cd homebridge/
+```
 
 2. Find out your docker ID number by 
 
@@ -180,6 +181,7 @@ pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker ps
 CONTAINER ID        IMAGE                    COMMAND             CREATED             STATUS              PORTS               NAMES
 f4d71703ff4a        oznu/homebridge:latest   "/init"             12 hours ago        Up 6 minutes                            homebridge
 ```
+
 You will need the container id to put inside the quotes where it says `dockerid` below. 
 
 3. Stop the container. 
@@ -187,7 +189,7 @@ You will need the container id to put inside the quotes where it says `dockerid`
 ```
 pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker stop f4d71703ff4a
 ```
-replae f4d71703ff4a with your container ID. 
+replace f4d71703ff4a with your container ID. 
 
 4. Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
 
