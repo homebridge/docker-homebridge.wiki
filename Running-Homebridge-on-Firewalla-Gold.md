@@ -193,7 +193,7 @@ pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker stop f4d7
 4. Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
 
 ```
-pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose pull homebridge
+pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose pull oznu/homebridge:latest
 ```
 
 If a newer version of the image was downloaded, upgrade the container using the new image by running the ```up``` command again:
