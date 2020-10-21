@@ -37,10 +37,11 @@ services:
       - PUID=1000
       - HOMEBRIDGE_CONFIG_UI=1
       - HOMEBRIDGE_CONFIG_UI_PORT=8080
-      - TZ=Set your timezone appropriately
+      - TZ=[Set your timezone appropriately]
     volumes:
       - ./homebridge:/homebridge
 ```
+For TZ [lookup](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) your timezone.
 
 4. Start docker and pull the latest image.
 
