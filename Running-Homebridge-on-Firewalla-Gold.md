@@ -168,22 +168,37 @@ Now docker should restart if you reboot Firewalla.
 
 To update Homebridge or Node.js to the latest version you just need to pull the latest version of [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/).
 
-Go to the directory containing your `docker-compose.yml` file:
+1. Go to the directory containing your `docker-compose.yml` file:
 
 ```
 pi@firewalla:~/homebridge (Firewalla) $ cd homebridge/
-```
 
-Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
+2. Find out your docker ID number by 
 
 ```
-pi@firewalla:~/homebridge (Firewalla) $ docker-compose pull homebridge
+pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker ps
+CONTAINER ID        IMAGE                    COMMAND             CREATED             STATUS              PORTS               NAMES
+f4d71703ff4a        oznu/homebridge:latest   "/init"             12 hours ago        Up 6 minutes                            homebridge
+```
+You will need the container id to put inside the quotes where it says `dockerid` below. 
+
+3. Stop the container. 
+
+```
+pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker stop f4d71703ff4a
+```
+replae f4d71703ff4a with your container ID. 
+
+4. Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
+
+```
+pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose pull homebridge
 ```
 
 If a newer version of the image was downloaded, upgrade the container using the new image by running the ```up``` command again:
 
 ```
-pi@firewalla:~/homebridge (Firewalla) $ docker-compose up -d
+pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose up -d
 ```
 
 ## Shell Access to your docker Container
