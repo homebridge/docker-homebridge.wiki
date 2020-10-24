@@ -107,10 +107,10 @@ Note
 * the `PIN` just be in the format `xxx-xx-xxx` but can be any digits you choose.
 
 9. Change the user name, PIN, and hostname in the homebridge `config.json` file.
-10. Delete “persist” and “accessories“ dirs in the `/homebridge/homebridge` directory. You can use the shell in the homebridge UI or login to the docker container from another machine.
+10. Delete “persist” and “accessories“ dirs in the `/home/pi/.firewalla/run/docker/homebridge/homebridge` directory. You can use the shell in the homebridge UI or login to the docker container from another machine.
 
 ```
-% cd /homebridge/homebridge
+% cd /home/pi/.firewalla/run/docker/homebridge/homebridge
 % rm persist accessories
 ```
 
@@ -134,7 +134,7 @@ Note firewalla will show an IPV6 address in the UI even if you have disabled ipv
 
 ## Starting Homebridge Docker Automatically at Firewalla Reboot 
 
-Note, currently this is only enabled on 1.971 early access.
+Note, currently this is only enabled on 1.971 early access and later.
 
 1. Make and cd to the directory where you can create startup scripts `/home/pi/.firewalla/config/post_main.d`
 ```
