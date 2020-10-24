@@ -14,8 +14,8 @@
 1. Create a homebridge directory. 
 
 ```
-pi@firewalla:~ (Firewalla) $ mkdir homebridge
-pi@firewalla:~ (Firewalla) $ cd homebridge/
+pi@firewalla:~ (Firewalla) $ mkdir /home/pi/.firewalla/run/docker/homebridge/
+pi@firewalla:~ (Firewalla) $ cd /home/pi/.firewalla/run/docker/homebridge/
 ```
 
 3. Create a `docker-compose.yml` file
@@ -48,7 +48,8 @@ Note:
 4. Start docker and pull the latest image.
 
 ```
-pi@firewalla:~/homebridge (Firewalla) $ sudo service docker start
+pi@firewalla:~/homebridge (Firewalla) $  cd /home/pi/.firewalla/run/docker/homebridge
+pi@firewalla:~/homebridge (Firewalla) $ sudo systemctl start docker
 pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose up -d
 Pulling homebridge (oznu/homebridge:latest)...
 latest: Pulling from oznu/homebridge
@@ -84,7 +85,7 @@ http://yourfirewallaLANIP:8080
 
 If firewalla is your DNS server, you can also try ``http://fire.walla:8080/``
 
-The default homebridge `user/password` is `admin/admin`.
+The default homebridge `user/password` is `admin/admin`. It may take a minute for the docker container to start and be ready to serve the web page. 
 
 8. Add `"mdns": { "interface": "LAN-IP-of-Gold" }` to your homebridge `config.json` file. Check [here](https://github.com/homebridge/homebridge/issues/1957) for more details. For example, 
 
