@@ -48,7 +48,7 @@ Note:
 4. Start docker and pull the latest image.
 
 ```
-pi@firewalla:~/homebridge (Firewalla) $  cd /home/pi/.firewalla/run/docker/homebridge
+pi@firewalla:~/homebridge (Firewalla) $ cd /home/pi/.firewalla/run/docker/homebridge
 pi@firewalla:~/homebridge (Firewalla) $ sudo systemctl start docker
 pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose up -d
 Pulling homebridge (oznu/homebridge:latest)...
