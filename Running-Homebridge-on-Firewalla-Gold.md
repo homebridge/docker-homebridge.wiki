@@ -155,7 +155,7 @@ You will need the container id to put inside the quotes where it says `dockerid`
 
 ```
 #!/bin/bash
-dockerid=""
+dockerid=$(sudo docker ps | grep -v CONTAINER | cut -f1 -d ' ')
   
 # start docker
 cd /homebridge
@@ -172,7 +172,7 @@ To update Homebridge or Node.js to the latest version you just need to pull the 
 1. Go to the directory containing your `docker-compose.yml` file:
 
 ```
-pi@firewalla:~/homebridge (Firewalla) $ cd homebridge/
+pi@firewalla:~/ (Firewalla) $ cd /home/pi/.firewalla/run/docker/homebridge/
 ```
 
 2. Find out your docker ID number by 
