@@ -142,7 +142,7 @@ pi@firewalla:~/ (Firewalla) $ mkdir /home/pi/.firewalla/config/post_main.d
 pi@firewalla:~/ (Firewalla) $ cd /home/pi/.firewalla/config/post_main.dridge
 ```
 
-2. Find out your docker ID number by 
+2. Find out your docker container ID number.
 
 ```
 pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker ps
