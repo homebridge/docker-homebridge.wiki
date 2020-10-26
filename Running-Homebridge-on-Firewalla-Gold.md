@@ -117,7 +117,7 @@ Note
 11. Open the homebridge UI in a browser again.
 12. Restart the docker container. (In the homebridge UI top right menu, “Restart Container”.)
 13. Go to the Homebridge UI and the Plugins tab. Search for, “Homebridge Dummy” and install it. 
-14. Add the required configuration by opening the Config tab in thee UI. Within the accessories section, add this (an example). If there’s no accessory homekit may not shoe anything when you try to add the homebridge accessory. 
+14. Add the required configuration by opening the Config tab in thee UI. Within the accessories section, add this (an example). If there’s no accessory homekit may not show anything when you try to add the homebridge accessory. 
 
 ````
    "accessories": [
@@ -219,28 +219,28 @@ Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this
 
 ````
 {
-"accessory": "LinuxTemperature",
-"name": "Core 0 Temperature",
-"sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp2_input",
-"divisor": 1000
+  "accessory": "LinuxTemperature",
+  "name": "Core 0 Temperature",
+  "sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp2_input",
+  "divisor": 1000
 },
 {
-"accessory": "LinuxTemperature",
-"name": "Core 1 Temperature",
-"sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp3_input",
-"divisor": 1000
+  "accessory": "LinuxTemperature",
+  "name": "Core 1 Temperature",
+  "sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp3_input",
+  "divisor": 1000
 },
 {
-"accessory": "LinuxTemperature",
-"name": "core 2 Temperature",
-"sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp4_input",
-"divisor": 1000
+  "accessory": "LinuxTemperature",
+  "name": "core 2 Temperature",
+  "sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp4_input",
+  "divisor": 1000
 },
 {
-"accessory": "LinuxTemperature",
-"name": "Core 3 Temperature",
-"sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp5_input",
-"divisor": 1000
+  "accessory": "LinuxTemperature",
+  "name": "Core 3 Temperature",
+  "sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp5_input",
+  "divisor": 1000
 }
 ````
 
