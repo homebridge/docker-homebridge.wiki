@@ -237,7 +237,7 @@ nano user_crontab
 
 3. Now add the following. 
 ```
-2 1 * * * sudo /usr/local/bin/docker container restart homebridge
+2 1 * * * sudo /usr/bin/docker container restart homebridge
 ```
 In this example the homebridge container will restart at 1:02am nightly. You can use a tool like [this](https://crontab-generator.org/) to adjust the time as you wish.
 
