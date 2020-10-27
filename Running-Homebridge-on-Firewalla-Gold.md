@@ -58,7 +58,7 @@ services:
       - PUID=1000
       - HOMEBRIDGE_CONFIG_UI=1
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
-      - TZ=Sydney/Australia
+      - TZ=Australia/Sydney
     volumes:
       - ./homebridge:/homebridge
 ```
