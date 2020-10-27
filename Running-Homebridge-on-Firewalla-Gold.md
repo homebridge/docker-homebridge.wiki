@@ -175,7 +175,7 @@ After running these commands your Homebridge Docker container will automatically
 If you require shell access to the container you can run:
 
 ```
-sudo docker-compose exec homebridge bash
+sudo docker-compose exec homebridge sh
 ```
 
 You can also access the containers terminal from the Homebridge UI, use the drop down menu in the upper-right-corner and select **Terminal**.
