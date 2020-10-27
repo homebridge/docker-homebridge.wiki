@@ -65,7 +65,7 @@ services:
 
 Note: 
 
-* For TZ [lookup](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) your timezone.
+* Adjust the `TZ` option to match your current location - [see list of timezones here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
 * You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you are already running something on port `8581`.
 
 Press `CTRL+X` to save the file and exit `nano`.
