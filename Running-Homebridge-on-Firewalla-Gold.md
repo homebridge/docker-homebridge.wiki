@@ -162,10 +162,10 @@ Updates to Homebridge can be done inside the container using the Homebridge UI, 
 cd /home/pi/.firewalla/run/docker/homebridge
 
 # pull latest image
-docker-compose pull
+sudo docker-compose pull
 
 # restart (if a new image was available)
-docker-compose up -d
+sudo docker-compose up -d
 ```
 
 After running these commands your Homebridge Docker container will automatically restart if there was an update available.
