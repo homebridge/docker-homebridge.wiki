@@ -180,12 +180,12 @@ sudo docker-compose exec homebridge sh
 
 You can also access the containers terminal from the Homebridge UI, use the drop down menu in the upper-right-corner and select **Terminal**.
 
-# Optional Features
+# Optional Feature
 
-## Track firewalla CPU temperature 
+## Track firewalla CPU temperature Î
 
 Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this:
-
+∂ss 
 1. Install the [homebridge-linux-temperature](https://github.com/cmsj/homebridge-linux-temperature#readme) plugin
 
 2. Add the following to the Accessory part of Homebridge `config.json`:
@@ -224,6 +224,27 @@ The temperature of your device will be displayed:
 <p align="center">
 <img src="https://i.ibb.co/x8sWZgX/17-D20170-3373-42-DC-9843-DA7277871-C6-D.png" width="600px">
 </p>
+
+## Scheduled Reboot
+Optionally, you can schedule homebridge to reboot at a convenient time such as the middle of the night. Do not just edit your crontab file or it will be wiped out every time you restart your Firewalla. Use the instructions below 
+1. Login to firewalla. 
+1. Edit `/home/pi/.firewalla/config/user_crontab` using your favorite editor (vi, vim, or nano).
+
+```
+cd /home/pi/.firewalla/config
+nano user_crontab
+```
+
+3. Now add the following. 
+```
+2 1 * * * sudo /usr/local/bin/docker container restart homebridge
+```
+In this example the homebridge container will restart at 1:02am nightly. You can use a tool like [this](https://crontab-generator.org/) to adjust the time as you wish.
+
+Save the file. 
+
+The next time your firewalla reboots, it will add this to the system crontab file and homebridge will reboot when you asked it to.
+
 
 # Configuration Reference
 
