@@ -242,7 +242,7 @@ nano user_crontab
 ```
 In this example the homebridge container will restart at 1:02am nightly. You can use a tool like [this](https://crontab-generator.org/) to adjust the time as you wish.
 
-Save the file. 
+Now save the file and exit the editor.
 
 The next time your firewalla reboots, it will add this to the system crontab file and homebridge will reboot when you asked it to.
 
