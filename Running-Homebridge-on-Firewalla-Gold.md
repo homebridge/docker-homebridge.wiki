@@ -116,7 +116,7 @@ When running Homebridge on Firewalla, you need to set the `mdns.interface` optio
 Using the Homebridge UI, go to the **Config** tab, under the first `{` add the following:
 
 ```json
-"mdns": { "interface": "FIREWALLA_LAN_IP_ADDRESS" }
+"mdns": { "interface": "FIREWALLA_LAN_IP_ADDRESS" },
 ```
 
 Replace `FIREWALLA_LAN_IP_ADDRESS` with the internal / local IP address of your Firewalla device, then save the config by clicking **Save**.
