@@ -186,7 +186,7 @@ sudo docker-compose exec homebridge bash
 
 Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this:
 
-1. Install the [homebridge-Linux-temperature](https://github.com/cmsj/homebridge-linux-temperature#readme) plugin
+1. Install the [homebridge-linux-temperature](https://github.com/cmsj/homebridge-linux-temperature#readme) plugin
 
 2. Add the following to the Accessory part of Homebridge `config.json`:
 
