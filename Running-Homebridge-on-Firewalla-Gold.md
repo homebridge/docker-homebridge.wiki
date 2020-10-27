@@ -121,9 +121,7 @@ Using the Homebridge UI, go to the **Config** tab, under the first `{` add the f
 
 Replace `FIREWALLA_LAN_IP_ADDRESS` with the internal / local IP address of your Firewalla device, then save the config by clicking **Save**.
 
-Note:
-
-* the `interface` should be the IP address of your Firewalla on your LAN. Often that is `192.168.0.1` but this will vary depending on how you configure it.
+**:warning: the `interface` should be the IP address of your Firewalla on your LAN. Often that is `192.168.0.1` but this will vary depending on how you configure it.**
 
 ## Step 6: Reset Homebridge
 
