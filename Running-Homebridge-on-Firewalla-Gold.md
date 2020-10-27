@@ -21,7 +21,7 @@ Note, currently this is only tested on Firewalla Gold 1.971 early access and lat
 
 ## Step 1: Create Homebridge Storage Directory
 
-[Login](https://help.firewalla.com/hc/en-us/articles/115004397274-How-to-access-Firewalla-using-SSH-) to Firewalla.
+[Login](https://help.firewalla.com/hc/en-us/articles/115004397274-How-to-access-Firewalla-using-SSH-) to Firewalla via SSH.
 
 The username is `pi` (and is unchangable). Your password is generated in the Firewalla app. `Settings > Advanced > Configurations SSH Console`
 
