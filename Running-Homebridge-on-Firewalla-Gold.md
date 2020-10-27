@@ -10,6 +10,8 @@
 
 ## Installation
 
+Note, currently this is only tested on Firewalla Gold 1.971 early access and later.
+
 1. [Login](https://help.firewalla.com/hc/en-us/articles/115004397274-How-to-access-Firewalla-using-SSH-) to Firewalla. The username is `pi` (and is unchangable). Your password is generated in the Firewalla app. `Settings > Advanced > Configurations SSH Console`
 1. Create a homebridge directory. 
 
@@ -132,38 +134,6 @@ Note firewalla will show an IPV6 address in the UI even if you have disabled ipv
 
 15. Add the homebridge accessory to the iOS Home app by scanning the QR Code.
 
-## Starting Homebridge Docker Automatically at Firewalla Reboot 
-
-Note, currently this is only enabled on 1.971 early access and later.
-
-1. Make and cd to the directory where you can create startup scripts `/home/pi/.firewalla/config/post_main.d`
-```
-pi@firewalla:~/ (Firewalla) $ mkdir /home/pi/.firewalla/config/post_main.d
-pi@firewalla:~/ (Firewalla) $ cd /home/pi/.firewalla/config/post_main.dridge
-```
-
-2. Find out your docker container ID number.
-
-```
-pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker ps
-CONTAINER ID        IMAGE                    COMMAND             CREATED             STATUS              PORTS               NAMES
-f4d71703ff4a        oznu/homebridge:latest   "/init"             12 hours ago        Up 6 minutes                            homebridge
-```
-You will need the container id to put inside the quotes where it says `dockerid` below. 
-
-3. Create a file called `start.sh` in `/home/pi/.firewalla/config/post_main.d` containing the following:
-
-```
-#!/bin/bash
-dockerid=$(sudo docker ps | grep -v CONTAINER | cut -f1 -d ' ')
-  
-# start docker
-cd /homebridge
-sudo systemctl enable docker
-sudo docker start $dockerid
-```
-
-Now docker should restart if you reboot Firewalla.
 
 ## Updating Homebridge / Node.js
 
