@@ -101,7 +101,7 @@ The default homebridge `user/password` is `admin/admin`. It may take a minute fo
 },
 ```
 Note
-* the `interface` should be the IP address of your Firewalla on your LAN. often, 192.168.0.1 but this will vary depending on how you configure it.
+* the `interface` should be the IP address of your Firewalla on your LAN. Often that is `192.168.0.1` but this will vary depending on how you configure it.
 * the `username` does not have to be the MAC address of your firewalla but it can be.
 * the `PIN` just be in the format `xxx-xx-xxx` but can be any digits you choose.
 
