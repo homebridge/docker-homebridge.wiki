@@ -13,6 +13,7 @@ This guide provides step-by-step instructions to show you how to install Homebri
 - [Shell Access to your docker Container](#shell-access-to-your-docker-container)
 - [Optional Features](#optional-features)
   * [Track firewalla CPU temperature](#track-firewalla-cpu-temperature)
+  * [Scheduled reboot](#scheduled-reboot)
 - [Configuration Reference](#configuration-reference)
 
 # Installing Homebridge
@@ -182,7 +183,7 @@ You can also access the containers terminal from the Homebridge UI, use the drop
 
 # Optional Feature
 
-## Track firewalla CPU temperature Î
+## Track firewalla CPU temperature
 
 Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this:
 ∂ss 
