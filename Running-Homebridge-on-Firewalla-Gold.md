@@ -178,6 +178,8 @@ If you require shell access to the container you can run:
 sudo docker-compose exec homebridge bash
 ```
 
+You can also access the containers terminal from the Homebridge UI, use the drop down menu in the upper-right-corner and select **Terminal**.
+
 # Optional Features
 
 ## Track firewalla CPU temperature 
