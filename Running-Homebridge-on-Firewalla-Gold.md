@@ -186,7 +186,6 @@ You can also access the containers terminal from the Homebridge UI, use the drop
 ## Track firewalla CPU temperature
 
 Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this:
-∂ss 
 1. Install the [homebridge-linux-temperature](https://github.com/cmsj/homebridge-linux-temperature#readme) plugin
 
 2. Add the following to the Accessory part of Homebridge `config.json`:
