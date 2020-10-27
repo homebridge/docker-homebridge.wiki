@@ -1,33 +1,55 @@
-[Firewalla Gold](https://firewalla.com/products/firewalla-gold) ([GitHub](https://github.com/firewalla/firewalla)) is a multi-gigabit router with a firewall and built in VPN server and client that runs on Ubuntu and so it can run lots of things, including docker. Here are the steps necessary to get homebridge running on Firewalla.
+This guide provides step-by-step instructions to show you how to install Homebridge on [Firewalla Gold](https://firewalla.com/products/firewalla-gold) ([GitHub](https://github.com/firewalla/firewalla)), a multi-gigabit router with a firewall and built in VPN server and client that runs on Ubuntu and so it can run lots of things, including Docker - with Homebridge.
 
-- [Installation](#installation)
-- [Updating Homebridge / Node.js](#updating-homebridge--nodejs)
-- [Shell Access to Your docker Container](#shell-access-to-your-docker-Container)
-- [Track firewalla CPU temperature](#track-firewalla-cpu-temperature)
+- [Installing Homebridge](#installing-homebridge)
+  * [Step 1: Create Homebridge Storage Directory](#step-1-create-homebridge-storage-directory)
+  * [Step 2: Create `docker-compose.yml` File](#step-2-create-docker-composeyml-file)
+  * [Step 3: Start Homebridge Container](#step-3-start-homebridge-container)
+  * [Step 4: Login to the Homebridge UI](#step-4-login-to-the-homebridge-ui)
+  * [Step 5: Set `mdns` Settings](#step-5-set-mdns-settings)
+  * [Step 6: Reset Homebridge](#step-6-reset-homebridge)
+  * [Step 7: Add To HomeKit](#step-7-add-to-homekit)
+- [Major Node.js Version Updates](#major-nodejs-version-updates)
+- [Updating Homebridge](#updating-homebridge)
+- [Shell Access to your docker Container](#shell-access-to-your-docker-container)
+- [Optional Features](#optional-features)
+  * [Track firewalla CPU temperature](#track-firewalla-cpu-temperature)
+- [Configuration Reference](#configuration-reference)
 
-## Installation
+# Installing Homebridge
 
 Note, currently this is only tested on Firewalla Gold 1.971 early access and later.
 
-1. [Login](https://help.firewalla.com/hc/en-us/articles/115004397274-How-to-access-Firewalla-using-SSH-) to Firewalla. The username is `pi` (and is unchangable). Your password is generated in the Firewalla app. `Settings > Advanced > Configurations SSH Console`
-1. Create a homebridge directory. 
+## Step 1: Create Homebridge Storage Directory
+
+[Login](https://help.firewalla.com/hc/en-us/articles/115004397274-How-to-access-Firewalla-using-SSH-) to Firewalla.
+
+The username is `pi` (and is unchangable). Your password is generated in the Firewalla app. `Settings > Advanced > Configurations SSH Console`
+
+Create the Homebridge storage directory, and navigate to it:
+
+```bash
+# make homebridge storage directory
+mkdir /home/pi/.firewalla/run/docker/homebridge/
+
+# change directory
+cd /home/pi/.firewalla/run/docker/homebridge/
+```
+
+## Step 2: Create `docker-compose.yml` File
+
+Create a new file named `docker-compose.yml` by running:
 
 ```
-pi@firewalla:~ (Firewalla) $ mkdir /home/pi/.firewalla/run/docker/homebridge/
-pi@firewalla:~ (Firewalla) $ cd /home/pi/.firewalla/run/docker/homebridge/
+nano docker-compose.yml
 ```
 
-3. Create a `docker-compose.yml` file
+then enter the following:
 
-```
-pi@firewalla:~/homebridge (Firewalla) $ vi docker-compose.yml
-```
-enter the following: 
-```
+```yml
 version: '2'
 services:
   homebridge:
-    image: oznu/homebridge:latest
+    image: oznu/homebridge:ubuntu
     container_name: homebridge
     restart: always
     network_mode: host
@@ -36,155 +58,139 @@ services:
       - PUID=1000
       - HOMEBRIDGE_CONFIG_UI=1
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
-      - TZ=[Set your timezone appropriately]
+      - TZ=Sydney/Australia
     volumes:
       - ./homebridge:/homebridge
 ```
+
 Note: 
+
 * For TZ [lookup](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) your timezone.
 * You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you are already running something on port `8581`.
 
-4. Start docker and pull the latest image.
+Press `CTRL+X` to save the file and exit `nano`.
 
-```
-pi@firewalla:~/homebridge (Firewalla) $ cd /home/pi/.firewalla/run/docker/homebridge
-pi@firewalla:~/homebridge (Firewalla) $ sudo systemctl start docker
-pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose up -d
-Pulling homebridge (oznu/homebridge:latest)...
-latest: Pulling from oznu/homebridge
-cbdbe7a5bc2a: Pull complete
-611b74f36822: Pull complete
-ea7e7f0d86d0: Pull complete
-1b679d7d92e2: Pull complete
-Digest: sha256:3bc5476f7003f6b95071c2bcace31479c7a6498051e431970f674c6bdcf5336f
-Status: Downloaded newer image for oznu/homebridge:latest
-Creating homebridge ... done
-```
+## Step 3: Start Homebridge Container
 
-5. Verify the Homebrdige container is running.
+Run the following command to start Docker, ensure it starts again after a reboot, and to launch the Homebridge docker container:
 
-```
-pi@firewalla:~/homebridge (Firewalla) $ sudo docker ps
-CONTAINER ID        IMAGE                    COMMAND             CREATED              STATUS              PORTS               NAMES
-cfb1c63c8b36        oznu/homebridge:latest   "/init"             About a minute ago   Up About a minute                       homebridge
-pi@firewalla:~/homebridge (Firewalla) $ 
-```
+```bash
+# start docker
+sudo systemctl start docker
 
-6. Set docker to run after reboot.
-
-```
+# tell docker to start on boot
 sudo systemctl enable docker
+
+# bring up the Homebridge docker container
+sudo docker-compose up -d
 ```
 
-7. Confirm the homebridge container is running using the terminal (step 5) or, open the webUI
+Verify the Homebridge container is running by running `sudo docker ps`:
 
+```bash
+sudo docker ps
+# CONTAINER ID        IMAGE                    COMMAND             CREATED              STATUS              PORTS               NAMES
+# cfb1c63c8b36        oznu/homebridge:ubuntu   "/init"             About a minute ago   Up About a minute                       homebridge
 ```
-http://yourfirewallaLANIP:8581
+
+## Step 4: Login to the Homebridge UI
+
+The container is now setup and ready for use. It may take a minute for the docker container to start and be ready to serve the web page. 
+
+You can access the Homebridge UI using `http://FIREWALLA_LAN_IP_ADDRESS:8581`.
+
+If Firewalla is your DNS server, you can also try `http://fire.walla:8581/`.
+
+The default user is **`admin`** with password **`admin`**.
+
+The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
+
+<p align="center">
+  <img width="600px" src="https://user-images.githubusercontent.com/3979615/71886653-b16d3f80-3190-11ea-9ff8-49dc4ae4fff0.png">
+</p>
+
+## Step 5: Set `mdns` Settings
+
+When running Homebridge on Firewalla, you need to set the `mdns.interface` options in Homebridge. This tells Homebridge to only advertise your internal / local IP address, rather than your public WAN address.
+
+Using the Homebridge UI, go to the **Config** tab, under the first `{` add the following:
+
+```json
+"mdns": { "interface": "FIREWALLA_LAN_IP_ADDRESS" }
 ```
 
-If firewalla is your DNS server, you can also try ``http://fire.walla:8581/``
+Replace `FIREWALLA_LAN_IP_ADDRESS` with the internal / local IP address of your Firewalla device, then save the config by clicking **Save**.
 
-The default homebridge `user/password` is `admin/admin`. It may take a minute for the docker container to start and be ready to serve the web page. 
+Note:
 
-8. Add `"mdns": { "interface": "LAN-IP-of-Gold" }` to your homebridge `config.json` file. Check [here](https://github.com/homebridge/homebridge/issues/1957) for more details. For example, 
-
-```
-{
-"mdns": {
-"interface": "192.168.0.1"
-},
-     "bridge": {
-     "name": "Homebridge Firewalla",
-     "username": "1B:20:2J:1A:1C:4B",
-     "port": 52175,
-     "pin": "093-48-135"
-},
-```
-Note
 * the `interface` should be the IP address of your Firewalla on your LAN. Often that is `192.168.0.1` but this will vary depending on how you configure it.
-* the `username` does not have to be the MAC address of your firewalla but it can be.
-* the `PIN` just be in the format `xxx-xx-xxx` but can be any digits you choose.
 
-9. Change the user name, PIN, and hostname in the homebridge `config.json` file.
-10. Delete “persist” and “accessories“ dirs in the `/home/pi/.firewalla/run/docker/homebridge/homebridge` directory. You can use the shell in the homebridge UI or login to the docker container from another machine.
+## Step 6: Reset Homebridge
 
-```
-% cd /home/pi/.firewalla/run/docker/homebridge/homebridge
-% rm persist accessories
-```
+Within the [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x), use the drop down menu in the upper-right-corner to select *Homebridge Settings* and then choose *Reset Homebridge Accessory*.
 
-11. Open the homebridge UI in a browser again.
-12. Restart the docker container. (In the homebridge UI top right menu, “Restart Container”.)
-13. Go to the Homebridge UI and the Plugins tab. Search for, “Homebridge Dummy” and install it. 
-14. Add the required configuration by opening the Config tab in thee UI. Within the accessories section, add this (an example). If there’s no accessory homekit may not show anything when you try to add the homebridge accessory. 
+## Step 7: Add To HomeKit
 
-````
-   "accessories": [
-        {
-            "accessory": "DummySwitch",
-            "name": "switch",
-            "stateful": true
-        }
-````
+1. Open the Home <img src="https://user-images.githubusercontent.com/3979615/78010622-4ea1d380-738e-11ea-8a17-e6a465eeec35.png" height="16.42px"> app on your device.
+2. Tap the Home tab, then tap <img src="https://user-images.githubusercontent.com/3979615/78010869-9aed1380-738e-11ea-9644-9f46b3633026.png" height="16.42px">.
+3. Tap *Add Accessory*, then scan the QR code shown in the Homebridge UI on the **Status** tab.
 
-Note firewalla will show an IPV6 address in the UI even if you have disabled ipv6. Also, it will report your WAN IP as the ipv4 address which isn’t standard for homebridge. Neither of these seems to impact things working though.
+Your bridge does not have any accessories yet, so you may receive a message saying Additional Set-up Required, this is ok, as you add plugins they will show up in the Home app without the need to pair again (except for Cameras and TVs).
 
-15. Add the homebridge accessory to the iOS Home app by scanning the QR Code.
+# Major Node.js Version Updates
 
+To upgrade Node.js you will need to download the latest version of the Docker image. This can be done using the following commands:
 
-## Updating Homebridge / Node.js
+```shell
+# run these commands from the same directory you created the docker-compose.yml file in
+cd /home/pi/.firewalla/run/docker/homebridge
 
-To update Homebridge or Node.js to the latest version you just need to pull the latest version of [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/).
+# pull latest image
+docker-compose pull
 
-1. Go to the directory containing your `docker-compose.yml` file:
-
-```
-pi@firewalla:~/ (Firewalla) $ cd /home/pi/.firewalla/run/docker/homebridge/
+# restart (if a new image was available)
+docker-compose up -d
 ```
 
-2. Find out your docker ID number by 
+After running these commands your Homebridge Docker container will automatically restart if there was an update available.
 
-```
-pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker ps
-CONTAINER ID        IMAGE                    COMMAND             CREATED             STATUS              PORTS               NAMES
-f4d71703ff4a        oznu/homebridge:latest   "/init"             12 hours ago        Up 6 minutes                            homebridge
-```
 
-You will need the container id to put inside the quotes where it says `dockerid` below. 
+# Updating Homebridge
 
-3. Stop the container using the `dockerid` from above.
+Updates to Homebridge can be done inside the container using the Homebridge UI, or by pull down the latest version of the container:
 
-```
-pi@firewalla:~/.firewalla/config/post_main.d (Firewalla) $ sudo docker stop f4d71703ff4a
-```
+```shell
+# run these commands from the same directory you created the docker-compose.yml file in
+cd /home/pi/.firewalla/run/docker/homebridge
 
-4. Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
+# pull latest image
+docker-compose pull
 
-```
-pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose pull oznu/homebridge:latest
+# restart (if a new image was available)
+docker-compose up -d
 ```
 
-If a newer version of the image was downloaded, upgrade the container using the new image by running the ```up``` command again:
+After running these commands your Homebridge Docker container will automatically restart if there was an update available.
 
-```
-pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose up -d
-```
-
-## Shell Access to your docker Container
+# Shell Access to your docker Container
 
 If you require shell access to the container you can run:
 
 ```
-pi@firewalla:~/homebridge (Firewalla) $ sudo docker-compose exec homebridge sh
+sudo docker-compose exec homebridge bash
 ```
+
+# Optional Features
 
 ## Track firewalla CPU temperature 
 
 Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this:
 
-1. Add the following to the Accessory part of Homebridge `config.json`
+1. Install the [homebridge-Linux-temperature](https://github.com/cmsj/homebridge-linux-temperature#readme) plugin
 
-````
+2. Add the following to the Accessory part of Homebridge `config.json`:
+
+```json
 {
   "accessory": "LinuxTemperature",
   "name": "Core 0 Temperature",
@@ -209,8 +215,25 @@ Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this
   "sensor_path": "/sys/bus/platform/devices/coretemp.0/hwmon/hwmon1/temp5_input",
   "divisor": 1000
 }
-````
+```
 
-2. Install [home bridge-Linux-temperature](https://github.com/cmsj/homebridge-linux-temperature#readme)
 3. Restart homebridge
-![](https://i.ibb.co/x8sWZgX/17-D20170-3373-42-DC-9843-DA7277871-C6-D.png[)
+
+The temperature of your device will be displayed:
+
+<p align="center">
+<img src="https://i.ibb.co/x8sWZgX/17-D20170-3373-42-DC-9843-DA7277871-C6-D.png" width="600px">
+</p>
+
+# Configuration Reference
+
+This table contains important information about your setup. You can use the information provided here as a reference when configuring or troubleshooting your environment after setting up Homebridge using the instructions below.
+
+|                       | File Location / Command                      |
+|-----------------------|----------------------------------------------|
+| **Config File Path**  | `/homebridge/config.json` (inside container) |
+| **Storage Path**      | `/homebridge` (inside container)             |
+| **Restart Command**   | `docker restart homebridge`                  |
+| **Stop Command**      | `docker stop homebridge`                     |
+| **Start Command**     | `docker start homebridge`                    |
+| **View Logs Command** | `docker logs -f homebridge`                  |
