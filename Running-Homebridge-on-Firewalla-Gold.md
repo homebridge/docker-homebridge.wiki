@@ -80,10 +80,10 @@ sudo systemctl enable docker
 7. Confirm the homebridge container is running using the terminal (step 5) or, open the webUI
 
 ```
-http://yourfirewallaLANIP:8080
+http://yourfirewallaLANIP:8581
 ```
 
-If firewalla is your DNS server, you can also try ``http://fire.walla:8080/``
+If firewalla is your DNS server, you can also try ``http://fire.walla:8581/``
 
 The default homebridge `user/password` is `admin/admin`. It may take a minute for the docker container to start and be ready to serve the web page. 
 
