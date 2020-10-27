@@ -72,7 +72,7 @@ Press `CTRL+X` to save the file and exit `nano`.
 
 ## Step 3: Start Homebridge Container
 
-Run the following command to start Docker, ensure it starts again after a reboot, and to launch the Homebridge docker container:
+Run the following commands to start Docker, ensure it starts again after a reboot, and to launch the Homebridge docker container:
 
 ```bash
 # start docker
