@@ -36,7 +36,7 @@ services:
       - PGID=1000
       - PUID=1000
       - HOMEBRIDGE_CONFIG_UI=1
-      - HOMEBRIDGE_CONFIG_UI_PORT=8080
+      - HOMEBRIDGE_CONFIG_UI_PORT=8581
       - TZ=[Set your timezone appropriately]
     volumes:
       - ./homebridge:/homebridge
