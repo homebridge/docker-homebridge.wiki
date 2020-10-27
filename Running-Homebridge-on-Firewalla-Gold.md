@@ -233,7 +233,7 @@ This table contains important information about your setup. You can use the info
 |-----------------------|----------------------------------------------|
 | **Config File Path**  | `/homebridge/config.json` (inside container) |
 | **Storage Path**      | `/homebridge` (inside container)             |
-| **Restart Command**   | `docker restart homebridge`                  |
-| **Stop Command**      | `docker stop homebridge`                     |
-| **Start Command**     | `docker start homebridge`                    |
-| **View Logs Command** | `docker logs -f homebridge`                  |
+| **Restart Command**   | `sudo docker restart homebridge`                  |
+| **Stop Command**      | `sudo docker stop homebridge`                     |
+| **Start Command**     | `sudo docker start homebridge`                    |
+| **View Logs Command** | `sudo docker logs -f homebridge`                  |
