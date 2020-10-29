@@ -11,7 +11,7 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 * An [Portainer](https://unraid.net) setup setup on a **Linux Host** on the same network as your HomeKit clients
 
-Homebridge will not work when running Docker on macOS or Windows.
+Homebridge will not work when running using Docker on macOS or Windows.
 
 # Installing Homebridge
 
