@@ -57,7 +57,7 @@ Click **Deploy the stack**.
 
 ## Step 2: Wait For Image To Download
 
-The image will now download the container will be created. This may take several minutes, please be patient.
+The image will now download and the container will be created. This may take several minutes, please be patient.
 
 
 ## Complete: Login to the Homebridge UI
