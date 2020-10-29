@@ -6,6 +6,7 @@
 * [How to setup Homebridge on LibreELEC](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-LibreELEC)
 * [How to setup Homebridge on Unraid Server](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Unraid)
 * [How to setup Homebridge on Firewalla Gold Router](https://github.com/oznu/docker-homebridge/wiki/Running-Homebridge-on-Firewalla-Gold)
+* [How to setup Homebridge using Portainer](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Portainer)
 
 
 ## Image Variants
