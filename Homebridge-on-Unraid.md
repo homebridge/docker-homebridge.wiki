@@ -15,7 +15,7 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 # Installing Homebridge
 
-## Step 1: Add Template Repository:
+## Step 1: Add Template Repository
 
 Add the following Template Repository and click **Save**:
 
