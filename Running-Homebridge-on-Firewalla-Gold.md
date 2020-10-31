@@ -156,7 +156,7 @@ After running these commands your Homebridge Docker container will automatically
 
 # Updating Homebridge
 
-Updates to Homebridge can be done inside the container using the Homebridge UI, or by pull down the latest version of the container:
+Updates to Homebridge can be done inside the container using the Homebridge UI, or by pulling down the latest version of the container:
 
 ```shell
 # run these commands from the same directory you created the docker-compose.yml file in
