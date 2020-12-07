@@ -247,7 +247,7 @@ To update to the latest version of Homebridge and the oznu/homebridge container 
 
 ```
 sudo docker stop homebridge
-sudo dockerpull oznu/homebridge:latest
+sudo docker pull oznu/homebridge:latest
 sudo docker start homebridge
 # Optional: Wait for homebridge to restart (~ 60 seconds) and then:
 sudo docker system prune
