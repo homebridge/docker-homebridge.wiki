@@ -220,7 +220,7 @@ sudo /usr/local/bin/docker container restart homebridge
 
 ## Updating Homebridge on Synology
 
-To update to the latest version of Homebridge and the oznu/homebridge container go to the Docker app in Synology. 
+To update to the latest version of Homebridge and the oznu/homebridge container using the Synology docker client, go to the Docker app in Synology. 
 
 1. On the `Container` tab stop the existing Homebridge container (Select the container, then Action > Stop).
 1. Edit the existing container and change it's name to `homebridge-old`. 
