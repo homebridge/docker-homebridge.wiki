@@ -242,3 +242,13 @@ To update to the latest version of Homebridge and the oznu/homebridge container 
 1. Then `Clear` the image (Select the container, then Action > Clear).  This will clear the image, your local configuration will still be in the `/homebridge` folder you mapped above.
 1. Login to your Synology DSM as execute this command to download the latest image: `sudo /usr/local/bin/docker pull "oznu/homebridge"`
 1. When the image download is complete, go to the `Container` tab and start the `homebridge` container.
+
+**Or - Use this process to update via terminal**
+
+```
+sudo docker stop homebridge
+sudo dockerpull oznu/homebridge:latest
+sudo docker start homebridge
+# Optional: Wait for homebridge to restart (~ 60 seconds) and then:
+sudo docker system prune
+```
