@@ -153,6 +153,11 @@ docker-compose up -d
 
 After running these commands your Homebridge Docker container will automatically restart if there was an update available.
 
+Note, once you verify that your new homebridge container is running, you may wan to run docker's [`prune` command](https://docs.docker.com/config/pruning/) to get rid of code no longer in use. 
+
+```
+sudo docker system prune
+```
 
 # Updating Homebridge
 
