@@ -138,26 +138,7 @@ Your bridge does not have any accessories yet, so you may receive a message sayi
 
 # Major Node.js Version Updates
 
-To upgrade Node.js you will need to download the latest version of the Docker image. This can be done using the following commands:
-
-```shell
-# run these commands from the same directory you created the docker-compose.yml file in
-cd /home/pi/.firewalla/run/docker/homebridge
-
-# pull latest image
-docker-compose pull
-
-# restart (if a new image was available)
-docker-compose up -d
-```
-
-After running these commands your Homebridge Docker container will automatically restart if there was an update available.
-
-Note, once you verify that your new homebridge container is running, you may wan to run docker's [`prune` command](https://docs.docker.com/config/pruning/) to get rid of code no longer in use. 
-
-```
-sudo docker system prune
-```
+To upgrade Node.js you will need to download the latest version of the Docker image. This can be done using the following commands in the section, “Updating homebridge”.
 
 # Updating Homebridge
 
@@ -175,6 +156,12 @@ sudo docker-compose up -d
 ```
 
 After running these commands your Homebridge Docker container will automatically restart if there was an update available.
+
+Note, once you verify that your new homebridge container is running, you may wan to run docker's [`prune` command](https://docs.docker.com/config/pruning/) to get rid of code no longer in use. 
+
+```
+sudo docker system prune
+```
 
 # Shell Access to your docker Container
 
