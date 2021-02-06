@@ -152,7 +152,7 @@ services:
       - PGID=1000
       - PUID=1000
       - HOMEBRIDGE_CONFIG_UI=1
-      - HOMEBRIDGE_CONFIG_UI_PORT=8080
+      - HOMEBRIDGE_CONFIG_UI_PORT=8581
 ```
 * The ```restart: always``` line instructs docker to setup the container so that it that will automatically start again if the Raspberry Pi is rebooted, or if the container unexpectedly quits or crashes.
 * The ```network_mode: host``` line instructs docker to share the Raspberry Pi's network with the container, allowing your iOS device to find the Homebridge accessory.
@@ -186,7 +186,7 @@ Your Homebridge ```config.json```, plugins and all HomeKit data will be stored i
 
 # Managing Homebridge
 
-To manage Homebridge go to `http://<ip of raspberry pi>:8080` in your browser. For example, `http://192.168.1.20:8080`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
+To manage Homebridge go to `http://<ip of raspberry pi>:8581` in your browser. For example, `http://192.168.1.20:8581`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
 
 The default username is **admin** with password **admin**. Remember you will need to restart Homebridge to apply any changes you make to the `config.json`.
 
