@@ -214,7 +214,7 @@ Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this
 The temperature of your device will be displayed:
 
 <p align="center">
-<img src="https://i.ibb.co/x8sWZgX/17-D20170-3373-42-DC-9843-DA7277871-C6-D.png" width="600px">
+<img src="https://i.ibb.co/F8Vd1DV/FWG-Temp.png" width="600px">
 </p>
 
 ## Scheduled Reboot
