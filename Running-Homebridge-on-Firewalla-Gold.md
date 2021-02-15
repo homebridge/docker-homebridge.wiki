@@ -140,7 +140,7 @@ Your bridge does not have any accessories yet, so you may receive a message sayi
 
 # Major Node.js Version Updates
 
-To upgrade Node.js you will need to download the latest version of the Docker image. This can be done using the following commands in the section, “Updating homebridge”.
+You should not try to upgrade the version of node.js in your local install. To upgrade Node.js you will need to download the latest version of the Docker image when it is ready. This can be done using the following commands in the section, “Updating homebridge”.
 
 # Updating Homebridge
 
