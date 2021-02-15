@@ -38,7 +38,7 @@ cd /home/pi/.firewalla/run/docker/homebridge/
 
 ## Step 2: Create `docker-compose.yml` File
 
-Create a new file named `docker-compose.yml` by running:
+Create a new file named `docker-compose.yml` using your favorite editor (vi, vim, or nano) for example, by running:
 
 ```
 nano docker-compose.yml
@@ -220,7 +220,7 @@ The temperature of your device will be displayed:
 </p>
 
 ## Scheduled Reboot
-Optionally, you can schedule homebridge to reboot at a convenient time such as the middle of the night. Do not just edit your crontab file or it will be wiped out every time you restart your Firewalla. Use the instructions below 
+Optionally, you can schedule homebridge to reboot at a convenient time such as the middle of the night. Do not just edit your crontab file on Firewalla or it will be wiped out every time you restart your Firewalla. Use the instructions below:
 1. Login to firewalla. 
 1. Edit `/home/pi/.firewalla/config/user_crontab` using your favorite editor (vi, vim, or nano).
 
