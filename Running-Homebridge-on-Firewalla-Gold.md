@@ -61,10 +61,12 @@ services:
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
       - TZ=Australia/Sydney
     volumes:
-      - ./homebridge:/homebridge
+      - '/data/homebridge:/homebridge'
 ```
 
 Note: 
+
+* Firewalla changed their recommendation for where to map the /homebridge folder. Use the path above instead of the old recommendation. 
 
 * Adjust the `TZ` option to match your current location - [see list of timezones here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
 * You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you are already running something on port `8581`.
