@@ -109,7 +109,7 @@ The default user is **`admin`** with password **`admin`**.
 The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
 <p align="center">
-  <img width="600px" src="https://user-images.githubusercontent.com/3979615/71886653-b16d3f80-3190-11ea-9ff8-49dc4ae4fff0.png">
+  <img width="600px" src="https://i.ibb.co/zFz3WB8/Screen-Shot-2021-02-15-at-3-45-14-PM.png">
 </p>
 
 ## Step 5: Set `mdns` Settings
@@ -216,7 +216,7 @@ Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this
 The temperature of your device will be displayed:
 
 <p align="center">
-<img src="https://i.ibb.co/F8Vd1DV/FWG-Temp.png" width="600px">
+<img src="https://i.ibb.co/Y000wsb/Screen-Shot-2021-02-15-at-3-49-27-PM.png" width="600px">
 </p>
 
 ## Scheduled Reboot
