@@ -66,7 +66,7 @@ services:
 
 Note: 
 
-* Firewalla changed their recommendation for where to map the `/homebridge` folder. Use the path above instead of the old recommendation. So if you want to edit your config.json outside of the homebridge UI, go to `/data/homebridge` on firewalla.  
+* Firewalla changed their recommendation for where to map the `/homebridge` folder. Use the path above instead of the old recommendation. So if you want to edit your config.json outside of the homebridge UI, go to `/data/homebridge` on firewalla. 
 
 * Adjust the `TZ` option to match your current location - [see list of timezones here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
 * You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you are already running something on port `8581`.
