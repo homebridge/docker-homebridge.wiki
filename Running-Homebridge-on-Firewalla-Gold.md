@@ -112,6 +112,8 @@ The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interfac
   <img width="600px" src="https://i.ibb.co/zFz3WB8/Screen-Shot-2021-02-15-at-3-45-14-PM.png">
 </p>
 
+If you cannot get to the homebridge UI, make edits using your favorite text editor as shown in Step 5 `mdns` Settings. Edit the `config.json` file as shown in that step. And then see if the UI will be reachable. 
+
 ## Step 5: Set `mdns` Settings
 
 When running Homebridge on Firewalla, you need to set the `mdns.interface` options in Homebridge. This tells Homebridge to only advertise your internal / local IP address, rather than your public WAN address.
