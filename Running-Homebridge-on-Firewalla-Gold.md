@@ -119,7 +119,7 @@ If you cannot get to the homebridge UI, make edits using your favorite text edit
 ### Homebridge 1.3.0 and newer
 
 
-In Homebridge 1.3.0 the method for configuring mdnshas changed. Go to the "more options" (three dots) menu and open the `Homebridge Settings` menu.
+In Homebridge 1.3.0 the method for configuring `mDNS` has changed. Go to the "more options" (three dots) menu and open the `Homebridge Settings` menu.
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/f9S3fb4/Network-Interface.jpg">
