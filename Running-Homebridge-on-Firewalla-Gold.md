@@ -143,7 +143,7 @@ so back in Homebridge, choose `br0` and save (your option may look different)
   <img width="600px" src="https://i.ibb.co/f0ZWJ7N/network-Interface.jpg">
 </p>
 
-Next go to mDNS Advertiser. 
+Next go to `mDNS Advertiser`. 
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/f9S3fb4/Network-Interface.jpg">
@@ -155,9 +155,9 @@ Choose `Ciao` if not already selected, and reatart homebridge.
   <img width="600px" src="https://i.ibb.co/ZcT5n5R/Restart.png">
 </p>
 
-Note If you had previously configured `mDNS` in Homebridge as described in the section below, edit your `config.json` to remove the MDNS section below.
+Note If you had previously configured `mDNS` in Homebridge as described in the section below, edit your `config.json` to remove the mDNS section below.
 
-For more derails see [mDNS Options](https://github.com/homebridge/homebridge/wiki/mDNS-Options).
+For more details see [mDNS Options](https://github.com/homebridge/homebridge/wiki/mDNS-Options).
 
 ### Homebridge 1.2.5 and older
 
