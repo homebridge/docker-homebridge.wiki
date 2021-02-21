@@ -128,7 +128,7 @@ In Homebridge 1.3.0 the method for configuring mdnshas changed. Go to the "more 
 Edit `Network Interfaces` under the Network section. You will want to choose the same Interface that your Home Hub (Apple HomePod or Apple TV) runs on. If you arent sure, go to firewalla and open the Hub device under Devices and note the Network name. In this case, it is `LAN0`. yours may be called, LAN (which is the default firewalla name)
 
 <p align="center">
-  <img width="600px" src="https://i.ibb.co/QNdWXWK/Firewalla-hub.jpg">
+  <img width="600px" src="https://i.ibb.co/0sjz9jL/Firewalla-hub.jpg">
 </p>
 
 `LAN0` in this case is on `192.168.0.1` (`Network > LAN0`)
