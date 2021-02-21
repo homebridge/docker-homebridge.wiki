@@ -116,6 +116,51 @@ If you cannot get to the homebridge UI, make edits using your favorite text edit
 
 ## Step 5: Set `mdns` Settings
 
+### Homebridge 1.3.0 and newer
+
+
+In Homebridge 1.3.0 the method for configuring mdnshas changed. Go to the "more options (three dots) menu and open the `Homebridge Settings` menu.
+
+<p align="center">
+  <img width="600px" src="https://i.ibb.co/f9S3fb4/Network-Interface.jpg">
+</p>
+
+Edit `Network Interfaces` under the Network section. You will want to choose the same Interface that your Home Hub (Apple HomePod or Apple TV) runs on. If you arent sure, go to firewalla and open the Hub device under Devices and note the Network name. In this case, it is `LAN0`. yours may be called, LAN (which is the default firewalla name)
+
+<p align="center">
+  <img width="600px" src="https://i.ibb.co/QNdWXWK/Firewalla-hub.jpg">
+</p>
+
+`LAN0` in this case is on `192.168.0.1` (`Network > LAN0`)
+
+<p align="center">
+  <img width="600px" src="https://i.ibb.co/8P3Wdj6/LAN0.jpg">
+</p>
+ 
+so back in Homebridge, choose `br0` and save (your option may look different)
+
+<p align="center">
+  <img width="600px" src="https://i.ibb.co/f0ZWJ7N/network-Interface.jpg">
+</p>
+
+Next go to mDNS Advertiser. 
+
+<p align="center">
+  <img width="600px" src="https://i.ibb.co/f9S3fb4/Network-Interface.jpg">
+</p>
+
+Choose `Ciao` if not already selected, and reatart homebridge.
+
+<p align="center">
+  <img width="600px" src="https://i.ibb.co/ZcT5n5R/Restart.png">
+</p>
+
+Note If you had previously configured `mDNS` in Homebridge as described in the section below, edit your `config.json` to remove the MDNS section below.
+
+For more derails see [mDNS Options](https://github.com/homebridge/homebridge/wiki/mDNS-Options).
+
+### Homebridge 1.2.5 and older
+
 When running Homebridge on Firewalla, you need to set the `mdns.interface` options in Homebridge. This tells Homebridge to only advertise your internal / local IP address, rather than your public WAN address.
 
 Using the Homebridge UI, go to the **Config** tab, under the first `{` add the following:
