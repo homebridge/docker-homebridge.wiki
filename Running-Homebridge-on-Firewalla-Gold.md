@@ -18,7 +18,7 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 # Installing Homebridge
 
-Note, currently this is only tested on Firewalla Gold 1.971 early access and later.
+Note, currently this is only tested on Firewalla Gold 1.971 and later.
 
 ## Step 1: Create Homebridge Storage Directory
 
