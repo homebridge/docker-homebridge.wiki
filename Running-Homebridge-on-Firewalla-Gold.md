@@ -125,19 +125,19 @@ In Homebridge 1.3.0 the method for configuring `mDNS` has changed. Go to the "mo
   <img width="600px" src="https://i.ibb.co/f9S3fb4/Network-Interface.jpg">
 </p>
 
-Edit `Network Interfaces` under the Network section. You will want to choose the same Interface that your Home Hub (Apple HomePod or Apple TV) runs on. If you arent sure, go to firewalla and open the Hub device under Devices and note the Network name. In this case, it is `LAN0`. yours may be called, LAN (which is the default firewalla name)
+Edit `Network Interfaces` under the Network section. You will want to choose the same Interface that your Home Hub (Apple HomePod or Apple TV) runs on. If you aren’t sure, go to firewalla and open the Hub device under Devices and note the Network name. In this case, it is `LAN0`. Yours may be called, simply`LAN` (which is the default firewalla name). 
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/0sjz9jL/Firewalla-hub.jpg">
 </p>
 
-`LAN0` in this case is on `192.168.0.1` (`Network > LAN0`)
+`LAN0`in this example is on `192.168.0.1` (Check Firewalla `Network > LAN0`)
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/8P3Wdj6/LAN0.jpg">
 </p>
  
-so back in Homebridge, choose `br0` and save (your option may look different)
+So back in Homebridge, choose `br0` and save (your option may look different). 
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/f0ZWJ7N/network-Interface.jpg">
