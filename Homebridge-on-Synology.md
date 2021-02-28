@@ -17,6 +17,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Scheduled Reboot / Synology](#scheduled-reboot)
 - [Updating Homebridge on Synology](#updating-homebridge-on-synology)
+- [Major Node.js Version Updates](#major-nodejs-version-updates)
 
 ## Requirements 
 
@@ -256,3 +257,7 @@ Note, once you verify that your new homebridge container is running, you may wan
 ```
 sudo docker system prune
 ```
+
+# Major Node.js Version Updates
+
+You should not try to upgrade the version of node.js in your local install. To upgrade Node.js you will need to download the latest version of the Docker image when it is ready. This can be done using the following commands in the section, [Updating Homebridge on Synology](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Synology#updating-homebridge-on-synology).
