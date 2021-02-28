@@ -251,7 +251,7 @@ sudo docker pull oznu/homebridge:latest
 sudo docker start homebridge
 ```
 
-Note, once you verify that your new homebridge container is running, you may wan to run docker's [`prune` command](https://docs.docker.com/config/pruning/) to get rid of code no longer in use. 
+Note, once you verify that your new homebridge container is running, you may want to run docker's [`prune` command](https://docs.docker.com/config/pruning/) to get rid of code no longer in use.
 
 ```
 sudo docker system prune
