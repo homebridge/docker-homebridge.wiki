@@ -8,11 +8,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Homebridge Package For Synology DSM](#homebridge-package-for-synology-dsm)
 - [Step 1: Download Docker Image](#1-download-docker-image)
 - [Step 2: Create Container](#2-create-container)
-- [Step 3: Installing Plugins](#3-installing-plugins)
-  - [Method 1: Using the command line](#method-1-command-line)
-  - [Method 2: Manually edit the package.json file](#method-2-manually-edit-the-packagejson-file)
-- [Step 4: Customising config.json](#4-customising-configjson)
-- [Viewing Homebridge Logs](#viewing-homebridge-logs)
+- [Complete: Login to the Homebridge UI](#complete-login-to-the-homebridge-ui)
 - [Opening Ports / Synology](#opening-ports--synology)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Scheduled Reboot / Synology](#scheduled-reboot)
@@ -96,90 +92,19 @@ Click ```OK``` to save your advanced settings and then click ```Apply``` to star
 
 ![Summary](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-190-synology-summary.png)
 
-## 3. Installing Plugins
+## Complete: Login to the Homebridge UI
 
-Plugins are defined in the ```package.json``` file which will have been created in the Homebridge configuration folder defined in the above steps. There are a few different ways you can install plugins:
+The container is now setup and ready for use.
 
-1. Using the command line
-1. Manually updating the ```package.json``` file
+You can access the Homebridge UI using `http://IP_ADDRESS:8581`, replacing IP_ADDRESS with the IP of your Synology server.
 
-### Method 1: Command Line
+The default user is `admin` with password `admin`.
 
-Installing plugins via the command line is the easiest method to get the latest version of a plugin. To start a command line session with for your [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) container click the ```Details``` tab:
+The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
-![Container created](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-200-synology-container.png)
-
-Click the ```Terminal``` tab and then ```Create``` > ```Launch with command```.
-
-![Create terminal](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-220-synology-launch-with-command.png)
-
-Enter the command ```sh```. To keep the container size small ```bash``` is not installed.
-
-![sh command](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-230-synology-sh.png)
-
-Click on the new ```sh``` command option to spawn a prompt. You can now run the commands to install plugins.
-
-To install a plugin, for example, [`homebridge-platform-wemo`](https://github.com/rudders/homebridge-platform-wemo) run this command:
-
-```
-npm install homebridge-platform-wemo
-```
-
-To remove a plugin:
-
-```
-npm uninstall homebridge-platform-wemo
-```
-
-After installing a plugin you need to restart the container to activate it. You can do this from the ```Overview``` tab. Adding and removing plugins using this method will automatically update the ```package.json``` file.
-
-![sh command](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-240-synology-install-plugin.png)
-
-### Method 2: Manually edit the ```package.json``` file
-
-You can also install and remove plugins by editing your ```package.json```  file. To do this open and amend the file using a text editor of your choice. 
-
-The ```package.json``` file can be found in the Homebridge configuration folder we created in the above steps after you launch the container at least once.
-
-![file system](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-250-synology-fs-config.png)
-
-If you choose to install plugins using this method make sure your JSON is formatted correctly. A missing or extra comma will prevent any plugins being installed. 
-
-Some editors like **TextEdit** on OSX will try and replace the `"` with non standard quotes which will cause issues - to avoid this use a plain text editor like [Atom](https://atom.io/) or [Visual Studio Community](https://www.visualstudio.com/vs/community/).
-
-You can use [jsonlint.com](http://jsonlint.com/) to verify your ```package.json``` is syntactically correct.
-
-To make sure the latest version of any plugin is installed use a ```*```.
-
-```json
-{
-  "dependencies": {
-    "homebridge-platform-wemo": "*",
-    "homebridge-dummy": "*"
-  }
-}
-```
-
-You can delete plugins by removing them from the ```package.json``` file.
-
-After editing the ```package.json``` file restart the Homebridge container to apply the changes.
-
-## 4. Customising config.json
-Most Homebridge plugins require you to add additional configuration in the Homebridge ```config.json``` file which will have been created in the Homebridge configuration folder defined in the above steps. 
-
-You can open and edit the ```config.json``` in a text editor of your choice.
-
-Some editors like **TextEdit** on OSX will try and replace the `"` with non standard quotes which will cause issues - to avoid this use a plain text editor like [Atom](https://atom.io/) or [Visual Studio Community](https://www.visualstudio.com/vs/community/).
-
-You can use [jsonlint.com](http://jsonlint.com/) to verify your ```config.json``` is syntactically correct.
-
-After editing the ```config.json``` file restart the Homebridge container to apply the changes.
-
-## Viewing Homebridge Logs
-
-You can view the Homebridge logs using the ```Log``` tab.
-
-![view logs](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-210-synology-log.png)
+<p align="center">
+  <img width="600px" src="https://user-images.githubusercontent.com/3979615/71886653-b16d3f80-3190-11ea-9ff8-49dc4ae4fff0.png">
+</p>
 
 ## Opening Ports / Synology
 If you have a firewall set up on your Synology you must open the following ports to devices on your LAN using TCP or homebridge won’t be able to work properly with HomeKit:
@@ -217,6 +142,7 @@ Optionally, you can schedule Synology to reboot homebridge at a convenient time 
 /volume1/docker/homebridge/update.log && \
 sudo /usr/local/bin/docker container restart homebridge
 ```
+
 ![Task Scheduler](https://i.ibb.co/Jc6DfQL/IMG-3204.png)
 
 ## Updating Homebridge on Synology
