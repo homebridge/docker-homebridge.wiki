@@ -9,6 +9,7 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Step 1: Download Docker Image](#1-download-docker-image)
 - [Step 2: Create Container](#2-create-container)
 - [Complete: Login to the Homebridge UI](#complete-login-to-the-homebridge-ui)
+- [Viewing Homebridge Logs](#Viewing-Homebridge-Logs)
 - [Opening Ports / Synology](#opening-ports--synology)
 - [Connect iOS / HomeKit](#connect-ios--homekit)
 - [Scheduled Reboot / Synology](#scheduled-reboot)
@@ -105,6 +106,14 @@ The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interfac
 <p align="center">
   <img width="600px" src="https://user-images.githubusercontent.com/3979615/71886653-b16d3f80-3190-11ea-9ff8-49dc4ae4fff0.png">
 </p>
+
+## Viewing Homebridge Logs		
+
+You can view the Homebridge logs using the ```Log``` tab. You may need these to see what is going on and it is helpful when filing a bug about homebridge.
+
+![view logs](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-210-synology-log.png)
+
+You can export the logs in html or csv format from Synology.
 
 ## Opening Ports / Synology
 If you have a firewall set up on your Synology you must open the following ports to devices on your LAN using TCP or homebridge won’t be able to work properly with HomeKit:
