@@ -267,7 +267,10 @@ The temperature of your device will be displayed:
 </p>
 
 ## Scheduled Reboot
-Optionally, you can schedule homebridge to reboot at a convenient time such as the middle of the night. Do not just edit your crontab file on Firewalla or it will be wiped out every time you restart your Firewalla. Use the instructions below:
+Optionally, you can schedule homebridge to reboot at a convenient time such as the middle of the night. There are two ways to do this.
+
+## Method 1
+Do not just edit your crontab file on Firewalla or it will be wiped out every time you restart your Firewalla. Use the instructions below:
 1. Login to firewalla. 
 1. Edit `/home/pi/.firewalla/config/user_crontab` using your favorite editor (vi, vim, or nano).
 
@@ -286,6 +289,8 @@ Now save the file and exit the editor.
 
 The next time your firewalla reboots, it will add this to the system crontab file and homebridge will reboot when you asked it to.
 
+## Method 2
+Use [this script](https://gist.github.com/mbierman/dd45821b53d5d22147cef217f0c0fe95) instead of directly rebooting. This allows you to do other things such as automatically update plugins and randomize your login wallpaper. 
 
 # Configuration Reference
 
