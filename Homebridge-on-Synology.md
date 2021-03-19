@@ -137,7 +137,9 @@ When using iOS 11 you will need to select `Don't have a Code or Can't Scan` and 
 ![Home app add accessory](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-1-home-app-add-accessory.png)
 
 ## Scheduled Reboot
-Optionally, you can schedule Synology to reboot homebridge at a convenient time such as the middle of the night.
+Optionally, you can schedule Synology to reboot homebridge at a convenient time such as the middle of the night. There are two methods for doing this. 
+
+### Method 1
 1. Login to your Synology and open the Control Panel. 
 1. Choose `Task Scheduler`. 
 1. Choose `Create` and then `Scheduled Task` and `User-defined Script`.
@@ -153,6 +155,10 @@ sudo /usr/local/bin/docker container restart homebridge
 ```
 
 ![Task Scheduler](https://i.ibb.co/Jc6DfQL/IMG-3204.png)
+
+### Method 2
+Use [this script](https://gist.github.com/mbierman/dd45821b53d5d22147cef217f0c0fe95) instead of directly rebooting. This allows you to do other things such as automatically update plugins and randomize your login wallpaper. 
+
 
 ## Updating Homebridge on Synology
 
