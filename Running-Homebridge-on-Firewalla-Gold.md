@@ -116,10 +116,10 @@ If you cannot get to the homebridge UI, make edits using your favorite text edit
 
 ## Step 5: Set `mdns` Settings
 
-### Homebridge 1.3.0 and newer
+### mdns on Homebridge 1.3.0 and newer
 
 
-In Homebridge 1.3.0 the method for configuring `mDNS` has changed. Go to the "more options" (three dots) menu and open the `Homebridge Settings` menu. If you are running Homebridge 1.2.5 or older, skip to [here](https://github.com/oznu/docker-homebridge/wiki/Running-Homebridge-on-Firewalla-Gold#homebridge-125-and-older).
+In Homebridge 1.3.0 the method for configuring `mDNS` has changed. Go to the "more options" (three dots) menu and open the `Homebridge Settings` menu. If you are running Homebridge 1.2.5 or older, skip to [here](https://github.com/oznu/docker-homebridge/wiki/Running-Homebridge-on-Firewalla-Gold#mdns-on-homebridge-125-and-older).
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/f9S3fb4/Network-Interface.jpg">
@@ -159,7 +159,7 @@ Note If you had previously configured `mDNS` in Homebridge as described in the s
 
 For more details see [mDNS Options](https://github.com/homebridge/homebridge/wiki/mDNS-Options).
 
-### Homebridge 1.2.5 and older
+### mdns Homebridge 1.2.5 and older
 
 When running Homebridge on Firewalla, you need to set the `mdns.interface` options in Homebridge. This tells Homebridge to only advertise your internal / local IP address, rather than your public WAN address.
 
