@@ -159,7 +159,7 @@ Note If you had previously configured `mDNS` in Homebridge as described in the s
 
 For more details see [mDNS Options](https://github.com/homebridge/homebridge/wiki/mDNS-Options).
 
-### mdns Homebridge 1.2.5 and older
+### mdns on Homebridge 1.2.5 and older
 
 When running Homebridge on Firewalla, you need to set the `mdns.interface` options in Homebridge. This tells Homebridge to only advertise your internal / local IP address, rather than your public WAN address.
 
