@@ -31,6 +31,8 @@ You can install the Docker app using the Synology DSM [Package Center](https://w
 
 ## Homebridge Package For Synology DSM
 
+This method only works on DSM 6.x.x. If you are running DSM 7.x.x, skip this step and manually configure the container.
+
 The easiest way to get Homebridge running on your Synology NAS is to use the [Synology Homebridge Package](https://github.com/oznu/homebridge-syno-spk).
 
 1. Download the latest `.spk` from here: https://github.com/oznu/homebridge-syno-spk/releases/latest
