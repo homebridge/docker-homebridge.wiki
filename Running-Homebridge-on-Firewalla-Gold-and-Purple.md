@@ -119,7 +119,7 @@ If you cannot get to the homebridge UI, make edits using your favorite text edit
 ### mdns on Homebridge 1.3.0 and newer
 
 
-Go to the "more options" (three dots) menu and open the `Homebridge Settings` menu. If you are running Homebridge 1.2.5 or older, skip to [here](https://github.com/oznu/docker-homebridge/wiki/Running-Homebridge-on-Firewalla-Gold#mdns-on-homebridge-125-and-older).
+Go to the "more options" (three dots) menu and open the `Homebridge Settings` menu. If you are running Homebridge 1.2.5 or older, skip to [here](https://github.com/oznu/docker-homebridge/wiki/Running-Homebridge-on-Firewalla-Gold-and-Purple#mdns-on-homebridge-125-and-older).
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/f9S3fb4/Network-Interface.jpg">
