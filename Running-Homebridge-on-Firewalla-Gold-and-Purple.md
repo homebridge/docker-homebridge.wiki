@@ -119,13 +119,13 @@ If you cannot get to the homebridge UI, make edits using your favorite text edit
 ### mdns on Homebridge 1.3.0 and newer
 
 
-In Homebridge 1.3.0 the method for configuring `mDNS` has changed. Go to the "more options" (three dots) menu and open the `Homebridge Settings` menu. If you are running Homebridge 1.2.5 or older, skip to [here](https://github.com/oznu/docker-homebridge/wiki/Running-Homebridge-on-Firewalla-Gold#mdns-on-homebridge-125-and-older).
+Go to the "more options" (three dots) menu and open the `Homebridge Settings` menu. If you are running Homebridge 1.2.5 or older, skip to [here](https://github.com/oznu/docker-homebridge/wiki/Running-Homebridge-on-Firewalla-Gold#mdns-on-homebridge-125-and-older).
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/f9S3fb4/Network-Interface.jpg">
 </p>
 
-Edit `Network Interfaces` under the Network section. You will want to choose the same Interface that your Home Hub (Apple HomePod or Apple TV) runs on. If you aren’t sure, go to firewalla and open the Hub device under Devices and note the Network name. In this case, it is `LAN0`. Yours may be called, simply`LAN` (which is the default firewalla name). 
+Edit `Network Interfaces` under the Network section. You will want to choose the same Interface that your Home Hub (Apple HomePod or Apple TV) runs on. If you aren’t sure, go to firewalla and open the Hub device under Devices and note the Network name. In this case, it is `LAN0`. Yours may be called, simply `LAN` (which is the default firewalla name). 
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/0sjz9jL/Firewalla-hub.jpg">
