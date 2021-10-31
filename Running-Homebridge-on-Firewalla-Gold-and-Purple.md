@@ -1,4 +1,4 @@
-This guide provides step-by-step instructions to show you how to install Homebridge on [Firewalla Gold](https://firewalla.com/products/firewalla-gold) ([GitHub](https://github.com/firewalla/firewalla)), a multi-gigabit router with a firewall and built in VPN server and client that runs on Ubuntu and so it can run lots of things, including Docker - with Homebridge.
+This guide provides step-by-step instructions to show you how to install Homebridge on [Firewalla Gold](https://firewalla.com/products/firewalla-gold) ([GitHub](https://github.com/firewalla/firewalla)), a multi-gigabit router and Firewalla Purple with a firewall and built in VPN server and client that runs on Ubuntu and so it can run lots of things, including Docker - with Homebridge.
 
 - [Installing Homebridge](#installing-homebridge)
   * [Step 1: Create Homebridge Storage Directory](#step-1-create-homebridge-storage-directory)
