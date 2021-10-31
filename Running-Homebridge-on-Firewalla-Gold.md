@@ -231,6 +231,8 @@ Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this
 
 2. Add the following to the Accessory part of Homebridge `config.json`:
 
+for Firewalla Gold:
+
 ```json
 {
   "accessory": "LinuxTemperature",
@@ -257,6 +259,23 @@ Bonus! If you want to track the CPU temperatures of firewalla in Homekit do this
   "divisor": 1000
 }
 ```
+
+for Firewalla Purple:
+
+```json 
+{
+"accessory": "LinuxTemperature",
+"name": "Core 0 Temperature",
+"sensor_path": "/sys/class/thermal/thermal_zone0/temp",
+"divisor": 1000
+},
+{
+"accessory": "LinuxTemperature",
+"name": "Core 1 Temperature",
+"sensor_path": "/sys/class/thermal/thermal_zone1/temp",
+"divisor": 1000 }
+```
+
 
 3. Restart homebridge
 
