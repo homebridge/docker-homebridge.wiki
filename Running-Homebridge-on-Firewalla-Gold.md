@@ -261,7 +261,6 @@ for Firewalla Gold:
 ```
 
 for Firewalla Purple:
-
 ```json 
 {
 "accessory": "LinuxTemperature",
@@ -273,7 +272,8 @@ for Firewalla Purple:
 "accessory": "LinuxTemperature",
 "name": "Core 1 Temperature",
 "sensor_path": "/sys/class/thermal/thermal_zone1/temp",
-"divisor": 1000 }
+"divisor": 1000
+}
 ```
 
 
