@@ -17,6 +17,39 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 ## Step 1: Add Template Repository
 
+### For Unraid versions `>= 6.10`
+
+In Unraid `6.10.0-rc1`, the ability to edit custom Docker template repo's [was removed](https://forums.unraid.net/bug-reports/prereleases/unraid-os-version-6100-rc1-available-r1514/?do=findComment&comment=15110), instead you have to now do this [manually](https://forums.unraid.net/topic/112170-allow-template-repositories-to-be-hosted-from-other-sources/?do=findComment&comment=1021630).
+
+1. SSH onto your Unraid instance, e.g.
+
+```sh
+$ ssh root@my-unraid-box-ip
+```
+
+2. Run the following command to download this repo's template into your custom Docker templates directory:
+
+```sh
+$ curl -o /boot/config/plugins/dockerMan/templates-user/my-homebridge.xml \
+    https://raw.githubusercontent.com/oznu/docker-homebridge/master/homebridge.xml
+```
+
+3. Verify that the file has downloaded, ensuring that the file format is correct and matches the one in this repo:
+
+```sh
+$ head -n 5 /boot/config/plugins/dockerMan/templates-user/my-homebridge.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<Containers>
+  <TemplateURL>https://raw.githubusercontent.com/oznu/docker-homebridge/master/homebridge.xml</TemplateURL>
+  <Beta>False</Beta>
+  <Category>HomeAutomation Tools</Category>
+```
+
+As long as you've verified that the file formats match, you are good to continue with [Step 2: Add Container](#step-2-add-container).
+
+### For Unraid versions `< 6.10`
+
 Add the following Template Repository and click **Save**:
 
 ```
