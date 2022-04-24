@@ -13,8 +13,8 @@
 
 | Image Tag             | Architectures           | OS            | 
 | :-------------------- | :-----------------------| :------------ | 
-| latest                | amd64, arm32v6, arm64v8 | Alpine Linux 3.11  |
-| ubuntu                | amd64, arm32v7, arm64v8 | Ubuntu 18.04  | 
-| ubuntu-no-avahi       | amd64, arm32v7, arm64v8 | Ubuntu 18.04  | 
+| latest                | amd64, arm32v6, arm64v8 | Alpine Linux 3.15  |
+| ubuntu                | amd64, arm32v7, arm64v8 | Ubuntu 20.04  | 
+| ubuntu-no-avahi       | amd64, arm32v7, arm64v8 | Ubuntu 20.04  | 
 
 *Note: Avahi is now disabled by default in all Alpine builds as Homebridge no longer requires it. If you have a plugin that requires avahi, it can enabled by setting the environment variable `ENABLE_AVAHI=1`.*
