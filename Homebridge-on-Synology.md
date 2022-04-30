@@ -5,7 +5,6 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Requirements](#requirements)
 - [Limitations](#limitations)
 - [Installing Docker on Synology DSM](#installing-docker-on-synology-dsm)
-- [Homebridge Package For Synology DSM](#homebridge-package-for-synology-dsm)
 - [Step 1: Download Docker Image](#1-download-docker-image)
 - [Step 2: Create Container](#2-create-container)
 - [Complete: Login to the Homebridge UI](#complete-login-to-the-homebridge-ui)
@@ -15,6 +14,12 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 - [Scheduled Reboot / Synology](#scheduled-reboot)
 - [Updating Homebridge on Synology](#updating-homebridge-on-synology)
 - [Major Node.js Version Updates](#major-nodejs-version-updates)
+
+## Homebridge Package For Synology DSM
+
+Homebridge provides a Synology DSM package that can be installed via Package Center:
+
+* [Install Homebridge on Synology DSM 7](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Synology-DSM)
 
 ## Requirements 
 
@@ -28,22 +33,6 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 ## Installing Docker on Synology DSM
 
 You can install the Docker app using the Synology DSM [Package Center](https://www.synology.com/en-global/dsm/packages/Docker).
-
-## Homebridge Package For Synology DSM
-
-This method only works on DSM 6.x.x. If you are running DSM 7.x.x, skip this step and manually configure the container.
-
-The easiest way to get Homebridge running on your Synology NAS is to use the [Synology Homebridge Package](https://github.com/oznu/homebridge-syno-spk).
-
-1. Download the latest `.spk` from here: https://github.com/oznu/homebridge-syno-spk/releases/latest
-1. Open Package Center in DSM and select the `Manual Install` option.
-1. Click `Yes` when warned about using a package from an unknown publisher.
-1. Create Homebridge File Share: Enter the path where you want Homebridge to store it's config, defaults to "/volume1/docker/homebridge".
-1. Select Image Type: Select `Latest` (todo add info on what implications on selecting Alpine vs Debian)
-1. Homebridge Config UI X: Select `Yes`.
-1. Confirm Settings: Select `Run after installation`. Click `Apply`. 
-1. `Installing...` will be shown - the first time you install may take some time as the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image is downloaded from Docker Hub.
-1. Use the Homebridge app icon in the main menu or if there is no icon then go to Homebridge in Package Manager and click the URL to access the [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) where you can manage your setup.
 
 ## 1. Download Docker Image
 
