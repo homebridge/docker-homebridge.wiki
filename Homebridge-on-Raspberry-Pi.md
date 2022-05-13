@@ -188,8 +188,6 @@ Your Homebridge ```config.json```, plugins and all HomeKit data will be stored i
 
 To manage Homebridge go to `http://<ip of raspberry pi>:8581` in your browser. For example, `http://192.168.1.20:8581`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
 
-The default username is **admin** with password **admin**. Remember you will need to restart Homebridge to apply any changes you make to the `config.json`.
-
 ![Homebridge UI](https://github.com/oznu/homebridge-config-ui-x/blob/master/screenshots/homebridge-config-ui-x-plugins.png)
 
 You can restart the container by running:

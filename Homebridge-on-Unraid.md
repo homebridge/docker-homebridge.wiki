@@ -79,8 +79,6 @@ The container is now setup and ready for use.
 
 You can access the Homebridge UI using `http://IP_ADDRESS:8581`, or by selecting the **WebUI** option from the container in Unraid.
 
-The default user is `admin` with password `admin`.
-
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3979615/96552037-f49f3600-12fe-11eb-9aac-841bc31b558a.png" width="600px" alt="Homebridge Unraid WebUI">
 </p>

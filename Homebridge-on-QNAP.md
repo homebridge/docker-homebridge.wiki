@@ -75,8 +75,5 @@ Click the **Containers** tab to view the running Homebridge container.
 
 To manage homebridge go to `http://<ip of your nas>:8581`.
 
-* Default Username: `admin`
-* Default Password: `admin`
-
 ![image](https://user-images.githubusercontent.com/3979615/63638210-95c53900-c6c8-11e9-9d13-5a11a3d00177.png)
 

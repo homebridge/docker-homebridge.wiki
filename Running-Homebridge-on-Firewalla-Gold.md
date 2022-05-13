@@ -104,8 +104,6 @@ You can access the Homebridge UI using `http://FIREWALLA_LAN_IP_ADDRESS:8581`.
 
 If Firewalla is your DNS server, you can also try `http://fire.walla:8581/`.
 
-The default user is **`admin`** with password **`admin`**.
-
 The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
 <p align="center">
