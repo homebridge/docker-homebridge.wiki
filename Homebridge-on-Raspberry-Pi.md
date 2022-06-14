@@ -101,7 +101,7 @@ Start the Homebridge Docker container by running:
 docker-compose up -d
 ```
 
-* It might take some time to download the initial image which is about 125 MB compressed.
+* It might take some time to download and start the initial image.
 * Docker will now download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image. 
 * The ```-d``` flag tells ```docker-compose``` to run the container as a background process.
 
