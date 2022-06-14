@@ -105,13 +105,11 @@ docker-compose up -d
 * Docker will now download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image. 
 * The ```-d``` flag tells ```docker-compose``` to run the container as a background process.
 
-You'll probably want to view the Homebridge logs to check everything is working and to get the iOS pairing code:
+You'll probably want to view the Homebridge logs to check everything is working
 
 ```
 docker-compose logs -f
 ```
-
-![View oznu/homebridge logs](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-1100-raspberry-pi-logs.png)
 
 Your Homebridge ```config.json```, plugins and all HomeKit data will be stored in the newly created ```config``` directory.
 
