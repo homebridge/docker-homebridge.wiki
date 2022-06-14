@@ -19,10 +19,9 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 > :bulb: Homebridge also provides a [Raspberry Pi Image](https://github.com/homebridge/homebridge-raspbian-image#readme) built on Raspbian Lite. If you're just starting out, this is the best option.
 
-> If you are going to use plugins that require access to the Raspberry Pi's GPIO or Bluetooth radio, or require hardware video decoding, you should be aware using Docker to run Homebridge may add an additional layer of complexity to your setup. If this is the case may wish to consider [Setting up Homebridge with Systemd](https://github.com/oznu/homebridge-config-ui-x/wiki/Homebridge-&-Systemd-(Raspbian,-Ubuntu,-Debian)) instead. 
+> If you are going to use plugins that require access to the Raspberry Pi's GPIO or Bluetooth radio, or require hardware video decoding, you should be aware using Docker to run Homebridge may add an additional layer of complexity to your setup. If this is the case may wish to consider [Setting up Homebridge natively instead](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Debian-or-Ubuntu-Linux) instead. 
 
-* Raspberry Pi 1
-* Raspberry Pi Zero W
+* Raspberry Pi Zero 2 W
 * Raspberry Pi 2
 * Raspberry Pi 3
 * Raspberry Pi 4
