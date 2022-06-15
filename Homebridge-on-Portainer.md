@@ -26,7 +26,7 @@ In Portainer, go to the **Stacks** tab, then click **Add Stack**:
 Give your new stack a name, then paste the following into the **Web Editor** section:
 
 ```yml
-version: '2'
+version: '3'
 services:
   homebridge:
     image: oznu/homebridge:ubuntu
@@ -39,6 +39,7 @@ services:
       - homebridge:/homebridge
 volumes:
   homebridge:
+    external: true
 ```
 
 Note: 
