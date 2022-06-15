@@ -34,15 +34,16 @@ services:
     restart: always
     network_mode: host
     environment:
-      - HOMEBRIDGE_CONFIG_UI_PORT=8581
+      - HOMEBRIDGE_CONFIG_UI_PORT=8080
     volumes:
-      - /homebridge
+      - homebridge:/homebridge
+volumes:
+  homebridge:
 ```
 
 Note: 
 
 * You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you are already running something on port `8581`.
-* To store the Homebridge config at a specific location, change the Volume option from `/homebridge` to `/local/path/to/folder:/homebridge`.
 
 Click **Deploy the stack**.
 
