@@ -33,13 +33,14 @@ services:
     container_name: homebridge
     restart: always
     network_mode: host
+    environment:
+      - HOMEBRIDGE_CONFIG_UI_PORT=8581
     volumes:
       - /homebridge
 ```
 
 Note: 
 
-* Adjust the `TZ` option to match your current location - [see list of timezones here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
 * You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you are already running something on port `8581`.
 * To store the Homebridge config at a specific location, change the Volume option from `/homebridge` to `/local/path/to/folder:/homebridge`.
 
