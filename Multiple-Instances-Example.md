@@ -1,3 +1,7 @@
+**:bulb: Homebridge now supports [Child Bridges](https://github.com/homebridge/homebridge/wiki/Child-Bridges) which are an easier to manage alternative to running multiple instances.**
+
+---
+
 Example `docker-compose.yml` file showing how to configure multiple instances:
 
 ```yml
