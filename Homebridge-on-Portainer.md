@@ -34,7 +34,7 @@ services:
     restart: always
     network_mode: host
     environment:
-      - HOMEBRIDGE_CONFIG_UI_PORT=8080
+      - HOMEBRIDGE_CONFIG_UI_PORT=8581
     volumes:
       - homebridge:/homebridge
 volumes:
