@@ -62,7 +62,7 @@ Click the ```Volume``` tab and then ```Add Folder```.
 
 ![Volumes](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-150-synology-volume.png)
 
-Create a new empty folder to store your Homebridge configuration in. This will allow you to update, delete and recreate the Homebridge container without loosing any plugins or configuration. 
+Create a new empty folder to store your Homebridge configuration in. This will allow you to update, delete and recreate the Homebridge container without loosing any plugins or configuration.
 
 In case you need to reset your configuration, just empty the contents of this folder and restart the container.
 
@@ -76,9 +76,9 @@ Click the ```Network``` tab and check the box to ```Use the same network as Dock
 
 ![Network settings](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-180-synology-network.png)
 
-Click the ```Environment``` tab and add a new environment variable named `DSM_HOSTNAME`. The value of the `DSM_HOSTNAME` environment variable should exactly match the server name as shown under `Synology DSM Control Panel` -> `Info Center` -> `Network` -> Server name`, it should contain no spaces or special characters.
+Click the ```Environment``` tab and set the variable named `ENABLE_AVAHI` to `0`. 
 
-![Environment variables](https://github.com/oznu/docker-homebridge/wiki/images/oznu-homebridge-docker-185-synology-network.png)
+![set-enable-avahi-to-0](https://user-images.githubusercontent.com/3979615/175224011-d57aa59a-fe0e-40cb-893e-fa3c06c47d75.png)
 
 Click ```OK``` to save your advanced settings and then click ```Apply``` to start the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) container.
 
