@@ -192,4 +192,4 @@ sudo docker system prune
 
 # Major Node.js Version Updates
 
-You should not try to upgrade the version of node.js in your local install. To upgrade Node.js you will need to download the latest version of the Docker image when it is ready. This can be done using the following commands in the section, [Updating Homebridge on Synology](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Synology#updating-homebridge-on-synology).
+You should not try to upgrade the version of Node.js in your local install. To upgrade Node.js you will need to download the latest version of the Docker image when it is ready. This can be done using the following commands in the section, [Updating Homebridge on Synology](#updating-homebridge-on-synology).
