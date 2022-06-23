@@ -105,13 +105,15 @@ You can view the Homebridge logs using the ```Log``` tab. You may need these to 
 You can export the logs in html or csv format from Synology.
 
 ## Opening Ports / Synology
+
 If you have a firewall set up on your Synology you must open the following ports to devices on your LAN using TCP or homebridge won’t be able to work properly with HomeKit:
+
 |Port|Description|
 |---|---|
-|53036|Homebridge|
 |8581|Homebridge interface|
-|51827|Homekit Protocol (allows pairing homebridge to HomeKit)|
 |5353|mDNS (without it, you get “No Response” from devices when lookups fail.)|
+
+You must also open up the ports Homebridge has been assigned. See the `config.json` file.
 
 See `Control Panel > Security > Firewall > Edit Rules`. 
 
