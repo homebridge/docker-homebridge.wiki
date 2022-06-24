@@ -60,6 +60,7 @@ services:
       - HOMEBRIDGE_CONFIG_UI=1
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
       - TZ=Australia/Sydney
+      - ENABLE_AVAHI=0
     volumes:
       - '/data/homebridge:/homebridge'
 ```
