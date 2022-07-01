@@ -9,7 +9,7 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 # Prerequisites
 
-* An [Portainer](https://unraid.net) setup setup on a **Linux Host** on the same network as your HomeKit clients
+* An [Portainer](https://docs.portainer.io/start/install) setup on a **Linux Host** on the same network as your HomeKit clients
 
 Homebridge will not work when running using Docker on macOS or Windows.
 
@@ -26,20 +26,20 @@ In Portainer, go to the **Stacks** tab, then click **Add Stack**:
 Give your new stack a name, then paste the following into the **Web Editor** section:
 
 ```yml
-version: '3'
+version: '2'
 services:
   homebridge:
     image: oznu/homebridge:ubuntu
-    container_name: homebridge
     restart: always
     network_mode: host
     environment:
+      - PGID=1000
+      - PUID=1000
+      - HOMEBRIDGE_CONFIG_UI=1
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
+      - TZ=Canberra/Australia
     volumes:
-      - homebridge:/homebridge
-volumes:
-  homebridge:
-    external: true
+      - ./volumes/homebridge:/homebridge
 ```
 
 Note: 
