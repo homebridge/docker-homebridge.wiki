@@ -26,20 +26,20 @@ In Portainer, go to the **Stacks** tab, then click **Add Stack**:
 Give your new stack a name, then paste the following into the **Web Editor** section:
 
 ```yml
-version: '2'
+version: '3'
 services:
   homebridge:
     image: oznu/homebridge:ubuntu
+    container_name: homebridge
     restart: always
     network_mode: host
     environment:
-      - PGID=1000
-      - PUID=1000
-      - HOMEBRIDGE_CONFIG_UI=1
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
-      - TZ=Canberra/Australia
     volumes:
-      - ./volumes/homebridge:/homebridge
+      - homebridge:/homebridge
+volumes:
+  homebridge:
+    external: true
 ```
 
 Note: 
