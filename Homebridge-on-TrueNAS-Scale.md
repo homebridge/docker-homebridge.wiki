@@ -17,7 +17,13 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 From the **Storage** section of the TrueNAS application, create a new dataset that will be used to store your Homebridge config and plugins.
 
-## Step 2: Create Homebridge Docker Container
+## Step 2: Disable mDNS on TrueNAS Scale
+
+Under **Network** -> **Global Settings** -> **Service Announcement** uncheck the `mDNS` box.
+
+This is not ideal, if anyone has a workaround or alternative container networking methods that work, please let me know.
+
+## Step 3: Create Homebridge Docker Container
 
 From the **Apps** section, select **Launch Docker Image**. Enter the details as follows:
 
@@ -25,13 +31,10 @@ From the **Apps** section, select **Launch Docker Image**. Enter the details as 
 2. Container Image:
     - Image repository: `oznu/homebridge`
     - Image tag: `latest`
-    - Image Pull Policy: `Always pull image even if present on host`
 3. Container Entrypoint: _no changes_
 4. Container Environment Variables: _no changes_
 5. Networking:
-    - Configure Add external Interfaces:
-        * Host interface: `the primary network adapter`
-        * IP Address Management: `DHCP`
+    - Provide access to node network namespace for the workload: `check`
 6. Port Forwarding: _no changes_
 7. Storage:
     - Configure Host Path Volumes
