@@ -19,7 +19,7 @@ From the **Storage** section of the TrueNAS application, create a new dataset th
 
 ## Step 2: Disable mDNS on TrueNAS Scale Host
 
-Under **Network** -> **Global Settings** -> **Service Announcement** uncheck the `mDNS` box.
+Under **Network** -> **Global Settings** -> **Service Announcement** uncheck the `mDNS` checkbox.
 
 This is not ideal, if anyone has a workaround or alternative container networking methods that work, please let me know.
 
