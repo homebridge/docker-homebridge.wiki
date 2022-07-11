@@ -52,13 +52,7 @@ From the **Apps** section, select **Launch Docker Image**. Enter the details as 
 
 The container is now setup and ready for use and can be accessed on port `8581`.
 
-You can access the Homebridge UI using the IP address assigned to the container. You can click on the app and expand **Application Events** to find the IP address.
-
 You can access the Homebridge UI using `http://IP_ADDRESS:8581`
-
-<p align="center">
-<img src="https://user-images.githubusercontent.com/3979615/178199819-a1816416-774e-4f62-a341-3921d00cca03.png" width="600px" alt="Homebridge TrueNAS Scale">
-</p>
 
 The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
