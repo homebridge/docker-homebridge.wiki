@@ -1,3 +1,7 @@
+DSM 7 (native install):
+
+* https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Synology-DSM
+
 DSM 6 with Docker:
 
 * https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Synology-DSM-6-with-Docker
