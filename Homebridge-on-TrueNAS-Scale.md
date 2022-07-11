@@ -17,7 +17,7 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 From the **Storage** section of the TrueNAS application, create a new dataset that will be used to store your Homebridge config and plugins.
 
-## Step 2: Disable mDNS on TrueNAS Scale
+## Step 2: Disable mDNS on TrueNAS Scale Host
 
 Under **Network** -> **Global Settings** -> **Service Announcement** uncheck the `mDNS` box.
 
