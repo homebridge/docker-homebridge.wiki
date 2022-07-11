@@ -3,7 +3,8 @@ This guide provides step-by-step instructions to show you how to install Homebri
 - [Prerequisites](#prerequisites)
 - [Installing Homebridge](#installing-homebridge)
   * [Step 1: Create Dataset for Homebridge](#step-1-create-dataset-for-homebridge)
-  * [Step 2: Create Homebridge Docker Container](#step-2-create-homebridge-docker-container)
+  * [Step 2: Disable mDNS on TrueNAS Scale Host](#step-2-disable-mdns-on-truenas-scale-host)
+  * [Step 3: Create Homebridge Docker Container](#step-3-create-homebridge-docker-container)
   * [Complete: Login to the Homebridge UI](#complete-login-to-the-homebridge-ui)
 - [Configuration Reference](#configuration-reference)
 
