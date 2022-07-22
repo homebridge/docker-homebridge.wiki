@@ -46,7 +46,7 @@ Setting the Network Mode to `Host` is required for Homebridge to work.
 
 ### Set The Volume Mount
 
-Under the *Volume To Host* section create the following mount:
+Under the *Volume From Host* section create the following mount:
 
 * Volume From Host: `/Container/homebridge`
 * Mount Point: `/homebridge`
