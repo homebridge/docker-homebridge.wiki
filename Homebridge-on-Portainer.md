@@ -39,7 +39,6 @@ services:
       - homebridge:/homebridge
 volumes:
   homebridge:
-    external: true
 ```
 
 Note: 
