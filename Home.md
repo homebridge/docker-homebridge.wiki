@@ -14,5 +14,5 @@
 
 | Image Tag             | Architectures           | OS            | 
 | :-------------------- | :-----------------------| :------------ | 
-| latest,ubuntu         | amd64, arm32v7, arm64v8 | Ubuntu 20.04  | 
+| latest,ubuntu         | amd64, arm32v7, arm64v8 | Ubuntu 22.04  | 
 
