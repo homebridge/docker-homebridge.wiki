@@ -1,13 +1,13 @@
 ## Guides
 
-* [How to setup Homebridge & Docker on a Raspberry Pi](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Raspberry-Pi)
-* [How to setup Homebridge & Docker on a Synology NAS](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Synology)
-* [How to setup Homebridge on a Synology NAS using DSM Package Center](https://github.com/oznu/homebridge-syno-spk#how-to-install)
-* [How to setup Homebridge on LibreELEC](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-LibreELEC)
-* [How to setup Homebridge on Unraid Server](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Unraid)
-* [How to setup Homebridge on Firewalla Gold Router](https://github.com/oznu/docker-homebridge/wiki/Running-Homebridge-on-Firewalla-Gold)
-* [How to setup Homebridge on TrueNAS Scale](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-TrueNAS-Scale)
-* [How to setup Homebridge using Portainer](https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Portainer)
+* [How to setup Homebridge & Docker on a Raspberry Pi](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-Raspberry-Pi)
+* [How to setup Homebridge & Docker on a Synology NAS](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-Synology)
+* [How to setup Homebridge on a Synology NAS using DSM Package Center](https://github.com/homebridge/homebridge-syno-spk#how-to-install)
+* [How to setup Homebridge on LibreELEC](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-LibreELEC)
+* [How to setup Homebridge on Unraid Server](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-Unraid)
+* [How to setup Homebridge on Firewalla Gold Router](https://github.com/homebridge/docker-homebridge/wiki/Running-Homebridge-on-Firewalla-Gold)
+* [How to setup Homebridge on TrueNAS Scale](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-TrueNAS-Scale)
+* [How to setup Homebridge using Portainer](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-Portainer)
 
 
 ## Image Variants

@@ -30,7 +30,7 @@ From the **Apps** section, select **Launch Docker Image**. Enter the details as 
 
 1. Application Name: `homebridge`
 2. Container Image:
-    - Image repository: `oznu/homebridge`
+    - Image repository: `homebridge/homebridge`
     - Image tag: `latest`
 3. Container Entrypoint: _no changes_
 4. Container Environment Variables: _no changes_
@@ -55,7 +55,7 @@ The container is now setup and ready for use and can be accessed on port `8581`.
 
 You can access the Homebridge UI using `http://IP_ADDRESS:8581`
 
-The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
+The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
 <p align="center">
   <img width="600px" src="https://user-images.githubusercontent.com/3979615/71886653-b16d3f80-3190-11ea-9ff8-49dc4ae4fff0.png">

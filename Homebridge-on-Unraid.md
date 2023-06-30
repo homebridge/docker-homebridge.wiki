@@ -31,7 +31,7 @@ $ ssh root@my-unraid-box-ip
 
 ```sh
 $ curl -o /boot/config/plugins/dockerMan/templates-user/my-homebridge.xml \
-    https://raw.githubusercontent.com/oznu/docker-homebridge/master/homebridge.xml
+    https://raw.githubusercontent.com/homebridge/docker-homebridge/master/homebridge.xml
 ```
 
 3. Verify that the file has downloaded, ensuring that the file format is correct and matches the one in this repo:
@@ -41,7 +41,7 @@ $ head -n 5 /boot/config/plugins/dockerMan/templates-user/my-homebridge.xml
 
 <?xml version="1.0" encoding="utf-8"?>
 <Containers>
-  <TemplateURL>https://raw.githubusercontent.com/oznu/docker-homebridge/master/homebridge.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/homebridge/docker-homebridge/master/homebridge.xml</TemplateURL>
   <Beta>False</Beta>
   <Category>HomeAutomation Tools</Category>
 ```
@@ -53,7 +53,7 @@ As long as you've verified that the file formats match, you are good to continue
 Add the following Template Repository and click **Save**:
 
 ```
-https://github.com/oznu/docker-homebridge
+https://github.com/homebridge/docker-homebridge
 ```
 
 ![Homebridge Unraid Add Template Repository](https://user-images.githubusercontent.com/3979615/96552010-ec46fb00-12fe-11eb-9720-bf8f7dc7f50e.png)
@@ -83,7 +83,7 @@ You can access the Homebridge UI using `http://IP_ADDRESS:8581`, or by selecting
 <img src="https://user-images.githubusercontent.com/3979615/96552037-f49f3600-12fe-11eb-9aac-841bc31b558a.png" width="600px" alt="Homebridge Unraid WebUI">
 </p>
 
-The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
+The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
 <p align="center">
   <img width="600px" src="https://user-images.githubusercontent.com/3979615/71886653-b16d3f80-3190-11ea-9ff8-49dc4ae4fff0.png">

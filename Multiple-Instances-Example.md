@@ -8,7 +8,7 @@ Example `docker-compose.yml` file showing how to configure multiple instances:
 version: '2'
 services:
   homebridge-one:
-    image: oznu/homebridge:latest
+    image: homebridge/homebridge:latest
     restart: always
     network_mode: host
     environment:
@@ -18,7 +18,7 @@ services:
     volumes:
       - ./volumes/homebridge-one:/homebridge
   homebridge-two:
-    image: oznu/homebridge:latest
+    image: homebridge/homebridge:latest
     restart: always
     network_mode: host
     environment:
@@ -28,7 +28,7 @@ services:
     volumes:
       - ./volumes/homebridge-two:/homebridge
   homebridge-three:
-    image: oznu/homebridge:latest
+    image: homebridge/homebridge:latest
     restart: always
     network_mode: host
     environment:

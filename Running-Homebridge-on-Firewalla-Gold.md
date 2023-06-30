@@ -50,7 +50,7 @@ then enter the following:
 version: '2'
 services:
   homebridge:
-    image: oznu/homebridge:ubuntu
+    image: homebridge/homebridge:ubuntu
     container_name: homebridge
     restart: always
     network_mode: host
@@ -94,7 +94,7 @@ Verify the Homebridge container is running by running `sudo docker ps`:
 ```bash
 sudo docker ps
 # CONTAINER ID        IMAGE                    COMMAND             CREATED              STATUS              PORTS               NAMES
-# cfb1c63c8b36        oznu/homebridge:ubuntu   "/init"             About a minute ago   Up About a minute                       homebridge
+# cfb1c63c8b36        homebridge/homebridge:ubuntu   "/init"             About a minute ago   Up About a minute                       homebridge
 ```
 
 ## Step 4: Login to the Homebridge UI
@@ -105,7 +105,7 @@ You can access the Homebridge UI using `http://FIREWALLA_LAN_IP_ADDRESS:8581`.
 
 If Firewalla is your DNS server, you can also try `http://fire.walla:8581/`.
 
-The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
+The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/zFz3WB8/Screen-Shot-2021-02-15-at-3-45-14-PM.png">
@@ -174,7 +174,7 @@ Replace `FIREWALLA_LAN_IP_ADDRESS` with the internal / local IP address of your 
 
 ## Step 6: Reset Homebridge
 
-Within the [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x), use the drop down menu in the upper-right-corner to select *Homebridge Settings* and then choose *Reset Homebridge Accessory*.
+Within the [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x), use the drop down menu in the upper-right-corner to select *Homebridge Settings* and then choose *Reset Homebridge Accessory*.
 
 ## Step 7: Add To HomeKit
 

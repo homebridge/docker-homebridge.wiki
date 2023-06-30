@@ -4,4 +4,4 @@ DSM 7 (native install):
 
 DSM 6 with Docker (similar steps for DSM 7):
 
-* https://github.com/oznu/docker-homebridge/wiki/Homebridge-on-Synology-DSM-6-with-Docker
+* https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-Synology-DSM-6-with-Docker

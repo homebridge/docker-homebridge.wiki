@@ -1,4 +1,4 @@
-This guide will show you how to run the oznu/homebridge docker image on a LibreELEC device.
+This guide will show you how to run the homebridge/homebridge docker image on a LibreELEC device.
 
 ## 1. Enable SSH Access
 
@@ -58,7 +58,7 @@ docker run -d --restart=always --net=host \
   -v /storage/homebridge:/homebridge \
   -e HOMEBRIDGE_CONFIG_UI=1 \
   -e HOMEBRIDGE_CONFIG_UI_PORT=8581 \
-  oznu/homebridge:raspberry-pi
+  homebridge/homebridge:raspberry-pi
 ```
 
 ## 8. Ensure Homebridge Starts On Boot
@@ -81,7 +81,7 @@ docker restart homebridge
 
 To manage Homebridge go to `http://<IP address of the LibreELEC device>:8581` in your browser. For example, `http://192.168.1.20:8581`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
 
-![Homebridge UI](https://github.com/oznu/homebridge-config-ui-x/blob/master/screenshots/homebridge-config-ui-x-plugins.png)
+![Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x/blob/master/screenshots/homebridge-config-ui-x-plugins.png)
 
 ## Useful Docker Commands
 
@@ -107,7 +107,7 @@ docker rm -f homebridge
 
 ```shell
 # Replace `raspberry-pi` on the last line with the tag determined in Step 6
-docker pull oznu/homebridge:raspberry-pi
+docker pull homebridge/homebridge:raspberry-pi
 ```
 
 After downloading a new version of the image, remove the existing container and recreate it using the command shown in Step 7. You won't loose any config or settings since this is stored in `/storage/homebridge`.

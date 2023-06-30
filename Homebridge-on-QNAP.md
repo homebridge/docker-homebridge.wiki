@@ -12,7 +12,7 @@ Open File Station and create a new directory named `homebridge` under `/Containe
 
 ## Step 3: Create Homebridge Container
 
-In Container Station, go to the **Create** tab and search for `homebridge` and click **Install** next to `oznu/homebridge`.
+In Container Station, go to the **Create** tab and search for `homebridge` and click **Install** next to `homebridge/homebridge`.
 
 ![image](https://user-images.githubusercontent.com/3979615/63638285-a32ef300-c6c9-11e9-8c4a-54f290e04acf.png)
 
@@ -28,7 +28,7 @@ Name the container `homebridge` then click the **Advanced Settings** button:
 
 ### Set Environment Variables
 
-These environment variables should be configured. See [Parameters](https://github.com/oznu/docker-homebridge#parameters) for details on what these environment variables do.
+These environment variables should be configured. See [Parameters](https://github.com/homebridge/docker-homebridge#parameters) for details on what these environment variables do.
 
 ```
 HOMEBRIDGE_CONFIG_UI=1

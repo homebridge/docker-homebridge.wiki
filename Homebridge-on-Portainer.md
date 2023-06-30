@@ -29,7 +29,7 @@ Give your new stack a name, then paste the following into the **Web Editor** sec
 version: '3'
 services:
   homebridge:
-    image: oznu/homebridge:ubuntu
+    image: homebridge/homebridge:ubuntu
     container_name: homebridge
     restart: always
     network_mode: host
@@ -62,7 +62,7 @@ The container is now setup and ready for use.
 
 You can access the Homebridge UI using `http://IP_ADDRESS:8581`, replacing IP_ADDRESS with the IP of your Portainer server.
 
-The [Homebridge UI](https://github.com/oznu/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
+The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
 <p align="center">
   <img width="600px" src="https://user-images.githubusercontent.com/3979615/71886653-b16d3f80-3190-11ea-9ff8-49dc4ae4fff0.png">

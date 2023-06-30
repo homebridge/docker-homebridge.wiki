@@ -1,6 +1,6 @@
 ## How to setup Homebridge & Docker on a Raspberry Pi
 
-This guide will show you how to run the [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image on a Raspberry Pi.
+This guide will show you how to run the [homebridge/homebridge](https://hub.docker.com/r/homebridge/homebridge/) docker image on a Raspberry Pi.
 
 - [Requirements](#requirements)
 - [Initial Raspberry Pi Setup](#initial-raspberry-pi-setup)
@@ -30,12 +30,12 @@ This guide will show you how to run the [oznu/homebridge](https://hub.docker.com
 
 The quick install script will install Docker, Docker Compose, setup the `docker-compose.yml` file and start the docker container for you.
 
-[Script Source](https://github.com/oznu/docker-homebridge/blob/master/raspbian-installer.sh)
+[Script Source](https://github.com/homebridge/docker-homebridge/blob/master/raspbian-installer.sh)
 
 To run the quick install script:
 
 ```shell
-curl https://raw.githubusercontent.com/oznu/docker-homebridge/master/raspbian-installer.sh?v=2022-06-15 -o get-homebridge.sh
+curl https://raw.githubusercontent.com/homebridge/docker-homebridge/master/raspbian-installer.sh?v=2022-06-15 -o get-homebridge.sh
 chmod u+x get-homebridge.sh
 ./get-homebridge.sh
 ```
@@ -76,7 +76,7 @@ The contents of this file should be:
 version: '2'
 services:
   homebridge:
-    image: oznu/homebridge:latest
+    image: homebridge/homebridge:latest
     restart: always
     network_mode: host
     volumes:
@@ -102,7 +102,7 @@ docker-compose up -d
 ```
 
 * It might take some time to download and start the initial image.
-* Docker will now download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) docker image. 
+* Docker will now download the latest [homebridge/homebridge](https://hub.docker.com/r/homebridge/homebridge/) docker image. 
 * The ```-d``` flag tells ```docker-compose``` to run the container as a background process.
 
 You'll probably want to view the Homebridge logs to check everything is working
@@ -117,7 +117,7 @@ Your Homebridge ```config.json```, plugins and all HomeKit data will be stored i
 
 To manage Homebridge go to `http://<ip of raspberry pi>:8581` in your browser. For example, `http://192.168.1.20:8581`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
 
-![Homebridge UI](https://github.com/oznu/homebridge-config-ui-x/blob/master/screenshots/homebridge-config-ui-x-plugins.png)
+![Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x/blob/master/screenshots/homebridge-config-ui-x-plugins.png)
 
 You can restart the container by running:
 
@@ -142,7 +142,7 @@ If the QR code is not displaying correctly and you're using using iOS 11 you wil
 
 ## Updating Homebridge / Node.js
 
-To update Homebridge or Node.js to the latest version you just need to pull the latest version of [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/).
+To update Homebridge or Node.js to the latest version you just need to pull the latest version of [homebridge/homebridge](https://hub.docker.com/r/homebridge/homebridge/).
 
 Go to the directory containing your` docker-compose.yml` file:
 
@@ -150,7 +150,7 @@ Go to the directory containing your` docker-compose.yml` file:
 cd /home/pi/homebridge
 ```
 
-Download the latest [oznu/homebridge](https://hub.docker.com/r/oznu/homebridge/) image:
+Download the latest [homebridge/homebridge](https://hub.docker.com/r/homebridge/homebridge/) image:
 
 ```
 docker-compose pull homebridge
