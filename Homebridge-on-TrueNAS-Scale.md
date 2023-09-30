@@ -3,8 +3,8 @@ This guide provides step-by-step instructions to show you how to install Homebri
 - [Prerequisites](#prerequisites)
 - [Installing Homebridge](#installing-homebridge)
   * [Step 1: Create Dataset for Homebridge](#step-1-create-dataset-for-homebridge)
-  * [Step 2: Disable mDNS on TrueNAS Scale Host](#step-2-disable-mdns-on-truenas-scale-host)
-  * [Step 3: Create Homebridge Docker Container](#step-3-create-homebridge-docker-container)
+  * [Step 2: Create Homebridge Docker Container](#step-2-create-homebridge-docker-container)
+  * [Step 3: Configure Container Startup (#step-3-configure-container-startup)
   * [Complete: Login to the Homebridge UI](#complete-login-to-the-homebridge-ui)
 - [Configuration Reference](#configuration-reference)
 
@@ -49,7 +49,7 @@ From the **Apps** section, select **Launch Docker Image**. Enter the details as 
 12. Portal Configuration: _no changes_
 13. Confirm Options: `Save`
 
-## Step 3: Container Startup Configuration
+## Step 3: Configure Container Startup
 
 The container is now setup and almost ready for use and can be accessed on port `8581`.
 However, there are two network interfaces in the container: an internal one for the kubernetes cluster and an external one on your home network.
