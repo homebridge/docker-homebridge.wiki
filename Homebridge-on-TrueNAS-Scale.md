@@ -33,7 +33,7 @@ From the **Apps** section, select **Launch Docker Image**. Enter the details as 
         - Select the interface on which your TrueNAS is connected to your home network
         - Use DHCP
     - Set DNS settings
-        - Set DNS policy to "Ignore DNS setting from the Kubernetes cluster"
+        - Set DNS policy to `Ignore DNS setting from the Kubernetes cluster`
         - Add a nameserver (your router's IP should work here, but `8.8.8.8` works in a pinch)
 6. Port Forwarding: _no changes_
 7. Storage:
