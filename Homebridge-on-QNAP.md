@@ -14,6 +14,8 @@ Open File Station and create a new directory named `homebridge` under `/Containe
 
 In Container Station, go to the **Create** tab and search for `homebridge` and click **Install** next to `homebridge/homebridge`.
 
+If you are using Container Station 3 (2023 or later), you will see a blue "explore" button at the top that you need to use instead.  Be sure to select `DEPLOY` button for `homebridge/homebridge` and not the old `onzu/homebridge` package!
+
 ![image](https://user-images.githubusercontent.com/3979615/63638285-a32ef300-c6c9-11e9-8c4a-54f290e04acf.png)
 
 ### Choose the `latest`tag
@@ -30,6 +32,8 @@ Name the container `homebridge` then click the **Advanced Settings** button:
 
 These environment variables should be configured. See [Parameters](https://github.com/homebridge/docker-homebridge#parameters) for details on what these environment variables do.
 
+If you are using Container Station 3 (2023 or later), ensure you click "add" 3 times to add the below variables. There are a lot of existing variables you do not need to edit.
+
 ```
 HOMEBRIDGE_CONFIG_UI=1
 HOMEBRIDGE_CONFIG_UI_PORT=8581
@@ -40,7 +44,7 @@ TZ=Australia/Canberra
 
 ### Set Network Mode To `Host`
 
-Setting the Network Mode to `Host` is required for Homebridge to work.
+Setting the Network Mode to `Host` is required for Homebridge to work. If you are using Container Station 3 (2023 or later), you will still find this under the networks tab, but you need to click the "CUSTOM" radio button in order to select "host."
 
 ![image](https://user-images.githubusercontent.com/3979615/63638326-25b7b280-c6ca-11e9-843e-69fc01ff28a8.png)
 
@@ -50,6 +54,8 @@ Under the *Volume From Host* section create the following mount:
 
 * Volume From Host: `/Container/homebridge`
 * Mount Point: `/homebridge`
+
+If you are using Container Station 3 (2023 or later), delete the mount point that is auto populated. Instead, select the dropdown next to "add volume" and select `Bind Mount Host Path`.  There, select the folder in the top one, and the "container" should utilize the mount point text `/homebridge`. Ensure "RW" is selected.
 
 **The "Mount Point" must always be `/homebridge`. If you have multiple Homebridge instances, modify the "Volume from Host" side for each container, but keep the "Mount Point" as `/homebridge`.**
 
