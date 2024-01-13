@@ -63,6 +63,10 @@ services:
       - ENABLE_AVAHI=0
     volumes:
       - '/data/homebridge:/homebridge'
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
 ```
 
 Note: 
