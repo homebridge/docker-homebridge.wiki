@@ -110,8 +110,9 @@ If you have a firewall set up on your Synology you must open the following ports
 
 |Port|Description|
 |---|---|
-|8581|Homebridge interface|
-|5353|mDNS (without it, you get “No Response” from devices when lookups fail.)|
+|8581 (TCP)|Homebridge interface|
+|51222 (TCP)|Homebridge (without it, you get “No Response” from devices when lookups fail.)|
+|5353 (UDP)|mDNS (without it, you get “No Response” from devices when lookups fail.)|
 
 You must also open up the ports Homebridge has been assigned. See the `config.json` file.
 
