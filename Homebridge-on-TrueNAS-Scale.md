@@ -4,7 +4,7 @@ This guide provides step-by-step instructions to show you how to install Homebri
 - [Installing Homebridge](#installing-homebridge)
   * [Step 1: Create Dataset for Homebridge](#step-1-create-dataset-for-homebridge)
   * [Step 2: Create Homebridge Docker Container](#step-2-create-homebridge-docker-container)
-  * [Step 3: Configure Container Startup](#step-3-configure-container-startup)
+  * [Step 3: Configure Homebridge Network Settings](#step-3-configure-homebridge-network-settings)
   * [Complete: Login to the Homebridge UI](#complete-login-to-the-homebridge-ui)
 - [Configuration Reference](#configuration-reference)
 
@@ -32,16 +32,12 @@ From the **Apps** section, select **Launch Docker Image**. Enter the details as 
     - Add external Interfaces
         - Select the interface on which your TrueNAS is connected to your home network
         - Use DHCP
-    - Set DNS settings
-        - Set DNS policy to `Ignore DNS setting from the Kubernetes cluster`
-        - Add a nameserver (your router's IP should work here, but `8.8.8.8` works in a pinch)
 6. Port Forwarding: _no changes_
 7. Storage:
     - Configure Host Path Volumes
         * Host Path: `path to the dataset created in step 1`
         * Mount Path: `/homebridge`
-8. Workload Details:
-    - Add Capability `CAP_NET_ADMIN`
+8. Workload Details: _no changes_
 9. Scaling/Upgrade Policy:
     - Update Strategy: `Kill existing pods before creating new ones`
 10. Resource Reservation: _no changes_
@@ -49,23 +45,16 @@ From the **Apps** section, select **Launch Docker Image**. Enter the details as 
 12. Portal Configuration: _no changes_
 13. Confirm Options: `Save`
 
-## Step 3: Configure Container Startup
+## Step 3: Configure Homebridge Network Settings
 
 The container is now setup and almost ready for use and can be accessed on port `8581`.
 However, there are two network interfaces in the container: an internal one for the kubernetes cluster and an external one on your home network.
-The former interface will keep homebridge from properly communicating with HomeKit.
-We must remove that interface on container startup, through Homebridge's startup script configuration (this is why we need the `CAP_NET_ADMIN` capability).
+We need to tell homebridge which interface to use for communicating with HomeKit.
 
 You can access the Homebridge UI using `http://IP_ADDRESS:8581`.
-Once you log in, click on the elipses in the top right and select `Startup Script`
-To the bottom of the startup script, add the following (replace `YOUR_ROUTER_IP` with the actual IP of your router):
-
-```
-ifconfig eth0 down
-route add default gw YOUR_ROUTER_IP
-```
-
-Now `Stop` and `Start` Homebridge _from the TrueNAS Scale UI_.
+Once you log in, click on the elipses in the top right and select `Homebridge Settings`
+Under the `Network` section, click the gear icon by `Network Interfaces`. Here you can choose which interface homebridge should listen on. We need to pick the interface that is exposed to our home network, and make sure the interface that is attached to kubernetes is not selected. (Usually this will mean removing the check from `eth0` and leaving `net1` checked, but you can see the IP addresses for each interface to make sure you are picking the correct one).
+We also need to change the `mDNS Advertiser` to something other than `bonjour HAP` (Avahi will work fine). Unfortunately `bonjour HAP` which is selected by default, does not support choosing a single interface, but defaults to whatever interface is the first on the list (which is usually the wrong one).
 
 ## Complete: Login to the Homebridge UI
 
