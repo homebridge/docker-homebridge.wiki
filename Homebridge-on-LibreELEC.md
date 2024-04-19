@@ -35,20 +35,7 @@ This is where your Homebridge `config.json` and other important files will be st
 mkdir /storage/homebridge
 ```
 
-## 6. Determine Which Image Tag To Use
-
-You will need to pick the image variant/tag that matches the device you're running LibreELEC on. Type the following command to check your system architecture:
-
-```
-uname -m
-```
-
-* `x86_64` = Use the `latest` tag
-* `armv7l` or `armv6l` = Use the `raspberry-pi` tag
-* `aarch64` = Use the `aarch64` tag
-
-
-## 7. Start Homebridge
+## 6. Start Homebridge
 
 Run this command to start Homebridge. Replace `raspberry-pi` on the last line with the tag determined in Step 6:
 
@@ -58,10 +45,10 @@ docker run -d --restart=always --net=host \
   -v /storage/homebridge:/homebridge \
   -e HOMEBRIDGE_CONFIG_UI=1 \
   -e HOMEBRIDGE_CONFIG_UI_PORT=8581 \
-  homebridge/homebridge:raspberry-pi
+  homebridge/homebridge:latest
 ```
 
-## 8. Ensure Homebridge Starts On Boot
+## 7. Ensure Homebridge Starts On Boot
 
 Some users have reported Homebridge is not starting on boot despite the container being start with `--restart=always`. Use this workaround if you're experiencing this problem:
 
@@ -77,7 +64,7 @@ Add this line to the bottom of the file:
 docker restart homebridge
 ```
 
-## 9. Managing Homebridge
+## 8. Managing Homebridge
 
 To manage Homebridge go to `http://<IP address of the LibreELEC device>:8581` in your browser. For example, `http://192.168.1.20:8581`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
 
@@ -110,4 +97,4 @@ docker rm -f homebridge
 docker pull homebridge/homebridge:raspberry-pi
 ```
 
-After downloading a new version of the image, remove the existing container and recreate it using the command shown in Step 7. You won't loose any config or settings since this is stored in `/storage/homebridge`.
+After downloading a new version of the image, remove the existing container and recreate it using the command shown in Step 6. You won't loose any config or settings since this is stored in `/storage/homebridge`.
