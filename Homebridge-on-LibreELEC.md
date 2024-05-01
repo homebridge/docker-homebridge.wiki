@@ -37,7 +37,7 @@ mkdir /storage/homebridge
 
 ## 6. Start Homebridge
 
-Run this command to start Homebridge. Replace `raspberry-pi` on the last line with the tag determined in Step 6:
+Run this command to start Homebridge.
 
 ```shell
 docker run -d --restart=always --net=host \
