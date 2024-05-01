@@ -93,8 +93,7 @@ docker rm -f homebridge
 #### Download Latest Image
 
 ```shell
-# Replace `raspberry-pi` on the last line with the tag determined in Step 6
-docker pull homebridge/homebridge:raspberry-pi
+docker pull homebridge/homebridge:latest
 ```
 
 After downloading a new version of the image, remove the existing container and recreate it using the command shown in Step 6. You won't loose any config or settings since this is stored in `/storage/homebridge`.
