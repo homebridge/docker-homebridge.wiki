@@ -68,7 +68,7 @@ docker restart homebridge
 
 To manage Homebridge go to `http://<IP address of the LibreELEC device>:8581` in your browser. For example, `http://192.168.1.20:8581`. From here you can install, remove and update plugins, modify the Homebridge `config.json` and restart Homebridge.
 
-![Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x/blob/master/screenshots/homebridge-config-ui-x-plugins.png)
+![Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x/blob/latest/screenshots/homebridge-config-ui-x-darkmode-plugins.png)
 
 ## Useful Docker Commands
 
