@@ -10,7 +10,7 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 # Prerequisites
 
-* TrueNAS Scale
+* TrueNAS Scale &ge; 24.10
 
 # Installing Homebridge
 
@@ -18,47 +18,56 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 From the **Storage** section of the TrueNAS application, create a new dataset that will be used to store your Homebridge config and plugins.
 
-## Step 2: Create Homebridge Docker Container
+## Step 2: Be aware of your environment
 
-From the **Apps** section, select **Launch Docker Image**. Enter the details as follows:
+There are a few technical details that you must collect before configuring homebridge.
 
-1. Application Name: `homebridge`
-2. Container Image:
-    - Image repository: `homebridge/homebridge`
-    - Image tag: `latest`
-3. Container Entrypoint: _no changes_
-4. Container Environment Variables: _no changes_
-5. Networking:
-    - Add external Interfaces
-        - Select the interface on which your TrueNAS is connected to your home network
-        - Use DHCP
-6. Port Forwarding: _no changes_
-7. Storage:
-    - Configure Host Path Volumes
-        * Host Path: `path to the dataset created in step 1`
-        * Mount Path: `/homebridge`
-8. Workload Details: _no changes_
-9. Scaling/Upgrade Policy:
-    - Update Strategy: `Kill existing pods before creating new ones`
-10. Resource Reservation: _no changes_
-11. Resource Limits: _no changes_
-12. Portal Configuration: _no changes_
-13. Confirm Options: `Save`
+1. What is your **subnet** (CIDR notation)? In this guide, we will use `10.42.42.0/24` as our subnet.
+2. What is your **gateway**? In this guide, we will use `10.42.42.1` as our gateway.
+3. The path of your homebridge **dataset**. In this guide, we will use `/mnt/apps/homebridge` as our dataset path.
+4. Pick an **IPv4 address** in your subnet that you want to use for homebridge. The address should not be occupied by another tenant in the network. In this guide, we will use `10.42.42.10` as our IPv4 address.
+5. The ID of the **NIC** your TrueNAS is using. Navigate to the network section. In the interface block, you will find the names of the used interfaces. In this guide, we will use `enp3s0` as our NIC.
 
-## Step 3: Configure Homebridge Network Settings
+## Step 3: Create Homebridge Docker Container
 
-The container is now setup and almost ready for use and can be accessed on port `8581`.
-However, there are two network interfaces in the container: an internal one for the kubernetes cluster and an external one on your home network.
-We need to tell homebridge which interface to use for communicating with HomeKit.
+1. Navigate to the **"Apps"** section.
+2. Click on **"Discover Apps"**.
+3. Click on the **three dots** next to the "Custom App" button. Then click on **"Install via YAML"**.
+4. Specify a name, e.g. "homebridge"
+5. In the custom config field, paste the config from below. Adjust lines 5, 8, 9, 21, 24 according to your environment.
+6. If required, you can modify the resource limits as well. However, the default ones below whould work just fine for most setups.
+7. Click **"Save"**
 
-You can access the Homebridge UI using `http://IP_ADDRESS:8581`.
-Once you log in, click on the elipses in the top right and select `Homebridge Settings`
-Under the `Network` section, click the gear icon by `Network Interfaces`. Here you can choose which interface homebridge should listen on. We need to pick the interface that is exposed to our home network, and make sure the interface that is attached to kubernetes is not selected. (Usually this will mean removing the check from `eth0` and leaving `net1` checked, but you can see the IP addresses for each interface to make sure you are picking the correct one).
-We also need to change the `mDNS Advertiser` to something other than `bonjour HAP` (Avahi will work fine). Unfortunately `bonjour HAP` which is selected by default, does not support choosing a single interface, but defaults to whatever interface is the first on the list (which is usually the wrong one).
+```yaml
+networks:
+  homebridge_net:
+    driver: macvlan
+    driver_opts:
+      parent: enp3s0
+    ipam:
+      config:
+        - gateway: 10.42.42.1
+          subnet: 10.42.42.0/24
+services:
+  homebridge:
+    container_name: homebridge
+    deploy:
+      resources:
+        limits:
+          cpus: '2.5'
+          memory: 3072M
+    image: homebridge/homebridge:latest
+    networks:
+      homebridge_net:
+        ipv4_address: 10.42.42.10
+    restart: unless-stopped
+    volumes:
+      - /mnt/apps/homebridge:/homebridge
+```
 
 ## Complete: Login to the Homebridge UI
 
-Homebridge should now be able to communicate with HomeKit on your home network.
+Homebridge should now be able to communicate with HomeKit on your home network. You can access the Homebridge UI using `http://IP_ADDRESS:8581`.
 
 The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
