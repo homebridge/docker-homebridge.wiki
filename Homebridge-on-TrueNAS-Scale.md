@@ -46,11 +46,11 @@ networks:
   homebridge_net:
     driver: macvlan
     driver_opts:
-      parent: enp3s0
+      parent: enp3s0 # your NIC
     ipam:
       config:
-        - gateway: 10.42.42.1
-          subnet: 10.42.42.0/24
+        - gateway: 10.42.42.1 # gateway of your LAN
+          subnet: 10.42.42.0/24 # subnet of your LAN
 services:
   homebridge:
     container_name: homebridge
@@ -62,10 +62,10 @@ services:
     image: homebridge/homebridge:latest
     networks:
       homebridge_net:
-        ipv4_address: 10.42.42.10
+        ipv4_address: 10.42.42.10 # homebridge IPv4
     restart: unless-stopped
     volumes:
-      - /mnt/apps/homebridge:/homebridge
+      - /mnt/apps/homebridge:/homebridge # homebridge dataset
 ```
 
 ## Complete: Login to the Homebridge UI
