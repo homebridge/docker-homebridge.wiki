@@ -8,7 +8,6 @@ This guide provides step-by-step instructions to show you how to install Homebri
   * [Step 1: Create Dataset for Homebridge](#step-1-create-dataset-for-homebridge)
   * [Step 2: Be aware of your environment](#step-2-be-aware-of-your-environment)
   * [Step 3: Create Homebridge Docker Container](#step-3-create-homebridge-docker-container)
-  * [Step 3: Create Homebridge Docker Container](#step-3-create-homebridge-docker-container)
   * [Complete: Login to the Homebridge UI](#complete-login-to-the-homebridge-ui)
 - [Configuration Reference](#configuration-reference)
 
