@@ -1,10 +1,14 @@
+> [!WARNING]
+> This guide does only apply for TrueNAS Scale 24.10 or later versions. If you are running an earlier version, please follow [this guide](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-TrueNAS-Scale-prior-to-24.10-Electric-Eel).
+
 This guide provides step-by-step instructions to show you how to install Homebridge on TrueNAS Scale as a using Docker.
 
 - [Prerequisites](#prerequisites)
 - [Installing Homebridge](#installing-homebridge)
   * [Step 1: Create Dataset for Homebridge](#step-1-create-dataset-for-homebridge)
-  * [Step 2: Create Homebridge Docker Container](#step-2-create-homebridge-docker-container)
-  * [Step 3: Configure Homebridge Network Settings](#step-3-configure-homebridge-network-settings)
+  * [Step 2: Be aware of your environment](#step-2-be-aware-of-your-environment)
+  * [Step 3: Create Homebridge Docker Container](#step-3-create-homebridge-docker-container)
+  * [Step 3: Create Homebridge Docker Container](#step-3-create-homebridge-docker-container)
   * [Complete: Login to the Homebridge UI](#complete-login-to-the-homebridge-ui)
 - [Configuration Reference](#configuration-reference)
 
