@@ -1,5 +1,5 @@
 > [!WARNING]
-> This guide does only apply for TrueNAS versions prior to TrueNAS Scale 24.10. If you are running 24.10 or later, please follow [this guide](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-TrueNAS-Scale).
+> This guide does only apply for TrueNAS versions prior to TrueNAS Scale 24.10. If you are running 24.10 or later, please follow [this guide](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-TrueNAS-Scale-24.10-or-later).
 
 This guide provides step-by-step instructions to show you how to install Homebridge on TrueNAS Scale as a using Docker.
 
