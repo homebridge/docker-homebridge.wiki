@@ -112,7 +112,7 @@ If Firewalla is your DNS server, you can also try `http://fire.walla:8581/`.
 The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
 <p align="center">
-  <img width="600px" src="https://i.ibb.co/zFz3WB8/Screen-Shot-2021-02-15-at-3-45-14-PM.png">
+  <img width="600px" src="https://github.com/user-attachments/assets/5bf20298-26b3-4df4-9031-471e488d2109">
 </p>
 
 If you cannot get to the homebridge UI, make edits using your favorite text editor as shown in Step 5 `mdns` Settings. Edit the `config.json` file as shown in that step. And then see if the UI will be reachable. 
