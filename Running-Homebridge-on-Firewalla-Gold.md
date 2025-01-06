@@ -122,13 +122,13 @@ If you cannot get to the homebridge UI, make edits using your favorite text edit
 ### mdns on Homebridge 1.3.0 and newer
 
 
-Go to the "more options" (three dots) menu and open the `Homebridge Settings` menu. If you are running Homebridge 1.2.5 or older, skip to [here](#mdns-on-homebridge-125-and-older).
+Go to the side menu and open the `Settings` (cog). If you are running Homebridge 1.2.5 or older, skip to [here](#mdns-on-homebridge-125-and-older).
 
 <p align="center">
-  <img width="600px" src="https://i.ibb.co/f9S3fb4/Network-Interface.jpg">
+  <img width="600px" src="https://github.com/user-attachments/assets/e579bae2-074e-44a4-b8a8-1d14a5825672">
 </p>
 
-Edit `Network Interfaces` under the Network section. You will want to choose the same Interface that your Home Hub (Apple HomePod or Apple TV) runs on. If you aren’t sure, go to firewalla and open the Hub device under Devices and note the Network name. In this case, it is `LAN0`. Yours may be called, simply `LAN` (which is the default firewalla name). 
+Edit `Network Interfaces` under the Network section. You will want to choose the same Interface that your Home Hub (Apple HomePod or Apple TV) runs on. If you aren’t sure, go to firewalla and open the Hub device under Devices and note the Network name. In this case, it is `LAN0`. Yours may be called simply `LAN` (which is the default firewalla name). 
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/0sjz9jL/Firewalla-hub.jpg">
@@ -143,16 +143,16 @@ Edit `Network Interfaces` under the Network section. You will want to choose the
 So back in Homebridge, choose `br0` and save (your option may look different). 
 
 <p align="center">
-  <img width="600px" src="https://i.ibb.co/f0ZWJ7N/network-Interface.jpg">
+  <img width="600px" src="https://github.com/user-attachments/assets/107f572d-99a5-41b1-acff-dbd5c0908c04">
 </p>
 
 Next go to `mDNS Advertiser`. 
 
 <p align="center">
-  <img width="600px" src="https://i.ibb.co/f9S3fb4/Network-Interface.jpg">
+  <img width="600px" src="https://github.com/user-attachments/assets/e579bae2-074e-44a4-b8a8-1d14a5825672">
 </p>
 
-Choose `Ciao` if not already selected, and reatart homebridge.
+Choose `Ciao` if not already selected, and restart Homebridge via the `Power Options` item in the side menu.
 
 <p align="center">
   <img width="600px" src="https://i.ibb.co/ZcT5n5R/Restart.png">
@@ -280,12 +280,12 @@ for Firewalla Purple:
 ```
 
 
-3. Restart homebridge
+3. Restart Homebridge
 
 The temperature of your device will be displayed:
 
 <p align="center">
-<img src="https://i.ibb.co/Y000wsb/Screen-Shot-2021-02-15-at-3-49-27-PM.png" width="600px">
+<img src="https://github.com/user-attachments/assets/b18cb8cf-e724-4e40-8492-bdd9d6627c4d" width="600px">
 </p>
 
 ## Scheduled Reboot
