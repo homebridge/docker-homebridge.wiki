@@ -34,15 +34,19 @@ Homebridge provides a Synology DSM package that can be installed via Package Cen
 
 You can install the Docker app using the Synology DSM [Package Center](https://www.synology.com/en-global/dsm/packages/Docker).
 
+### Docker container Image Tag
+
+We have multiple Docker container images available, please see [Available Images](https://github.com/homebridge/docker-homebridge#-available-images), and chose the appropriate tag for your environment and requirements.  The `synology` tag is recommended if issues are encountered with the `latest` tag.
+
 ## 1. Download Docker Image
 
 Open the Docker app on your Synology DSM, go to the `Registry` section and then search for and download the [homebridge/homebridge](https://hub.docker.com/r/homebridge/homebridge/) image.
 
 ![Download homebridge/homebridge docker image](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-100-synology-dl-image.png?small)
 
-Make sure you select the `latest` tag:
+Make sure you select the appropriate tag ie `synology` or `latest`:
 
-![Select latest tag](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-110-synology-select-tag.png?test=var)
+![Select synology tag](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-110-synology-select-tag.png?test=var)
 
 ## 2. Create Container
 
