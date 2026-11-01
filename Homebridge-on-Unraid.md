@@ -1,4 +1,4 @@
-This guide provides step-by-step instructions to show you how to install Homebridge on Unraid as a using Docker.
+This guide provides step-by-step instructions to show you how to install Homebridge on Unraid using Docker.
 
 - [Prerequisites](#prerequisites)
 - [Installing Homebridge](#installing-homebridge)
@@ -10,8 +10,8 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 # Prerequisites
 
-* An [Unraid Server](https://unraid.net) setup with `Unraid Server OS 6.x` or above with Docker.
-* Docker is built in to Unraid server 6, with a built in [Docker Manager](https://wiki.unraid.net/UnRAID_6/Docker_Management).
+* An [Unraid Server](https://unraid.net) running Unraid OS 6.10 or later (including Unraid 7), with Docker turned on.
+* Docker is built in to Unraid, with a built in [Docker Manager](https://docs.unraid.net/unraid-os/using-unraid-to/run-docker-containers/managing-and-customizing-containers/).
 
 # Installing Homebridge
 
@@ -31,7 +31,7 @@ $ ssh root@my-unraid-box-ip
 
 ```sh
 $ curl -o /boot/config/plugins/dockerMan/templates-user/my-homebridge.xml \
-    https://raw.githubusercontent.com/homebridge/docker-homebridge/master/homebridge.xml
+    https://raw.githubusercontent.com/homebridge/docker-homebridge/latest/homebridge.xml
 ```
 
 3. Verify that the file has downloaded, ensuring that the file format is correct and matches the one in this repo:
@@ -41,7 +41,7 @@ $ head -n 5 /boot/config/plugins/dockerMan/templates-user/my-homebridge.xml
 
 <?xml version="1.0" encoding="utf-8"?>
 <Containers>
-  <TemplateURL>https://raw.githubusercontent.com/homebridge/docker-homebridge/master/homebridge.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/homebridge/docker-homebridge/latest/homebridge.xml</TemplateURL>
   <Beta>False</Beta>
   <Category>HomeAutomation Tools</Category>
 ```
@@ -49,6 +49,8 @@ $ head -n 5 /boot/config/plugins/dockerMan/templates-user/my-homebridge.xml
 As long as you've verified that the file formats match, you are good to continue with [Step 2: Add Container](#step-2-add-container).
 
 ### For Unraid versions `< 6.10`
+
+These versions are old. If you can, update Unraid and use the steps above.
 
 Add the following Template Repository and click **Save**:
 
@@ -67,7 +69,7 @@ https://github.com/homebridge/docker-homebridge
 
 ## Step 3: Wait For Image To Download
 
-The image will now download the container will be created.
+The image will now download and the container will be created.
 
 Click **Done** once complete.
 
@@ -101,3 +103,11 @@ This table contains important information about your setup. You can use the info
 | **Stop Command**      | `docker stop homebridge`                     |
 | **Start Command**     | `docker start homebridge`                    |
 | **View Logs Command** | `docker logs -f homebridge`                  |
+
+# Updating Homebridge
+
+To update Homebridge, the Homebridge UI and Node.js, update the container image. In Unraid, use the **Docker** tab to check for and apply updates to the `homebridge` container. Your settings are safe, because they are stored in `/mnt/user/appdata/homebridge`.
+
+If you update Homebridge or Node.js from inside the container, those updates are replaced the next time you update the image.
+
+Homebridge Docker images are moving to Ubuntu 26.04, which drops 32-bit ARM. This does not affect Unraid, which runs on 64-bit (x86_64) computers.
