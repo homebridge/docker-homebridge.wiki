@@ -1,7 +1,7 @@
 > [!WARNING]
 > This guide does only apply for TrueNAS Scale 24.10 or later versions. If you are running an earlier version, please follow [this guide](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-TrueNAS-Scale-prior-to-24.10-Electric-Eel).
 
-This guide provides step-by-step instructions to show you how to install Homebridge on TrueNAS Scale as a using Docker.
+This guide provides step-by-step instructions to show you how to install Homebridge on TrueNAS Scale using Docker.
 
 - [Prerequisites](#prerequisites)
 - [Installing Homebridge](#installing-homebridge)
@@ -13,7 +13,7 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 # Prerequisites
 
-* TrueNAS Scale &ge; 24.10
+* TrueNAS Scale &ge; 24.10. From version 25.04, TrueNAS Scale is called **TrueNAS Community Edition**. This guide applies to it too.
 
 # Installing Homebridge
 
@@ -37,8 +37,8 @@ There are a few technical details that you must collect before configuring homeb
 2. Click on **"Discover Apps"**.
 3. Click on the **three dots** next to the "Custom App" button. Then click on **"Install via YAML"**.
 4. Specify a name, e.g. "homebridge"
-5. In the custom config field, paste the config from below. Adjust lines 5, 8, 9, 21, 24 according to your environment.
-6. If required, you can modify the resource limits as well. However, the default ones below whould work just fine for most setups.
+5. In the custom config field, paste the config from below. Adjust lines 5, 8, 9, 21, 24 and 26 according to your environment.
+6. If required, you can modify the resource limits as well. However, the default ones below should work just fine for most setups.
 7. Click **"Save"**
 
 ```yaml
@@ -66,11 +66,17 @@ services:
     restart: unless-stopped
     volumes:
       - /mnt/apps/homebridge:/homebridge # homebridge dataset
+    environment:
+      - TZ=Europe/London # your time zone
 ```
+
+Change `TZ` to your own time zone - [see the list of time zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
 
 ## Complete: Login to the Homebridge UI
 
-Homebridge should now be able to communicate with HomeKit on your home network. You can access the Homebridge UI using `http://IP_ADDRESS:8581`.
+Homebridge should now be able to communicate with HomeKit on your home network. You can access the Homebridge UI using `http://IP_ADDRESS:8581`, where `IP_ADDRESS` is the IPv4 address you picked for Homebridge (in this guide, `http://10.42.42.10:8581`).
+
+This setup uses a `macvlan` network, so Homebridge gets its own IP address on your home network. With `macvlan`, the TrueNAS server itself cannot reach the container. Open the Homebridge UI from another device, such as your computer or phone.
 
 The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) web interface will allow you to install, remove and update plugins, and modify the Homebridge config.json and manage other aspects of your Homebridge service.
 
@@ -87,6 +93,6 @@ This table contains important information about your setup. You can use the info
 | **Config File Path**  | `/homebridge/config.json` (inside container) |
 | **Storage Path**      | `/homebridge` (inside container)             |
 | **Plugin Path**       | `/homebridge/node_modules` (inside container)|
-| **Update Node CMD**   | `hb-service update-node`                     |
+| **Update Node.js**    | Update the container image. Do not update Node.js inside the container, because the next image update replaces it. |
 
 
