@@ -2,6 +2,8 @@
 
 * QNAP TS-431P3
 
+Homebridge Docker images are moving to Ubuntu 26.04, which drops 32-bit ARM (`arm32v7`). QNAP models with a 32-bit ARM processor will stop getting Homebridge updates.
+
 ## Step 1: Install Container Station
 
 Install [Container Station](https://www.qnap.com/solution/container_station/en) from App Center. Open the app and create the Docker storage directory as the default, `/Container`.
@@ -18,11 +20,11 @@ Open File Station and create a new directory named `homebridge` under `/Containe
 
 In Container Station, go to the **Create** tab and search for `homebridge` and click **Install** next to `homebridge/homebridge`.
 
-If you are using Container Station 3 (2023 or later), you will see a blue "explore" button at the top that you need to use instead.  Be sure to select `DEPLOY` button for `homebridge/homebridge` and not the old `onzu/homebridge` package!
+If you are using Container Station 3 (2023 or later), you will see a blue "explore" button at the top that you need to use instead.  Be sure to select the `DEPLOY` button for `homebridge/homebridge` and not the old `oznu/homebridge` package!
 
 ![image](https://user-images.githubusercontent.com/3979615/63638285-a32ef300-c6c9-11e9-8c4a-54f290e04acf.png)
 
-### Choose the `latest`tag
+### Choose the `latest` tag
 
 ![image](https://user-images.githubusercontent.com/3979615/63638300-d3769180-c6c9-11e9-902f-55f4e62e1f1d.png)
 
@@ -34,15 +36,15 @@ Name the container `homebridge` then click the **Advanced Settings** button:
 
 ### Set Environment Variables
 
-These environment variables should be configured. See [Parameters](https://github.com/homebridge/docker-homebridge#parameters) for details on what these environment variables do.
+Set this environment variable to your own time zone - [see the list of time zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). See [Optional Parameters](https://github.com/homebridge/docker-homebridge#optional-parameters) for the other settings you can use.
 
-If you are using Container Station 3 (2023 or later), ensure you click "add" 3 times to add the below variables. There are a lot of existing variables you do not need to edit.
+If you are using Container Station 3 (2023 or later), click "add" to add the variable. There are a lot of existing variables you do not need to edit.
 
 ```
-HOMEBRIDGE_CONFIG_UI=1
-HOMEBRIDGE_CONFIG_UI_PORT=8581
 TZ=Australia/Canberra
 ```
+
+The Homebridge UI is always turned on in this image, on port `8581`. You do not need to add the old `HOMEBRIDGE_CONFIG_UI` or `HOMEBRIDGE_CONFIG_UI_PORT` variables shown in the picture below.
 
 ![image](https://user-images.githubusercontent.com/3979615/63638325-23edef00-c6ca-11e9-9f86-5e7bb0f2372f.png)
 
@@ -75,7 +77,7 @@ Wait for image to download and the container to be created:
 
 ![image](https://user-images.githubusercontent.com/3979615/63638179-24858600-c6c8-11e9-8354-d167f1588afc.png)
 
-## Step 4: View Running Container
+## Step 5: View Running Container
 
 Click the **Containers** tab to view the running Homebridge container.
 
