@@ -1,7 +1,7 @@
 > [!WARNING]
-> This guide does only apply for TrueNAS versions prior to TrueNAS Scale 24.10. If you are running 24.10 or later, please follow [this guide](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-TrueNAS-Scale-24.10-or-later).
+> This guide is old. It only applies to TrueNAS Scale versions before 24.10, which used Kubernetes for apps. If you are running 24.10 or later (including TrueNAS Community Edition 25.04 and later), please follow [this guide](https://github.com/homebridge/docker-homebridge/wiki/Homebridge-on-TrueNAS-Scale-24.10-or-later). If you can, update TrueNAS and use the new guide.
 
-This guide provides step-by-step instructions to show you how to install Homebridge on TrueNAS Scale as a using Docker.
+This guide provides step-by-step instructions to show you how to install Homebridge on TrueNAS Scale using Docker.
 
 - [Prerequisites](#prerequisites)
 - [Installing Homebridge](#installing-homebridge)
@@ -13,7 +13,7 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 # Prerequisites
 
-* TrueNAS Scale
+* TrueNAS Scale before 24.10
 
 # Installing Homebridge
 
@@ -55,7 +55,7 @@ However, there are two network interfaces in the container: an internal one for 
 We need to tell homebridge which interface to use for communicating with HomeKit.
 
 You can access the Homebridge UI using `http://IP_ADDRESS:8581`.
-Once you log in, click on the elipses in the top right and select `Homebridge Settings`
+Once you log in, select `Settings` from the side menu.
 Under the `Network` section, click the gear icon by `Network Interfaces`. Here you can choose which interface homebridge should listen on. We need to pick the interface that is exposed to our home network, and make sure the interface that is attached to kubernetes is not selected. (Usually this will mean removing the check from `eth0` and leaving `net1` checked, but you can see the IP addresses for each interface to make sure you are picking the correct one).
 We also need to change the `mDNS Advertiser` to something other than `bonjour HAP` (Avahi will work fine). Unfortunately `bonjour HAP` which is selected by default, does not support choosing a single interface, but defaults to whatever interface is the first on the list (which is usually the wrong one).
 
@@ -78,6 +78,6 @@ This table contains important information about your setup. You can use the info
 | **Config File Path**  | `/homebridge/config.json` (inside container) |
 | **Storage Path**      | `/homebridge` (inside container)             |
 | **Plugin Path**       | `/homebridge/node_modules` (inside container)|
-| **Update Node CMD**   | `hb-service update-node`                     |
+| **Update Node.js**    | Update the container image. Do not update Node.js inside the container, because the next image update replaces it. |
 
 
