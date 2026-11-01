@@ -1,3 +1,6 @@
+> [!NOTE]
+> This guide was written for DSM 6, which is old. On DSM 7, the easiest option is the [Homebridge package for Synology DSM](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Synology-DSM). If you want to use Docker on DSM 7.2 or later, the Docker app is now called **Container Manager**, so the menus will look different from the pictures below.
+
 ## How to setup Homebridge & Docker on a Synology NAS
 
 This guide will show you how to run the [homebridge/homebridge](https://hub.docker.com/r/homebridge/homebridge/) docker image on a Synology NAS running DSM 6.
@@ -42,43 +45,43 @@ We have multiple Docker container images available, please see [Available Images
 
 Open the Docker app on your Synology DSM, go to the `Registry` section and then search for and download the [homebridge/homebridge](https://hub.docker.com/r/homebridge/homebridge/) image.
 
-![Download homebridge/homebridge docker image](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-100-synology-dl-image.png?small)
+![Download homebridge/homebridge docker image](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-100-synology-dl-image.png)
 
 Make sure you select the appropriate tag ie `synology` or `latest`:
 
-![Select synology tag](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-110-synology-select-tag.png?test=var)
+![Select synology tag](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-110-synology-select-tag.png)
 
 ## 2. Create Container
 
 Launch a new container using the [homebridge/homebridge](https://hub.docker.com/r/homebridge/homebridge/) image.
 
-![Create container](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-120-synology-launch-image.png)
+![Create container](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-120-synology-launch-image.png)
 
 Name your container appropriately and then click ```Advanced Settings```:
 
-![General settings](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-130-synology-general-settings.png)
+![General settings](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-130-synology-general-settings.png)
 
 Check the box to ```Enable auto-restart```. This is recommended if you want your container to automatically restart after your Synology DSM reboots or if Homebridge crashes.
 
-![Advanced Settings](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-140-synology-advanced-settings.png)
+![Advanced Settings](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-140-synology-advanced-settings.png)
 
 Click the ```Volume``` tab and then ```Add Folder```.
 
-![Volumes](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-150-synology-volume.png)
+![Volumes](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-150-synology-volume.png)
 
-Create a new empty folder to store your Homebridge configuration in. This will allow you to update, delete and recreate the Homebridge container without loosing any plugins or configuration.
+Create a new empty folder to store your Homebridge configuration in. This will allow you to update, delete and recreate the Homebridge container without losing any plugins or configuration.
 
 In case you need to reset your configuration, just empty the contents of this folder and restart the container.
 
-![Create folder](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-160-synology-create-folder.png)
+![Create folder](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-160-synology-create-folder.png)
 
 Set the **Mount path** to be ```/homebridge```.
 
-![Volume mount](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-170-synology-volume-mount.png)
+![Volume mount](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-170-synology-volume-mount.png)
 
 Click the ```Network``` tab and check the box to ```Use the same network as Docker host```. This will allow the Homebridge to be discoverable by iOS and HomeKit on your local network. 
 
-![Network settings](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-180-synology-network.png)
+![Network settings](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-180-synology-network.png)
 
 Click the ```Environment``` tab and set the variable named `ENABLE_AVAHI` to `0`. 
 
@@ -86,7 +89,7 @@ Click the ```Environment``` tab and set the variable named `ENABLE_AVAHI` to `0`
 
 Click ```OK``` to save your advanced settings and then click ```Apply``` to start the [homebridge/homebridge](https://hub.docker.com/r/homebridge/homebridge/) container.
 
-![Summary](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-190-synology-summary.png)
+![Summary](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-190-synology-summary.png)
 
 ## Complete: Login to the Homebridge UI
 
@@ -104,7 +107,7 @@ The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) web in
 
 You can view the Homebridge logs using the ```Log``` tab. You may need these to see what is going on and it is helpful when filing a bug about homebridge.
 
-![view logs](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-210-synology-log.png)
+![view logs](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-210-synology-log.png)
 
 You can export the logs in html or csv format from Synology.
 
@@ -124,13 +127,13 @@ See `Control Panel > Security > Firewall > Edit Rules`.
 
 ## Connect iOS / HomeKit
 
-You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair the device using the default pin. You can change the pin by editing the `config.json` file.
+You should now be able to see the ```Homebridge``` as a new HomeKit accessory in the Apple iOS Home App. You can pair it by scanning the QR code shown in the Homebridge UI.
 
-### Default Pairing Pin: `031-45-154`
+### Pairing PIN
 
-When using iOS 11 you will need to select `Don't have a Code or Can't Scan` and then under the **Manual Code** heading select the `Enter code...` link.
+Homebridge makes a random pairing PIN the first time it starts. You can see it under the QR code in the Homebridge UI. If you cannot scan the QR code, select `I Don't Have a Code or Cannot Scan` in the Home app and enter the PIN.
 
-![Home app add accessory](https://github.com/homebridge/docker-homebridge/wiki/images/homebridge-homebridge-docker-1-home-app-add-accessory.png)
+![Home app add accessory](https://github.com/homebridge/docker-homebridge/wiki/images/oznu-homebridge-docker-1-home-app-add-accessory.png)
 
 ## Scheduled Reboot
 Optionally, you can schedule Synology to reboot homebridge at a convenient time such as the middle of the night. There are two methods for doing this. 
@@ -164,7 +167,7 @@ To update to the latest version of Homebridge and the homebridge/homebridge cont
 1. Edit the existing container and change it's name to `homebridge-old`. 
 1. Go to the `Image` tab. Note the tag of the docker image you have been using. Probably `latest`. You will need to know this for the following steps. 
 1. Delete that image. (Note Synology Docker may not let you delete the image if it is associated with a container. If that's the case, continue on to the next step.)
-1. Go to the `Registry` tab and find `homebridge/Homebridge` by searching for `homebridge homebridge`. Choose the same tag that you saw in the step above.
+1. Go to the `Registry` tab and find `homebridge/homebridge` by searching for `homebridge homebridge`. Choose the same tag that you saw in the step above.
 1. [Download the new Image](#1-download-docker-image)
 1. When the image download is complete, go to the `Container` tab and select `homebridge-old` then click `Settings` then `Duplicate settings`. 
 1. Rename the container `homebridge`.
@@ -178,18 +181,26 @@ To update to the latest version of Homebridge and the homebridge/homebridge cont
 
 1. On the `Container` tab, stop the existing Homebridge container (Select the container, then Action > Stop).
 1. Then `Clear` the image (Select the container, then Action > Clear).  This will clear the image, your local configuration will still be in the `/homebridge` folder you mapped above.
-1. Login to your Synology DSM as execute this command to download the latest image: `sudo /usr/local/bin/docker pull "homebridge/homebridge"`
+1. Log in to your Synology DSM over SSH and run this command to download the latest image (use the same tag you used before, for example `latest` or `synology`): `sudo /usr/local/bin/docker pull homebridge/homebridge:latest`
 1. When the image download is complete, go to the `Container` tab and start the `homebridge` container.
 
 **Or - Use this process to update via terminal**
 
+Starting the old container again will not use the new image. You need to remove the container and create it again. Your settings are safe, because they are stored in the folder you mapped to `/homebridge`.
+
+Replace `/volume1/docker/homebridge` with the folder you created above, and `latest` with the tag you use:
+
 ```
-sudo docker stop homebridge
 sudo docker pull homebridge/homebridge:latest
-sudo docker start homebridge
+sudo docker stop homebridge
+sudo docker rm homebridge
+sudo docker run -d --name=homebridge --net=host --restart=always \
+  -e ENABLE_AVAHI=0 \
+  -v /volume1/docker/homebridge:/homebridge \
+  homebridge/homebridge:latest
 ```
 
-Note, once you verify that your new homebridge container is running, you may want to run docker's [`prune` command](https://docs.docker.com/config/pruning/) to get rid of code no longer in use.
+Note, once you verify that your new homebridge container is running, you may want to run docker's [`prune` command](https://docs.docker.com/engine/manage-resources/pruning/) to get rid of code no longer in use.
 
 ```
 sudo docker system prune
