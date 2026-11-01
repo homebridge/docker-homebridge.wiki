@@ -58,7 +58,7 @@
 * [Supported Raspberry Pi Models](https://github.com/homebridge/homebridge-raspbian-image/wiki/Supported-Raspberry-Pi-Models)
 * [Find the IP Address](https://github.com/homebridge/homebridge-raspbian-image/wiki/How-To-Find-IP-Address)
 * [Connect Via SSH](https://github.com/homebridge/homebridge-raspbian-image/wiki/How-To-Connect-Via-SSH)
-* [Connect Via VNC](https://github.com/homebridge/homebridge-raspbian-image/wiki/How-To-Connect-Via-VNC)
+* [Connect Via VNC (old)](https://github.com/homebridge/homebridge-raspbian-image/wiki/How-To-Connect-Via-VNC)
 * [Set the Date and Time](https://github.com/homebridge/homebridge-raspbian-image/wiki/How-To-Set-Date-And-Time)
 * [SSL / HTTPS Access](https://github.com/homebridge/homebridge-raspbian-image/wiki/SSL-HTTPS-Access)
 * [Disable the WiFi Setup Portal](https://github.com/homebridge/homebridge-raspbian-image/wiki/How-To-Disable-WiFi-Setup-Portal)
