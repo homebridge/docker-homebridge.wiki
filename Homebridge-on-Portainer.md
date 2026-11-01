@@ -9,9 +9,9 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 # Prerequisites
 
-* An [Portainer](https://docs.portainer.io/start/install) setup on a **Linux Host** on the same network as your HomeKit clients
+* A [Portainer](https://docs.portainer.io/start/install) setup on a **Linux host** on the same network as your HomeKit clients
 
-Homebridge will not work when running using Docker on macOS or Windows.
+Homebridge **does not work** in Docker Desktop for Mac or Windows, because it cannot use host networking there ([details](https://github.com/homebridge/docker-homebridge/issues/570)).
 
 # Installing Homebridge
 
@@ -26,24 +26,31 @@ In Portainer, go to the **Stacks** tab, then click **Add Stack**:
 Give your new stack a name, then paste the following into the **Web Editor** section:
 
 ```yml
-version: '3'
 services:
   homebridge:
-    image: homebridge/homebridge:ubuntu
+    image: homebridge/homebridge:latest
     container_name: homebridge
     restart: always
     network_mode: host
     environment:
+      - TZ=Australia/Sydney
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
     volumes:
       - homebridge:/homebridge
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "1"
 volumes:
   homebridge:
 ```
 
 Note: 
 
-* You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you are already running something on port `8581`.
+* Change `TZ` to your own time zone - [see the list of time zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
+* You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you are already running something on port `8581`. This setting is only used the first time Homebridge starts. After that, change the port in the Homebridge UI settings.
+* Do not add a `version:` line. It is no longer needed and Docker Compose ignores it.
 
 Click **Deploy the stack**.
 
