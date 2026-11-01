@@ -1,7 +1,7 @@
-This guide provides step-by-step instructions to show you how to install Homebridge on [Firewalla Gold](https://firewalla.com/products/gold) ([GitHub](https://github.com/firewalla/firewalla)), a multi-gigabit router and [Firewalla Purple](https://firewalla.com/products/purple) with a firewall and built-in VPN server and client that runs on Ubuntu and so it can run lots of things, including Docker - with Homebridge.
+This guide provides step-by-step instructions to show you how to install Homebridge on [Firewalla Gold](https://firewalla.com/products/firewalla-gold) ([GitHub](https://github.com/firewalla/firewalla)), a multi-gigabit router and Firewalla Purple, with a firewall and built-in VPN server and client that runs on Ubuntu and so it can run lots of things, including Docker - with Homebridge.
 
 - [Installing Homebridge](#installing-homebridge)
-  * [Step 1: Create Homebridge Storage Directory](#step-1-create-homebridge-storage-directory)
+  * [Step 1: Create a Homebridge Directory](#step-1-create-a-homebridge-directory)
   * [Step 2: Create `docker-compose.yml` File](#step-2-create-docker-composeyml-file)
   * [Step 3: Start Homebridge Container](#step-3-start-homebridge-container)
   * [Step 4: Login to the Homebridge UI](#step-4-login-to-the-homebridge-ui)
@@ -20,16 +20,16 @@ This guide provides step-by-step instructions to show you how to install Homebri
 
 Note that this was only tested on Firewalla Gold and Purple 1.971 and later.
 
-## Step 1: Create Homebridge Storage Directory
+## Step 1: Create a Homebridge Directory
 
 [Login](https://help.firewalla.com/hc/en-us/articles/115004397274-How-to-access-Firewalla-using-SSH-) to Firewalla via SSH.
 
 The username is `pi` (and is unchangeable). Your password is generated in the Firewalla app. `Settings > Advanced > Configurations SSH Console`
 
-Create the Homebridge storage directory and navigate to it:
+Create a directory for your `docker-compose.yml` file and navigate to it. Your Homebridge settings and plugins will be stored in `/data/homebridge` (see Step 2).
 
 ```bash
-# make homebridge storage directory
+# make homebridge directory
 mkdir /home/pi/.firewalla/run/docker/homebridge/
 
 # change directory
@@ -50,14 +50,11 @@ then enter the following:
 version: '2'
 services:
   homebridge:
-    image: homebridge/homebridge:ubuntu
+    image: homebridge/homebridge:latest
     container_name: homebridge
     restart: always
     network_mode: host
     environment:
-      - PGID=1000
-      - PUID=1000
-      - HOMEBRIDGE_CONFIG_UI=1
       - HOMEBRIDGE_CONFIG_UI_PORT=8581
       - TZ=Australia/Sydney
       - ENABLE_AVAHI=0
@@ -74,7 +71,8 @@ Note:
 * Firewalla changed their recommendation for where to map the `/homebridge` folder. Use the path above instead of the old recommendation. If you want to edit your `config.json` outside the Homebridge UI, go to `/data/homebridge` on Firewalla. 
 
 * Adjust the `TZ` option to match your current location - [see list of timezones here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
-* You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you already run something on port `8581`.
+* You can change `HOMEBRIDGE_CONFIG_UI_PORT` to another port if you already run something on port `8581`. This setting is only used the first time Homebridge starts. After that, change the port in the Homebridge UI settings.
+* Firewalla comes with the older standalone `docker-compose` command, so this guide uses `docker-compose` and keeps the `version:` line.
 
 Press `CTRL+X` to save the file and exit `nano`.
 
@@ -98,7 +96,7 @@ Verify the Homebridge container is running by running `sudo docker ps`:
 ```bash
 sudo docker ps
 # CONTAINER ID        IMAGE                    COMMAND             CREATED              STATUS              PORTS               NAMES
-# cfb1c63c8b36        homebridge/homebridge:ubuntu   "/init"             About a minute ago   Up About a minute                       homebridge
+# cfb1c63c8b36        homebridge/homebridge:latest   "/init"             About a minute ago   Up About a minute                       homebridge
 ```
 
 ## Step 4: Login to the Homebridge UI
@@ -115,13 +113,11 @@ The [Homebridge UI](https://github.com/homebridge/homebridge-config-ui-x) web in
   <img width="600px" src="https://github.com/user-attachments/assets/5bf20298-26b3-4df4-9031-471e488d2109">
 </p>
 
-If you cannot access the Homebridge UI, edit using your favourite text editor as shown in step 5: `mDNS` Settings. Edit the `config.json` file as shown in that step. Then, see if the UI will be reachable. 
+If you cannot access the Homebridge UI, check the logs with `sudo docker logs -f homebridge`. You can also edit the `config.json` file in `/data/homebridge` with your favourite text editor, then restart the container.
 
 ## Step 5: Set `mDNS` Settings
 
-### mDNS on Homebridge 1.3.0 and newer
-
-Go to the side menu and open the `Settings` (cog). If you are running Homebridge 1.2.5 or older, skip to [here](#mdns-on-homebridge-125-and-older).
+Go to the side menu and open the `Settings` (cog).
 
 <p align="center">
   <img width="600px" src="https://github.com/user-attachments/assets/e579bae2-074e-44a4-b8a8-1d14a5825672">
@@ -153,23 +149,9 @@ Next, go to `mDNS Advertiser`.
 
 Choose `Ciao` if not already selected, and restart Homebridge via the `Power Options` item in the side menu.
 
-Note If you had previously configured `mDNS` in Homebridge as described in the section below, edit your `config.json` to remove the mDNS section below.
+If you had previously added an `mdns` section with an `interface` to your `config.json` (this was needed on very old Homebridge versions), remove it.
 
 For more details, see [mDNS Options](https://github.com/homebridge/homebridge/wiki/mDNS-Options).
-
-### mdns on Homebridge 1.2.5 and older
-
-When running Homebridge on Firewalla, you need to set the `mdns.interface` options in Homebridge. This tells Homebridge to only advertise your internal/local IP address rather than your public WAN address.
-
-Using the Homebridge UI, go to the **Config** tab under the first `{` and add the following:
-
-```json
-"mdns": { "interface": "FIREWALLA_LAN_IP_ADDRESS" },
-```
-
-Replace `FIREWALLA_LAN_IP_ADDRESS` with the internal/local IP address of your Firewalla device, then save the config by clicking **Save**.
-
-**:warning: the `interface` should be the IP address of your Firewalla on your LAN. Often, that is `192.168.0.1`, but this will vary depending on how you configure it.**
 
 ## Step 6: Reset Homebridge
 
@@ -189,7 +171,7 @@ You should not try to upgrade the version of node.js in your local install. To u
 
 # Updating Homebridge
 
-Updates to Homebridge can be done inside the container using the Homebridge UI or by pulling down the latest version of the container:
+To update Homebridge, the Homebridge UI and Node.js, pull down the latest version of the container. If you update Homebridge or Node.js from inside the container using the Homebridge UI, those updates are replaced the next time you update the image.
 
 ```shell
 # run these commands from the same directory you created the docker-compose.yml file in
@@ -204,7 +186,7 @@ sudo docker-compose up -d
 
 After running these commands, your Homebridge Docker container will automatically restart if there is an update available.
 
-Note, once you verify that your new Homebridge container is running, you may want to run docker's [`prune` command](https://docs.docker.com/config/pruning/) to get rid of code no longer in use. 
+Note, once you verify that your new Homebridge container is running, you may want to run docker's [`prune` command](https://docs.docker.com/engine/manage-resources/pruning/) to get rid of code no longer in use. 
 
 ```
 sudo docker system prune
@@ -220,7 +202,7 @@ sudo docker-compose exec homebridge sh
 
 You can also access the containers terminal from the Homebridge UI, use the **Terminal** option in the side menu.
 
-# Optional Feature
+# Optional Features
 
 ## Track firewalla CPU temperature
 
