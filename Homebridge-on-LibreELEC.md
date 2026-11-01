@@ -43,10 +43,15 @@ Run this command to start Homebridge.
 docker run -d --restart=always --net=host \
   --name=homebridge \
   -v /storage/homebridge:/homebridge \
-  -e HOMEBRIDGE_CONFIG_UI=1 \
-  -e HOMEBRIDGE_CONFIG_UI_PORT=8581 \
+  -e TZ=Australia/Sydney \
   homebridge/homebridge:latest
 ```
+
+* Change `TZ` to your own time zone - [see the list of time zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
+* The Homebridge UI is always turned on in this image, on port `8581`.
+
+> [!IMPORTANT]
+> Homebridge Docker images are moving to Ubuntu 26.04, which drops 32-bit ARM (`arm32v7`). To check what your device uses, run `docker version` and look at the `OS/Arch` line under `Server`. If it says `linux/arm` (not `linux/arm64`), your LibreELEC build is 32-bit and will stop getting Homebridge updates. Install a 64-bit LibreELEC build if one is available for your device.
 
 ## 7. Ensure Homebridge Starts On Boot
 
@@ -96,4 +101,4 @@ docker rm -f homebridge
 docker pull homebridge/homebridge:latest
 ```
 
-After downloading a new version of the image, remove the existing container and recreate it using the command shown in Step 6. You won't loose any config or settings since this is stored in `/storage/homebridge`.
+After downloading a new version of the image, remove the existing container and recreate it using the command shown in Step 6. You won't lose any config or settings since this is stored in `/storage/homebridge`.
