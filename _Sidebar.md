@@ -49,29 +49,7 @@
 </details>
 
 <details>
-<summary><strong>Versioning</strong></summary>
-
-* [Manage Homebridge Version](https://github.com/homebridge/homebridge/wiki/How-To-Change-Homebridge-Version)
-* [Manage Homebridge UI Version](https://github.com/homebridge/homebridge-config-ui-x/wiki/How-To-Test-Upcoming-Changes)
-* [Manage Plugin Version](https://github.com/homebridge/homebridge/wiki/How-to-Install-Alternate-Plugin-Versions)
-* [Manage Node Version](https://github.com/homebridge/homebridge/wiki/How-To-Update-Node.js)
-* [Updating To Homebridge v2](https://github.com/homebridge/homebridge/wiki/Updating-To-Homebridge-v2.0)
-
-</details>
-
-<details>
-<summary><strong>Plugins</strong></summary>
-
-* [Scoped Plugins](https://github.com/homebridge/plugins/wiki/Scoped-Plugins)
-* [Verified Plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins)
-* [Matter Plugins](https://github.com/homebridge/homebridge/wiki/Matter-Plugins)
-* [Bluetooth Plugins](https://github.com/homebridge/homebridge/wiki/Bluetooth-Plugins)
-* [Unmaintained Plugins](https://github.com/homebridge/plugins/wiki/Unmaintained-Plugins)
-
-</details>
-
-<details>
-<summary><strong>Raspberry Pi Image</strong></summary>
+<summary><strong>Raspberry Pi Image Help</strong></summary>
 
 * [Pi Image Home](https://github.com/homebridge/homebridge-raspbian-image/wiki)
 * [Getting Started](https://github.com/homebridge/homebridge-raspbian-image/wiki/Getting-Started)
@@ -95,7 +73,7 @@
 </details>
 
 <details>
-<summary><strong>Docker</strong></summary>
+<summary><strong>Docker Help</strong></summary>
 
 * [Docker Image Home](https://github.com/homebridge/docker-homebridge/wiki)
 * [Update Docker Homebridge](https://github.com/homebridge/docker-homebridge/wiki/How-To-Update-Docker-Homebridge)
@@ -114,7 +92,7 @@
 </details>
 
 <details>
-<summary><strong>Synology Package</strong></summary>
+<summary><strong>Synology Package Help</strong></summary>
 
 * [Synology Package Home](https://github.com/homebridge/homebridge-syno-spk/wiki)
 * [Enable SSL Access](https://github.com/homebridge/homebridge-syno-spk/wiki/DSM7%3A-Enable-SSL-Access)
@@ -122,6 +100,28 @@
 * [Install git](https://github.com/homebridge/homebridge-syno-spk/wiki/DSM-7%3A-Install-git)
 * [ffmpeg with libfdk_aac](https://github.com/homebridge/homebridge-syno-spk/wiki/DSM-7%3A-ffmpeg-with-libfdk_aac)
 * [Error Loading libatomic.so](https://github.com/homebridge/homebridge-syno-spk/wiki/DSM-7%3A-Error-loading-shared-library-libatomic.so)
+
+</details>
+
+<details>
+<summary><strong>Versioning</strong></summary>
+
+* [Manage Homebridge Version](https://github.com/homebridge/homebridge/wiki/How-To-Change-Homebridge-Version)
+* [Manage Homebridge UI Version](https://github.com/homebridge/homebridge-config-ui-x/wiki/How-To-Test-Upcoming-Changes)
+* [Manage Plugin Version](https://github.com/homebridge/homebridge/wiki/How-to-Install-Alternate-Plugin-Versions)
+* [Manage Node Version](https://github.com/homebridge/homebridge/wiki/How-To-Update-Node.js)
+* [Updating To Homebridge v2](https://github.com/homebridge/homebridge/wiki/Updating-To-Homebridge-v2.0)
+
+</details>
+
+<details>
+<summary><strong>Plugins</strong></summary>
+
+* [Scoped Plugins](https://github.com/homebridge/plugins/wiki/Scoped-Plugins)
+* [Verified Plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins)
+* [Matter Plugins](https://github.com/homebridge/homebridge/wiki/Matter-Plugins)
+* [Bluetooth Plugins](https://github.com/homebridge/homebridge/wiki/Bluetooth-Plugins)
+* [Unmaintained Plugins](https://github.com/homebridge/plugins/wiki/Unmaintained-Plugins)
 
 </details>
 
