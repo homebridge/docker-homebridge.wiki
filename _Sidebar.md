@@ -1,7 +1,9 @@
 <!-- THIS IS THE SIDEBAR MENU - DO NOT EDIT UNLESS YOU ARE INTENDING TO CHANGE THE MENU !! -->
 <!-- THIS SIDEBAR IS SHARED BY THE HOMEBRIDGE, HOMEBRIDGE UI, PLUGINS, RASPBERRY PI IMAGE, DOCKER, SYNOLOGY PACKAGE AND HAP-NODEJS WIKIS - KEEP EVERY COPY IDENTICAL -->
 
-### Installation
+<details>
+<summary><h3>Installation</h3></summary>
+
 * [Raspberry Pi](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Raspbian)
 * [Debian, Ubuntu](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Debian-or-Ubuntu-Linux)
 * [CentOS, Fedora, Red Hat](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Red-Hat%2C-CentOS-or-Fedora-Linux)
@@ -13,7 +15,11 @@
 * [Synology DSM 7](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Synology-DSM)
 * [Other Platforms](https://github.com/homebridge/homebridge/wiki/Other-Platforms)
 
-### Homebridge Help
+</details>
+
+<details>
+<summary><h3>Homebridge Help</h3></summary>
+
 * [Basic Troubleshooting](https://github.com/homebridge/homebridge/wiki/Basic-Troubleshooting)
 * [Backup and Restore](https://github.com/homebridge/homebridge/wiki/Backup-and-Restore)
 * [Child Bridges](https://github.com/homebridge/homebridge/wiki/Child-Bridges)
@@ -26,7 +32,11 @@
 * [Remote Access](https://github.com/homebridge/homebridge/wiki/Remote-Access)
 * [Useful Links](https://github.com/homebridge/homebridge/wiki/Useful-Links)
 
-### Homebridge UI Help
+</details>
+
+<details>
+<summary><h3>Homebridge UI Help</h3></summary>
+
 - [Basic Troubleshooting](https://github.com/homebridge/homebridge-config-ui-x/wiki/Troubleshooting)
 - [Config Options](https://github.com/homebridge/homebridge-config-ui-x/wiki/Config-Options)
 - [Enabling Accessory Control](https://github.com/homebridge/homebridge-config-ui-x/wiki/Enabling-Accessory-Control)
@@ -36,22 +46,32 @@
 - [Reverse Proxy: Apache](https://github.com/homebridge/homebridge-config-ui-x/wiki/Reverse-Proxy%3A-Apache)
 - [Reverse Proxy: Nginx and SSL](https://github.com/homebridge/homebridge-config-ui-x/wiki/Reverse-Proxy%3A-Nginx-and-SSL)
 
-### Versioning
+</details>
+
+<details>
+<summary><h3>Versioning</h3></summary>
+
 * [Manage Homebridge Version](https://github.com/homebridge/homebridge/wiki/How-To-Change-Homebridge-Version)
 * [Manage Homebridge UI Version](https://github.com/homebridge/homebridge-config-ui-x/wiki/How-To-Test-Upcoming-Changes)
 * [Manage Plugin Version](https://github.com/homebridge/homebridge/wiki/How-to-Install-Alternate-Plugin-Versions)
 * [Manage Node Version](https://github.com/homebridge/homebridge/wiki/How-To-Update-Node.js)
 * [Updating To Homebridge v2](https://github.com/homebridge/homebridge/wiki/Updating-To-Homebridge-v2.0)
 
-### Plugins
+</details>
+
+<details>
+<summary><h3>Plugins</h3></summary>
+
 * [Scoped Plugins](https://github.com/homebridge/plugins/wiki/Scoped-Plugins)
 * [Verified Plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins)
 * [Matter Plugins](https://github.com/homebridge/homebridge/wiki/Matter-Plugins)
 * [Bluetooth Plugins](https://github.com/homebridge/homebridge/wiki/Bluetooth-Plugins)
 * [Unmaintained Plugins](https://github.com/homebridge/plugins/wiki/Unmaintained-Plugins)
 
+</details>
+
 <details>
-<summary><strong>Raspberry Pi Image</strong></summary>
+<summary><h3>Raspberry Pi Image</h3></summary>
 
 * [Pi Image Home](https://github.com/homebridge/homebridge-raspbian-image/wiki)
 * [Getting Started](https://github.com/homebridge/homebridge-raspbian-image/wiki/Getting-Started)
@@ -75,7 +95,7 @@
 </details>
 
 <details>
-<summary><strong>Docker</strong></summary>
+<summary><h3>Docker</h3></summary>
 
 * [Docker Image Home](https://github.com/homebridge/docker-homebridge/wiki)
 * [Update Docker Homebridge](https://github.com/homebridge/docker-homebridge/wiki/How-To-Update-Docker-Homebridge)
@@ -94,7 +114,7 @@
 </details>
 
 <details>
-<summary><strong>Synology Package</strong></summary>
+<summary><h3>Synology Package</h3></summary>
 
 * [Synology Package Home](https://github.com/homebridge/homebridge-syno-spk/wiki)
 * [Enable SSL Access](https://github.com/homebridge/homebridge-syno-spk/wiki/DSM7%3A-Enable-SSL-Access)
@@ -106,7 +126,7 @@
 </details>
 
 <details>
-<summary><strong>HAP-NodeJS</strong></summary>
+<summary><h3>HAP-NodeJS</h3></summary>
 
 * [HAP-NodeJS Home](https://github.com/homebridge/hap-nodejs/wiki)
 * [Using HAP-NodeJS as a Library](https://github.com/homebridge/hap-nodejs/wiki/Using-HAP-NodeJS-as-a-library)
@@ -119,7 +139,9 @@
 
 </details>
 
-### Developers
+<details>
+<summary><h3>Developers</h3></summary>
+
 * [Developer Docs](https://developers.homebridge.io)
 * API Reference
   * [API: Homebridge](https://developers.homebridge.io/#/api/reference)
@@ -134,5 +156,7 @@
   * [Characteristic Warnings](https://github.com/homebridge/homebridge/wiki/Characteristic-Warnings)
 * Other Links (External)
   * [Getting Started Video](https://www.youtube.com/watch?v=cptIm2naxs4)
+
+</details>
 
 <!-- THIS IS THE SIDEBAR MENU - DO NOT EDIT UNLESS YOU ARE INTENDING TO CHANGE THE MENU !! -->
