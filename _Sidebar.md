@@ -2,7 +2,7 @@
 <!-- THIS SIDEBAR IS SHARED BY THE HOMEBRIDGE, HOMEBRIDGE UI, PLUGINS, RASPBERRY PI IMAGE, DOCKER, SYNOLOGY PACKAGE AND HAP-NODEJS WIKIS - KEEP EVERY COPY IDENTICAL -->
 
 <details>
-<summary><h3>Installation</h3></summary>
+<summary><strong>Installation</strong></summary>
 
 * [Raspberry Pi](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Raspbian)
 * [Debian, Ubuntu](https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Debian-or-Ubuntu-Linux)
@@ -18,7 +18,7 @@
 </details>
 
 <details>
-<summary><h3>Homebridge Help</h3></summary>
+<summary><strong>Homebridge Help</strong></summary>
 
 * [Basic Troubleshooting](https://github.com/homebridge/homebridge/wiki/Basic-Troubleshooting)
 * [Backup and Restore](https://github.com/homebridge/homebridge/wiki/Backup-and-Restore)
@@ -35,7 +35,7 @@
 </details>
 
 <details>
-<summary><h3>Homebridge UI Help</h3></summary>
+<summary><strong>Homebridge UI Help</strong></summary>
 
 - [Basic Troubleshooting](https://github.com/homebridge/homebridge-config-ui-x/wiki/Troubleshooting)
 - [Config Options](https://github.com/homebridge/homebridge-config-ui-x/wiki/Config-Options)
@@ -49,7 +49,7 @@
 </details>
 
 <details>
-<summary><h3>Versioning</h3></summary>
+<summary><strong>Versioning</strong></summary>
 
 * [Manage Homebridge Version](https://github.com/homebridge/homebridge/wiki/How-To-Change-Homebridge-Version)
 * [Manage Homebridge UI Version](https://github.com/homebridge/homebridge-config-ui-x/wiki/How-To-Test-Upcoming-Changes)
@@ -60,7 +60,7 @@
 </details>
 
 <details>
-<summary><h3>Plugins</h3></summary>
+<summary><strong>Plugins</strong></summary>
 
 * [Scoped Plugins](https://github.com/homebridge/plugins/wiki/Scoped-Plugins)
 * [Verified Plugins](https://github.com/homebridge/plugins/wiki/Verified-Plugins)
@@ -71,7 +71,7 @@
 </details>
 
 <details>
-<summary><h3>Raspberry Pi Image</h3></summary>
+<summary><strong>Raspberry Pi Image</strong></summary>
 
 * [Pi Image Home](https://github.com/homebridge/homebridge-raspbian-image/wiki)
 * [Getting Started](https://github.com/homebridge/homebridge-raspbian-image/wiki/Getting-Started)
@@ -95,7 +95,7 @@
 </details>
 
 <details>
-<summary><h3>Docker</h3></summary>
+<summary><strong>Docker</strong></summary>
 
 * [Docker Image Home](https://github.com/homebridge/docker-homebridge/wiki)
 * [Update Docker Homebridge](https://github.com/homebridge/docker-homebridge/wiki/How-To-Update-Docker-Homebridge)
@@ -114,7 +114,7 @@
 </details>
 
 <details>
-<summary><h3>Synology Package</h3></summary>
+<summary><strong>Synology Package</strong></summary>
 
 * [Synology Package Home](https://github.com/homebridge/homebridge-syno-spk/wiki)
 * [Enable SSL Access](https://github.com/homebridge/homebridge-syno-spk/wiki/DSM7%3A-Enable-SSL-Access)
@@ -126,7 +126,7 @@
 </details>
 
 <details>
-<summary><h3>HAP-NodeJS</h3></summary>
+<summary><strong>HAP-NodeJS</strong></summary>
 
 * [HAP-NodeJS Home](https://github.com/homebridge/hap-nodejs/wiki)
 * [Using HAP-NodeJS as a Library](https://github.com/homebridge/hap-nodejs/wiki/Using-HAP-NodeJS-as-a-library)
@@ -140,7 +140,7 @@
 </details>
 
 <details>
-<summary><h3>Developers</h3></summary>
+<summary><strong>Developers</strong></summary>
 
 * [Developer Docs](https://developers.homebridge.io)
 * API Reference
